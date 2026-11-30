@@ -37,6 +37,20 @@
     ]
   },
   {
+    "id": "AICommercialTVCsGoogleFlow",
+    "title": "AI Commercial TVCs (Google Flow / VEO)",
+    "category": "Culinary",
+    "brand": "Pâtisserie Dzung × TYM Production",
+    "disableAnimation": true,
+    "pairs": [],
+    "standalone": [
+      "/Media/ai-tvcs/tvc-lau-thai-tom-yum.mp4",
+      "/Media/ai-tvcs/tvc-bap-xao-tom-kho.mp4",
+      "/Media/ai-tvcs/tvc-xoi-ga-mam-nhi.mp4",
+      "/Media/ai-tvcs/tvc-banh-bong-lan-trung-muoi.mp4"
+    ]
+  },
+  {
     "id": "CaseStudyShushuGastronomy",
     "title": "Shushu Group Culinary & AI",
     "category": "Culinary",
@@ -156,6 +170,23 @@
       "/Media/quote-showcase/patisserie-dzung-menu.jpg",
       "/Media/quote-showcase/patisserie-dzung-catering.jpg",
       "/Media/quote-showcase/patisserie-dzung-instagram.jpg"
+    ],
+    "disableAnimation": true
+  },
+  {
+    "id": "TYMScreenRetailSignage",
+    "title": "TYM Screen — Retail TV Signage Platform",
+    "category": "Web",
+    "brand": "TYM Production",
+    "platformShowcase": true,
+    "landscapeShowcase": true,
+    "containMedia": true,
+    "liveUrl": "https://tym-screen.vercel.app/",
+    "repoUrl": "https://github.com/lebachanhtruc/tym-screen",
+    "pairs": [],
+    "standalone": [
+      "/Media/ai-tvcs/tym-screen-player-preview.jpg",
+      "/Media/ai-tvcs/tvc-first-last-frame-pipeline.jpg"
     ],
     "disableAnimation": true
   },

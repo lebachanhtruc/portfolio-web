@@ -123,6 +123,8 @@ const PATISSERIE_MAPS_URL =
 const PATISSERIE_IG_URL = 'https://www.instagram.com/patisseriedzung/';
 const PATISSERIE_QR_URL = 'https://www.patisseriedzung.ca/goi-bo';
 const PATISSERIE_REPO_URL = 'https://github.com/lebachanhtruc/patisserie-dzung';
+const TYM_SCREEN_LIVE_URL = 'https://tym-screen.vercel.app/';
+const TYM_SCREEN_REPO_URL = 'https://github.com/lebachanhtruc/tym-screen';
 
 interface AboutSectionProps {
   profileMode: 'agency' | 'cv';
@@ -564,6 +566,57 @@ export default function AboutSection({
                   <p className="builder-demo-hint">{builder.growthSpotlight.demoHint}</p>
                 </footer>
               </article>
+
+              {builder.tymScreenSpotlight && (
+                <article className="builder-flagship-card">
+                  <header className="builder-flagship-header">
+                    <div className="builder-flagship-title-wrap">
+                      <span className="builder-flagship-badge">
+                        {builder.tymScreenSpotlight.badge}
+                      </span>
+                      <h3>{builder.tymScreenSpotlight.title}</h3>
+                      <span className="builder-flagship-period">
+                        {builder.tymScreenSpotlight.period}
+                      </span>
+                    </div>
+                    <p className="builder-flagship-summary">
+                      {builder.tymScreenSpotlight.summary}
+                    </p>
+                  </header>
+
+                  <div className="builder-arch-grid">
+                    {builder.tymScreenSpotlight.cards.map((card: any, idx: number) => (
+                      <article key={idx} className="builder-arch-card">
+                        <span className="builder-arch-tag">{card.tag}</span>
+                        <h4>{card.title}</h4>
+                        <p>{card.desc}</p>
+                      </article>
+                    ))}
+                  </div>
+
+                  <footer className="builder-flagship-footer">
+                    <div className="builder-flagship-actions">
+                      <a
+                        href={TYM_SCREEN_LIVE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="agency-btn-primary builder-link-btn"
+                      >
+                        {builder.tymScreenSpotlight.ctaLive}
+                      </a>
+                      <a
+                        href={TYM_SCREEN_REPO_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="agency-btn-secondary builder-link-btn"
+                      >
+                        {builder.tymScreenSpotlight.ctaRepo}
+                      </a>
+                    </div>
+                    <p className="builder-demo-hint">{builder.tymScreenSpotlight.demoHint}</p>
+                  </footer>
+                </article>
+              )}
 
               <article className="builder-flagship-card">
                 <header className="builder-flagship-header">

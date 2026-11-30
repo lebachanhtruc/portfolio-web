@@ -25,16 +25,16 @@
         "cta": "Explore LXR Lookbook →"
       },
       {
-        "eyebrow": "02 / CULINARY",
+        "eyebrow": "02 / CULINARY & AI VIDEO",
         "title": "Culinary AI.",
-        "desc": "On-site gastronomy shoots paired with generative AI lighting & 4K motion (+12% YoY orders).",
-        "cta": "See Before / After AI →"
+        "desc": "4 shipped 20s 9:16 Google Flow/VEO commercial TVCs, on-site shoots & 4K motion (+12% YoY orders).",
+        "cta": "Watch 4 AI TVCs & Before/After →"
       },
       {
-        "eyebrow": "03 / WEB",
+        "eyebrow": "03 / WEB & PLATFORMS",
         "title": "Growth Web.",
-        "desc": "0→1 multilingual F&B web & local SEO — 4.9★ Google (119 reviews), GA4, Clarity & Law 25.",
-        "cta": "Inspect Live Case →"
+        "desc": "0→1 Patisserie Dzung (4.9★ Google, Figma 49 vars, GA4/Clarity) + TYM Screen 9:16 retail TV platform.",
+        "cta": "Inspect Live Systems →"
       },
       {
         "eyebrow": "04 / PRINT",
@@ -55,22 +55,22 @@
       "ctaSwitchAgency": "← Back to Studio & Work",
       "ctaExpandStudio": "Explore Studio & BTS ↓",
       "ctaCollapseStudio": "Hide Studio ↑",
-      "teaserSummary": "LXR Photo Lead · +12% YoY Digital Orders ($2.3M+) · 4.9★ Google Local SEO · EN / FR / VI",
+      "teaserSummary": "LXR Photo Lead · 4 Shipped 9:16 AI TVCs · TYM Screen v1.7.0 · +12% YoY ($2.3M+) · EN / FR / VI",
       "agencyHeadline": "Visual craft built for measurable commercial growth",
-      "agencyLead": "From North American luxury e-commerce at LXR to Montréal hospitality brands — combining studio photography, generative AI direction, multilingual CRO websites, 4K animated menus, and print pre-press under one cohesive pipeline.",
+      "agencyLead": "From North American luxury e-commerce at LXR to Montréal hospitality brands — combining studio photography, Google Flow / VEO commercial AI video, multilingual CRO websites, cloud storefront TV signage (TYM Screen), and print pre-press under one cohesive pipeline.",
       "btsCaption": "ON-SET · MONTRÉAL STUDIO",
       "proofStats": [
         { "value": "LXR", "label": "North America Photo Lead" },
+        { "value": "4 TVCs", "label": "20s 9:16 Google Flow/VEO" },
         { "value": "+12%", "label": "YoY Digital Orders ($2.3M+)" },
-        { "value": "4.9★", "label": "Google Local SEO (119)" },
-        { "value": "3 Lang", "label": "EN · FR · VI · DEP & PSPO I" }
+        { "value": "4.9★", "label": "Google SEO (119) · TYM Screen" }
       ],
       "scopeTags": [
         "Luxury & Culinary Studio",
-        "Generative AI & 4K Motion",
-        "Multilingual CRO Web",
-        "CMYK Pre-Press & Pantone",
-        "55\" Storefront TV & Reels"
+        "Google Flow / VEO AI TVCs",
+        "TYM Screen 9:16 Retail TV",
+        "Figma Systems & CRO Web",
+        "CMYK Pre-Press & Pantone"
       ],
       "pillars": [
         {
@@ -160,6 +160,37 @@
           }
         ]
       },
+      "tymScreenSpotlight": {
+        "badge": "LIVE CLOUD RETAIL TV PLATFORM · v1.7.0",
+        "title": "TYM Screen — Vertical 9:16 Digital Signage & AI TVC Playback",
+        "period": "11/2026 – Present",
+        "summary": "Solo-built, $0/month multi-tenant digital signage SaaS + native Kotlin Android/Fire TV player running 4 shipped 20s 9:16 Google Flow/VEO commercial TVCs live in-store at Pâtisserie Dzung — replacing $8–$15/screen commercial signage fees.",
+        "ctaLive": "Launch TYM Screen Studio ↗",
+        "ctaRepo": "GitHub Monorepo ↗",
+        "demoHint": "Production storefront hardware: Next.js 15 Studio on Vercel + Cloudflare R2 ($0 egress) + Supabase Multi-Tenant RLS + Kotlin Media3 APK running 12-hour daily portrait loops.",
+        "cards": [
+          {
+            "tag": "$0/mo Cloud",
+            "title": "Next.js 15 Studio, R2 & Multi-Tenant RLS",
+            "desc": "Presigned Cloudflare R2 uploads, 9-table Supabase PostgreSQL schema with Agency → Venue → Screen RLS, Client Portal RBAC, and ETag 304 manifest sync."
+          },
+          {
+            "tag": "Kotlin Fire TV",
+            "title": "Hardware 90° Rotation & Anti-Burn-In",
+            "desc": "Native Kotlin Media3 ExoPlayer using TextureView matrix rotation (0°/90°/180°/270°) for crisp 9:16 storefront TVs, 4AM watchdog restart, and pixel shift."
+          },
+          {
+            "tag": "Offline First",
+            "title": "SHA-256 Atomic Cache & Dayparting Parity",
+            "desc": "Verifies media SHA-256 digests before atomic swap and mirrors TypeScript ↔ Kotlin dayparting schedules (America/Toronto) so store loops survive Wi-Fi drops."
+          },
+          {
+            "tag": "AI & Analytics",
+            "title": "Proof of Play CSV, OTA & Gemini Vision QA",
+            "desc": "Paginated playback heartbeats with CSV export, remote OTA APK updates, instant flash notices, and Google Gemini Vision QA checks on uploaded creatives."
+          }
+        ]
+      },
       "spotlight": {
         "badge": "AI OPERATIONS SAAS (0 → 1)",
         "title": "Lime Payroll Enterprise",
@@ -198,7 +229,7 @@
           "title": "Growth, Analytics & Visual Direction",
           "badge": "Marketing & CRO",
           "items": [
-            "Google Analytics 4 (GA4 · Consent Mode v2)",
+            "Google Analytics 4 (GA4 · Consent Mode v2) & Looker Studio BI",
             "Microsoft Clarity Heatmaps & Session Replays",
             "50/50 A/B Testing & Branded UTM Attribution",
             "Google Search Console, SEO Schema & Law 25",
@@ -219,15 +250,15 @@
           ]
         },
         {
-          "title": "Web, Data & AI Production Stack",
+          "title": "Web, Signage & AI Video Stack",
           "badge": "AI-Directed",
           "items": [
-            "React 19, TypeScript, Vite & Tailwind CSS v4",
-            "Node.js / Express v5, Vercel Functions & Blob",
-            "Supabase (PostgreSQL Schema, RLS & Auth)",
-            "Google GenAI SDK (Gemini Structured JSON)",
-            "Midjourney & Google VEO Commercial Pipelines",
-            "Puppeteer E2E QA, mathjs AST & CSV/XLSX"
+            "Midjourney, Google AI Studio & Google Flow / VEO (First→Last Frame TVCs)",
+            "Next.js 15, React 19, TypeScript, Vite & Tailwind CSS v4",
+            "Cloudflare R2, Supabase PostgreSQL (RLS) & Vercel Functions",
+            "Google GenAI SDK (Gemini Structured JSON & Vision QA)",
+            "Kotlin Android/Fire TV Media3 Signage Player (TYM Screen v1.7.0)",
+            "Puppeteer E2E QA, Vitest, mathjs AST & CSV/XLSX"
           ]
         }
       ],
@@ -276,8 +307,8 @@
         "desc": "Directed Google AI Studio & Google Antigravity across React 19, TypeScript, Express & Supabase PostgreSQL under PSPO I Backlog/DoD discipline; split Gemini JSON intent parsing from deterministic mathjs rules and >9h POS anomaly tracking to cut bi-weekly payroll time by 85%."
       },
       "t2": {
-        "role": "Founder — Growth Marketing, Creative Media & Web Systems (Part-time)",
-        "desc": "Shipped lebachanhtruc.ca (trilingual studio + 46s showreel + Vercel Blob quote links) and Pâtisserie Dzung's 0-to-1 ecosystem (4.9★ / 119-review Google Business Profile + Native GBP Menu, IG Business, tokenized Figma UX/UI Design System, 4-language web, O2O QR /goi-bo, GA4 Consent Mode v2, Clarity, 50/50 A/B test, GSC, UTMs & Law 25), plus Reels ads, 4K menus & Midjourney/VEO."
+        "role": "Founder — Senior Multimedia Designer, AI Visual Producer & Growth Lead",
+        "desc": "Shipped 4 bilingual 20s 9:16 AI commercial TVCs via locked First-Frame → Last-Frame Google Flow / VEO pipelines + Photoshop & Premiere Pro, built TYM Screen v1.7.0 (Next.js + Cloudflare R2 + Supabase + Kotlin Android/Fire TV signage player), lebachanhtruc.ca (trilingual studio + 46s showreel + quote engine), and Pâtisserie Dzung's 0-to-1 ecosystem (4.9★ / 119-review GBP, IG Business, 49-var Figma System, 4-lang web, GA4/Clarity/Looker Studio, 50/50 A/B test & Law 25)."
       },
       "t3": {
         "role": "Operations Manager — Digital Growth & Systems Lead",
@@ -312,13 +343,13 @@
       },
       "Culinary": {
         "index": "02",
-        "title": "Culinary AI, 4K Menus & Motion",
-        "subtitle": "On-site gastronomy shoots paired with generative AI lighting, 4K animated digital menus, storefront TV loops & Reels."
+        "title": "AI Commercial TVCs, Culinary & 4K Motion",
+        "subtitle": "4 shipped 20s 9:16 Google Flow/VEO commercial TVCs (locked First-Frame → Last-Frame), on-site gastronomy shoots, 4K animated menus & storefront loops."
       },
       "Web": {
         "index": "03",
-        "title": "Growth Web & Digital Systems",
-        "subtitle": "0→1 multilingual hospitality websites with Local SEO, GA4 Consent Mode v2, Clarity CRO, O2O QR & Québec Law 25."
+        "title": "Growth Web, Figma Systems & TYM Screen",
+        "subtitle": "0→1 multilingual hospitality websites (4.9★ GBP, Figma 49 vars, GA4/Clarity CRO, Law 25) + TYM Screen v1.7.0 cloud retail TV signage platform."
       },
       "Print": {
         "index": "04",
@@ -332,6 +363,7 @@
       "retouch": "Before & After Retouch",
       "expand": "Expand",
       "ariaLabel": "Before and after comparison slider",
+      "impactAiTvcs": "4 Shipped 20s Bilingual 9:16 AI TVCs · Locked First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Live on TYM Screen",
       "impactCulinary": "Visual Merchandising Overhaul → +12% YoY Digital Booked Orders (~$2.3M/yr ops)",
       "impactLuxury": "Reported to COO · Promoted to Photography Lead – North America in 14m · Remote US QC",
       "impactCampaign": "On-Set Shoot + Generative AI Lighting · Campaign-Ready Visuals",
@@ -340,6 +372,8 @@
       "impactLuxuryStudio": "In-Camera Luxury Art Direction & Studio Lighting · Dior · Céline · Gucci · Louis Vuitton · Hermès"
     },
     "titles": {
+      "AI Commercial TVCs (Google Flow / VEO)": "AI Commercial TVCs (9:16 · Google Flow / VEO)",
+      "TYM Screen — Retail TV Signage Platform": "TYM Screen v1.7.0 — Cloud Retail Signage Platform",
       "Sensory Experience": "Sensory Experience",
       "Broadcast Vision": "Storefront TV & Motion Loops",
       "Website Design & Ordering": "Custom Restaurant Website",
@@ -372,6 +406,22 @@
       "quoteCta": "Website Package Quote ↓",
       "cvSystemsCta": "Inspect AI Payroll SaaS (CV) →",
       "cardCategory": "Turnkey Web & UX/UI"
+    },
+    "tymScreenShowcase": {
+      "subtitle": "Cloud-managed vertical 9:16 storefront TV platform built $0/mo (Next.js 15 Studio + Cloudflare R2 + Supabase Multi-Tenant RLS + Kotlin Android/Fire TV player v1.7.0) running 4 live commercial AI TVCs with 90° rotation, SHA-256 offline cache, dayparting, Proof of Play CSV & Gemini Vision QA.",
+      "tags": [
+        "Next.js 15 + R2 ($0/mo)",
+        "Kotlin Fire TV 90° Portrait",
+        "SHA-256 Offline Cache",
+        "Dayparting & Remote OTA",
+        "Client Portal RBAC & PoP CSV",
+        "Gemini Vision QA"
+      ],
+      "liveCta": "Launch TYM Screen Studio ↗",
+      "repoCta": "GitHub Source Code ↗",
+      "tvcsCta": "Watch 4 Live 9:16 AI TVCs ↑",
+      "cvArchCta": "System Architecture (CV) →",
+      "cardCategory": "Cloud Signage & AI Pipeline"
     },
     "cardTitles": {
       "food": [
@@ -420,6 +470,12 @@
       "btsSub": "Creative Process",
       "behindScenesTag": "BTS Video",
       "showcaseMap": {
+        "tvc-lau-thai-tom-yum": "Tom Yum Hotpot · 20s AI TVC",
+        "tvc-bap-xao-tom-kho": "Butter Corn · 20s AI TVC",
+        "tvc-xoi-ga-mam-nhi": "Caramelized Chicken · 20s TVC",
+        "tvc-banh-bong-lan-trung-muoi": "Salted Egg Cake · 20s AI TVC",
+        "tym-screen-player-preview": "TYM Screen v1.7.0 — 90° Vertical 9:16 Storefront TV Player",
+        "tvc-first-last-frame-pipeline": "Locked-Angle First-Frame → Last-Frame AI Video Pipeline (Google Flow / VEO)",
         "menu-dong-demo": "4K Animated Digital Menu Board",
         "clip-influencer-demo": "Influencer / UGC Tasting Ad",
         "Animated_Curry_Maison_720p": "20s Dish Spotlight Reel (Curry Maison)",

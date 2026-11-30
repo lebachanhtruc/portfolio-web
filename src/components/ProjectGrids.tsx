@@ -32,6 +32,10 @@ const getPosterPath = (videoPath: string): string | undefined => {
   if (filename.includes('Mother day')) return '/Media/posters/lxr-bts.jpg';
   if (filename.startsWith('IMG_4950')) return '/Media/posters/IMG_4950_web.jpg';
   if (filename.startsWith('IMG_4955')) return '/Media/posters/IMG_4955_web.jpg';
+  if (filename.startsWith('tvc-lau-thai-tom-yum')) return '/Media/posters/tvc-lau-thai-tom-yum.jpg';
+  if (filename.startsWith('tvc-bap-xao-tom-kho')) return '/Media/posters/tvc-bap-xao-tom-kho.jpg';
+  if (filename.startsWith('tvc-xoi-ga-mam-nhi')) return '/Media/posters/tvc-xoi-ga-mam-nhi.jpg';
+  if (filename.startsWith('tvc-banh-bong-lan-trung-muoi')) return '/Media/posters/tvc-banh-bong-lan-trung-muoi.jpg';
   return undefined;
 };
 
@@ -125,27 +129,35 @@ function ProjectGroup({
   };
 
   const isWebsiteShowcase = Boolean(project.websiteShowcase);
+  const isPlatformShowcase = Boolean(project.platformShowcase);
   const showcaseData = isWebsiteShowcase
     ? (translations as any)?.projects?.websiteShowcase
     : null;
+  const platformShowcaseData = isPlatformShowcase
+    ? (translations as any)?.projects?.tymScreenShowcase
+    : null;
   const localizedCategory = isWebsiteShowcase
     ? t('projects.websiteShowcase.cardCategory')
-    : t(`projects.tabs.${project.category}`);
+    : isPlatformShowcase
+      ? t('projects.tymScreenShowcase.cardCategory')
+      : t(`projects.tabs.${project.category}`);
 
   const groupImpactBadge =
-    project.id === 'CaseStudyLimeGriffintown' || project.id === 'CaseStudyShushuGastronomy'
-      ? t('projects.slider.impactCulinary')
-      : project.id === 'CaseStudyLXRLuxury'
-        ? t('projects.slider.impactLuxury')
-        : project.id === 'CaseStudySeasonalFineDining'
-          ? t('projects.slider.impactCampaign')
-          : project.id === 'MenuDesignAndStorefrontBranding'
-            ? t('projects.slider.impactPrint')
-            : project.id === 'CommercialPrintPrePressArchive'
-              ? t('projects.slider.impactPrintShop')
-              : project.id === 'CaseStudyLXRStudio'
-                ? t('projects.slider.impactLuxuryStudio')
-                : undefined;
+    project.id === 'AICommercialTVCsGoogleFlow'
+      ? t('projects.slider.impactAiTvcs')
+      : project.id === 'CaseStudyLimeGriffintown' || project.id === 'CaseStudyShushuGastronomy'
+        ? t('projects.slider.impactCulinary')
+        : project.id === 'CaseStudyLXRLuxury'
+          ? t('projects.slider.impactLuxury')
+          : project.id === 'CaseStudySeasonalFineDining'
+            ? t('projects.slider.impactCampaign')
+            : project.id === 'MenuDesignAndStorefrontBranding'
+              ? t('projects.slider.impactPrint')
+              : project.id === 'CommercialPrintPrePressArchive'
+                ? t('projects.slider.impactPrintShop')
+                : project.id === 'CaseStudyLXRStudio'
+                  ? t('projects.slider.impactLuxuryStudio')
+                  : undefined;
 
   // Build ordered gallery items array for lightbox Next/Prev navigation inside this group
   const galleryItems: GalleryItem[] = [
@@ -327,6 +339,58 @@ function ProjectGroup({
           </div>
         </div>
       )}
+      {platformShowcaseData && (
+        <div className="website-showcase-intro">
+          <p className="website-showcase-subtitle">{platformShowcaseData.subtitle}</p>
+          <div className="website-showcase-tags">
+            {(platformShowcaseData.tags as string[]).map((tag, i) => (
+              <span key={i} className="website-showcase-tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="website-showcase-actions">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-showcase-live-btn"
+              >
+                {platformShowcaseData.liveCta}
+              </a>
+            )}
+            {project.repoUrl && platformShowcaseData.repoCta && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-showcase-quote-btn"
+              >
+                {platformShowcaseData.repoCta}
+              </a>
+            )}
+            {platformShowcaseData.tvcsCta && (
+              <button
+                type="button"
+                className="website-showcase-quote-btn"
+                onClick={() => void scrollToElementById('project-AICommercialTVCsGoogleFlow', 24)}
+              >
+                {platformShowcaseData.tvcsCta}
+              </button>
+            )}
+            {onOpenCvProfile && platformShowcaseData.cvArchCta && (
+              <button
+                type="button"
+                className="website-showcase-quote-btn"
+                onClick={onOpenCvProfile}
+              >
+                {platformShowcaseData.cvArchCta}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       <div className="mobile-swipe-indicator">
         {scrollState !== 'start' && <span className="swipe-arrow-left">←</span>}
         <span>{t('projects.swipeToExplore')}</span>
@@ -501,6 +565,7 @@ function ProjectGroup({
 }
 
 const FEATURED_CULINARY_IDS = new Set([
+  'AICommercialTVCsGoogleFlow',
   'CaseStudyShushuGastronomy',
   'DigitalMenu4KAndCommercialAds',
   'CaseStudyLimeGriffintown'

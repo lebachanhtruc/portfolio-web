@@ -25,16 +25,16 @@
         "cta": "Xem Bộ Ảnh LXR →"
       },
       {
-        "eyebrow": "02 / ẨM THỰC",
+        "eyebrow": "02 / ẨM THỰC & VIDEO AI",
         "title": "Ẩm Thực AI.",
-        "desc": "Chụp món thực tế kết hợp ánh sáng AI tạo sinh & video 4K (+12% đơn đặt số YoY).",
-        "cta": "Xem So Sánh Trước/Sau →"
+        "desc": "4 TVC 20s 9:16 Google Flow/VEO đã phát sóng, chụp món thực tế & motion 4K (+12% đơn số YoY).",
+        "cta": "Xem 4 TVC AI & Trước/Sau →"
       },
       {
-        "eyebrow": "03 / WEB",
+        "eyebrow": "03 / WEB & NỀN TẢNG",
         "title": "Web & CRO.",
-        "desc": "Hệ sinh thái địa phương 0→1: Google 4.9★ (119 đánh giá), web 4 ngôn ngữ, GA4 & Luật 25.",
-        "cta": "Xem Case Study Web →"
+        "desc": "Pâtisserie Dzung 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity) + nền tảng TV mặt tiền TYM Screen.",
+        "cta": "Xem Hệ Thống Live →"
       },
       {
         "eyebrow": "04 / IN ẤN",
@@ -55,22 +55,22 @@
       "ctaSwitchAgency": "← Quay Lại Studio & Dự Án",
       "ctaExpandStudio": "Mở Chi Tiết Studio & BTS ↓",
       "ctaCollapseStudio": "Thu Gọn Studio ↑",
-      "teaserSummary": "LXR Photo Lead · +12% Đơn Số YoY ($2.3M+) · Google 4.9★ (119) · EN / FR / VI",
+      "teaserSummary": "LXR Photo Lead · 4 TVC AI 9:16 Đã Phát Sóng · TYM Screen v1.7.0 · +12% YoY ($2.3M+) · EN / FR / VI",
       "agencyHeadline": "Chất lượng thị giác tạo ra tăng trưởng kinh doanh thật",
-      "agencyLead": "Từ chỉ đạo nhiếp ảnh hàng hiệu Bắc Mỹ tại LXR đến các thương hiệu F&B tại Montréal — kết hợp chụp studio, AI tạo sinh, website CRO đa ngôn ngữ, menu động 4K và chế bản in CMYK trong cùng một quy trình đồng bộ.",
+      "agencyLead": "Từ chỉ đạo nhiếp ảnh hàng hiệu Bắc Mỹ tại LXR đến các thương hiệu F&B tại Montréal — kết hợp chụp studio, TVC AI thương mại Google Flow / VEO, website CRO đa ngôn ngữ, hệ thống TV mặt tiền cloud (TYM Screen) và chế bản in CMYK trong cùng một quy trình.",
       "btsCaption": "HẬU TRƯỜNG · STUDIO MONTRÉAL",
       "proofStats": [
         { "value": "LXR", "label": "Photography Lead Bắc Mỹ" },
+        { "value": "4 TVC", "label": "20s 9:16 Google Flow/VEO" },
         { "value": "+12%", "label": "Đơn Số YoY ($2.3M+)" },
-        { "value": "4.9★", "label": "Google Local SEO (119)" },
-        { "value": "3 Ngữ", "label": "EN · FR · VI · DEP & PSPO I" }
+        { "value": "4.9★", "label": "Google SEO (119) · TYM Screen" }
       ],
       "scopeTags": [
         "Studio Luxury & Ẩm Thực",
-        "AI Tạo Sinh & Motion 4K",
-        "Website CRO Đa Ngôn Ngữ",
-        "Chế Bản CMYK & Pantone",
-        "TV Mặt Tiền 55\" & Reels"
+        "TVC AI Google Flow / VEO",
+        "TYM Screen TV Dọc 9:16",
+        "Figma Design System & CRO",
+        "Chế Bản CMYK & Pantone"
       ],
       "pillars": [
         {
@@ -160,6 +160,37 @@
           }
         ]
       },
+      "tymScreenSpotlight": {
+        "badge": "NỀN TẢNG TV MẶT TIỀN CLOUD · v1.7.0",
+        "title": "TYM Screen — Biển Hiệu TV Dọc 9:16 & Phát Sóng TVC AI",
+        "period": "11/2026 – Hiện tại",
+        "summary": "Nền tảng SaaS quản lý TV mặt tiền đa khách hàng chi phí $0/tháng + ứng dụng gốc Kotlin Android/Fire TV đang phát 4 TVC thương mại AI 9:16 (Google Flow/VEO) trực tiếp tại Pâtisserie Dzung — thay thế SaaS $8–$15/màn hình/tháng.",
+        "ctaLive": "Mở TYM Screen Studio ↗",
+        "ctaRepo": "Mã nguồn GitHub ↗",
+        "demoHint": "Vận hành thực tế tại cửa hàng: Next.js 15 Studio trên Vercel + Cloudflare R2 ($0 băng thông) + Supabase RLS đa tenant + APK Kotlin Media3 chạy vòng lặp dọc 12 giờ/ngày.",
+        "cards": [
+          {
+            "tag": "Cloud $0/tháng",
+            "title": "Next.js 15 Studio, R2 & Supabase RLS",
+            "desc": "Upload trực tiếp Cloudflare R2 bằng presigned URL, lược đồ 9 bảng PostgreSQL (Agency → Chi nhánh → Màn hình), Client Portal RBAC và đồng bộ manifest ETag 304."
+          },
+          {
+            "tag": "Kotlin Fire TV",
+            "title": "Xoay Phần Cứng 90° & Chống Burn-In",
+            "desc": "Ứng dụng gốc Kotlin Media3 ExoPlayer dùng ma trận TextureView (0°/90°/180°/270°) xoay TV dọc 9:16 sắc nét, tự khởi động lại 4h sáng (watchdog) và dịch pixel chống lưu ảnh."
+          },
+          {
+            "tag": "Chạy Offline 100%",
+            "title": "Cache Nguyên Tử SHA-256 & Lịch Dayparting",
+            "desc": "Kiểm chứng mã băm SHA-256 trước khi hoán đổi file an toàn và đồng nhất logic chia khung giờ TypeScript ↔ Kotlin (America/Toronto) ngay cả khi mất Wi-Fi."
+          },
+          {
+            "tag": "AI & Đo Lường",
+            "title": "Proof of Play CSV, OTA & Gemini Vision QA",
+            "desc": "Nhật ký phát sóng phân trang xuất CSV, cập nhật APK OTA từ xa, thông báo khẩn tức thì và kiểm duyệt chất lượng nội dung bằng Google Gemini Vision QA."
+          }
+        ]
+      },
       "spotlight": {
         "badge": "SAAS VẬN HÀNH AI (0 → 1)",
         "title": "Lime Payroll Enterprise",
@@ -198,7 +229,7 @@
           "title": "Tăng Trưởng, Phân Tích & Định Hướng Hình Ảnh",
           "badge": "Marketing & CRO",
           "items": [
-            "Google Analytics 4 (GA4 · Consent Mode v2)",
+            "Google Analytics 4 (GA4 · Consent Mode v2) & Looker Studio BI",
             "Microsoft Clarity Heatmaps & Session Replays",
             "A/B Testing 50/50 & Link UTM Rút Gọn Chính Chủ",
             "Google Search Console, Schema SEO & Luật 25",
@@ -219,15 +250,15 @@
           ]
         },
         {
-          "title": "Hệ Sinh Thái Web, Dữ Liệu & Sản Xuất AI",
+          "title": "Hệ Sinh Thái Web, Signage & Video AI",
           "badge": "AI-Directed",
           "items": [
-            "React 19, TypeScript, Vite & Tailwind CSS v4",
-            "Node.js / Express v5, Vercel Functions & Blob",
-            "Supabase (PostgreSQL Schema, RLS & Auth)",
-            "Google GenAI SDK (Gemini Structured JSON)",
-            "Quy Trình Nội Dung Thương Mại Midjourney & Google VEO",
-            "Kiểm Thử Puppeteer E2E, mathjs AST & CSV/XLSX"
+            "Midjourney, Google AI Studio & Google Flow / VEO (TVC First→Last Frame)",
+            "Next.js 15, React 19, TypeScript, Vite & Tailwind CSS v4",
+            "Cloudflare R2, Supabase PostgreSQL (RLS) & Vercel Functions",
+            "Google GenAI SDK (Gemini Structured JSON & Vision QA)",
+            "App Gốc Kotlin Android/Fire TV Media3 (TYM Screen v1.7.0)",
+            "Kiểm Thử Puppeteer E2E, Vitest, mathjs AST & CSV/XLSX"
           ]
         }
       ],
@@ -276,8 +307,8 @@
         "desc": "Điều phối Google AI Studio & Google Antigravity trên React 19, TypeScript, Express & Supabase PostgreSQL theo kỷ luật Backlog/DoD (PSPO I); tách bạch Gemini JSON với mathjs AST và cảnh báo ca >9h giúp giảm 85% thời gian làm lương."
       },
       "t2": {
-        "role": "Nhà Sáng Lập — Growth Marketing, Truyền Thông & Hệ Thống Web (Bán thời gian)",
-        "desc": "Xây dựng lebachanhtruc.ca (studio 3 ngôn ngữ + Showreel 46s + link báo giá Vercel Blob) và hệ sinh thái 0→1 Pâtisserie Dzung (Google Business Profile 4.9★ / 119 đánh giá + Native Menu, IG Business, Figma UX/UI Design System, web 4 ngôn ngữ, QR /goi-bo, GA4 Consent Mode v2, Clarity, A/B Test 50/50, GSC, UTM & Luật 25), cùng Reels ads, menu 4K & Midjourney/VEO."
+        "role": "Nhà Sáng Lập — Senior Multimedia Designer, Đạo Diễn AI Visual & Tăng Trưởng",
+        "desc": "Sản xuất 4 TVC thương mại AI 20s 9:16 song ngữ theo pipeline khóa First-Frame → Last-Frame bằng Google Flow / VEO + Photoshop & Premiere Pro; xây dựng nền tảng TV cửa kính TYM Screen v1.7.0 (Next.js + Cloudflare R2 + Supabase + app Kotlin Android/Fire TV), lebachanhtruc.ca (showreel 46s + báo giá) và hệ sinh thái 0→1 Pâtisserie Dzung (Google 4.9★ / 119 đánh giá, IG Business, Figma 49 vars, web 4 ngôn ngữ, GA4/Clarity/Looker Studio, A/B Test 50/50 & Luật 25)."
       },
       "t3": {
         "role": "Quản Lý Vận Hành — Tăng Trưởng Số & Tích Hợp POS",
@@ -312,13 +343,13 @@
       },
       "Culinary": {
         "index": "02",
-        "title": "Ẩm Thực AI, Menu Động 4K & Reels",
-        "subtitle": "Chụp ảnh món ăn thực tế kết hợp ánh sáng AI tạo sinh, bảng menu TV 4K, chuỗi video mặt tiền & clip quảng cáo."
+        "title": "TVC Thương Mại AI, Ẩm Thực & Motion 4K",
+        "subtitle": "4 TVC 20s 9:16 Google Flow/VEO đã phát sóng (khóa First-Frame → Last-Frame), chụp món thực tế, bảng menu TV 4K & chuỗi video mặt tiền."
       },
       "Web": {
         "index": "03",
-        "title": "Website Tăng Trưởng & Hệ Thống Số",
-        "subtitle": "Hệ sinh thái web đa ngôn ngữ 0→1 với Google Local SEO, GA4 Consent Mode v2, Clarity CRO, QR bao bì & Luật 25 Québec."
+        "title": "Website Tăng Trưởng, Figma & TYM Screen",
+        "subtitle": "Hệ sinh thái web 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity CRO, Luật 25) + nền tảng quản lý TV mặt tiền cloud TYM Screen v1.7.0."
       },
       "Print": {
         "index": "04",
@@ -332,6 +363,7 @@
       "retouch": "Kéo So Sánh Trước / Sau",
       "expand": "Phóng to",
       "ariaLabel": "Thanh kéo so sánh ảnh gốc và ảnh AI",
+      "impactAiTvcs": "4 TVC 20s 9:16 AI Song Ngữ Đã Phát Sóng · Khóa First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Chạy Live Trên TYM Screen",
       "impactCulinary": "Nâng Cấp Hình Ảnh Menu → +12% Đơn Đặt Hàng Số YoY (Quy mô ~$2.3M/năm)",
       "impactLuxury": "Báo Cáo Trực Tiếp COO · Thăng Chức Photography Lead Bắc Mỹ Sau 14 Tháng · QC Mỹ",
       "impactCampaign": "Chụp Thực Tế + Ánh Sáng AI Tạo Sinh · Hình Ảnh Chuẩn Chiến Dịch",
@@ -340,6 +372,8 @@
       "impactLuxuryStudio": "Chỉ Đạo Nghệ Thuật & Ánh Sáng Studio Hàng Hiệu · Dior · Céline · Gucci · Louis Vuitton · Hermès"
     },
     "titles": {
+      "AI Commercial TVCs (Google Flow / VEO)": "TVC Thương Mại AI (9:16 · Google Flow / VEO)",
+      "TYM Screen — Retail TV Signage Platform": "TYM Screen v1.7.0 — Nền Tảng TV Mặt Tiền Cloud",
       "Sensory Experience": "Trải Nghiệm Đa Giác Quan",
       "Broadcast Vision": "TV Mặt Tiền & Chuỗi Video Món Ăn",
       "Website Design & Ordering": "Thiết Kế Website Thương Hiệu",
@@ -372,6 +406,22 @@
       "quoteCta": "Báo Giá Gói Website ↓",
       "cvSystemsCta": "Xem SaaS Lương AI (CV) →",
       "cardCategory": "Website & UX/UI Trọn Gói"
+    },
+    "tymScreenShowcase": {
+      "subtitle": "Nền tảng cloud quản lý TV mặt tiền dọc 9:16 chi phí $0/tháng (Next.js 15 Studio + Cloudflare R2 + Supabase Multi-Tenant RLS + app Kotlin Android/Fire TV v1.7.0) phát trực tiếp 4 TVC AI thương mại với xoay phần cứng 90°, cache offline SHA-256, dayparting, Proof of Play CSV & Gemini Vision QA.",
+      "tags": [
+        "Next.js 15 + R2 ($0/tháng)",
+        "Kotlin Fire TV Xoay 90°",
+        "Cache Offline SHA-256",
+        "Dayparting & OTA Từ Xa",
+        "Client Portal RBAC & PoP CSV",
+        "Gemini Vision QA"
+      ],
+      "liveCta": "Mở TYM Screen Studio ↗",
+      "repoCta": "Mã Nguồn GitHub ↗",
+      "tvcsCta": "Xem 4 TVC AI 9:16 ↑",
+      "cvArchCta": "Kiến Trúc Hệ Thống (CV) →",
+      "cardCategory": "Biển Hiệu Cloud & Pipeline AI"
     },
     "cardTitles": {
       "food": [
@@ -420,6 +470,12 @@
       "btsSub": "Quy trình quay chụp tại quán",
       "behindScenesTag": "Hậu trường",
       "showcaseMap": {
+        "tvc-lau-thai-tom-yum": "Lẩu Thái Tom-Yum · TVC AI 20s",
+        "tvc-bap-xao-tom-kho": "Bắp Xào Tép Khô · TVC AI 20s",
+        "tvc-xoi-ga-mam-nhi": "Xôi Gà Mắm Nhĩ · TVC AI 20s",
+        "tvc-banh-bong-lan-trung-muoi": "Bông Lan Trứng Muối · TVC 20s",
+        "tym-screen-player-preview": "TYM Screen v1.7.0 — Trình Phát TV Mặt Tiền Dọc 90° (9:16)",
+        "tvc-first-last-frame-pipeline": "Quy Trình Khóa Góc First-Frame → Last-Frame (Google Flow / VEO)",
         "menu-dong-demo": "Menu TV Động 4K (Animation)",
         "clip-influencer-demo": "Clip Influencer / Review Món",
         "Animated_Curry_Maison_720p": "Clip Quảng Cáo Món 20s (Curry Maison)",
