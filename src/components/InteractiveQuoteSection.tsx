@@ -1811,13 +1811,13 @@ export default function InteractiveQuoteSection({
                 </button>
               </div>
 
-              <div className="service-media-frame">
+              <div className={`service-media-frame${item1MediaTab === 'animated' ? ' landscape-16-9' : ''}`}>
                 {item1MediaTab === 'animated' ? (
                   <ViewportVideo
                     src={mediaMenuAnimated}
                     poster="/Media/posters/menu-dong-demo.jpg"
-                    width={640}
-                    height={400}
+                    width={1920}
+                    height={1080}
                     eager={isDedicatedClientMode}
                     className="service-preview-video"
                   />

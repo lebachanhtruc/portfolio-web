@@ -1864,9 +1864,22 @@
 }
 
 .landscape-showcase-grid .media-wrapper,
-.website-showcase-grid .media-wrapper,
-.featured-landscape-card .media-wrapper {
+.website-showcase-grid .media-wrapper {
   aspect-ratio: 16 / 10;
+}
+
+.media-wrapper:has(.project-video) {
+  aspect-ratio: 9 / 16;
+}
+
+.featured-landscape-card .media-wrapper,
+.featured-landscape-card .media-wrapper:has(.project-video) {
+  aspect-ratio: 16 / 9;
+  background: #0c0c0b;
+}
+
+.featured-landscape-card .project-video {
+  object-fit: contain;
 }
 
 .media-wrapper.contain-media {

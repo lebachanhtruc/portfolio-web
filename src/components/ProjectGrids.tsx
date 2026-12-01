@@ -266,6 +266,8 @@ function ProjectGroup({
         <ViewportVideo
           src={safeSrc}
           poster={rawPoster ? encodeMediaPath(rawPoster) : undefined}
+          width={isFeaturedVideo ? 1920 : 540}
+          height={isFeaturedVideo ? 1080 : 960}
           className="project-video"
         />
       );

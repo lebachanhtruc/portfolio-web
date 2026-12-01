@@ -410,8 +410,16 @@
   display: block;
 }
 
+.service-media-frame.landscape-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.service-media-frame.landscape-16-9 .service-preview-video {
+  object-fit: contain;
+}
+
 .service-media-frame.portrait-showcase {
-  background: radial-gradient(circle at center, #1b1528 0%, #09090f 100%);
+  background: radial-gradient(circle at center, #1c1b18 0%, #0b0b0a 100%);
 }
 
 .service-media-frame.portrait-showcase .service-preview-video {
