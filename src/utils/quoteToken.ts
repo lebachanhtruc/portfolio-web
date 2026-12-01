@@ -7,6 +7,11 @@ export interface TokenClientProfile {
   phone: string;
 }
 
+export type WebsiteTier = 'none' | 'starter' | 'pro' | 'flagship';
+export type DeliveryTier = 'none' | 'core' | 'full';
+export type PhotoTier = 'none' | 'mini' | 'full';
+export type CareTier = 'none' | 'care' | 'seasonal' | 'growth';
+
 export interface TokenSelections {
   staticMenuPages?: number;
   animatedMenuScreens?: number;
@@ -18,15 +23,22 @@ export interface TokenSelections {
   basicClips?: number;
   influencerClips?: number;
   websiteSelected?: boolean;
+  websiteTier?: WebsiteTier;
+  deliveryTier?: DeliveryTier;
+  photoTier?: PhotoTier;
+  careTier?: CareTier;
 }
 
 export type QuoteServiceKey =
   | 'menu'
   | 'tvCombo'
+  | 'website'
+  | 'delivery'
+  | 'photo'
   | 'basicClip'
   | 'influencer'
   | 'decal'
-  | 'website';
+  | 'care';
 
 export interface QuotePresetOption {
   label: string;

@@ -9,7 +9,17 @@
     "tv65InchExtra": 150,
     "tvExtraClip": 100,
     "basicClip20s": 100,
-    "influencerClipPerVideo": 150,
-    "websitePackage": 700
+    "influencerClipPerVideo": 200,
+    "websitePackage": 900,
+    "websiteStarter": 900,
+    "websitePro": 2250,
+    "websiteFlagship": 2850,
+    "deliveryCore": 350,
+    "deliveryFull": 650,
+    "photoMini": 250,
+    "photoFull": 350,
+    "careMonthly": 180,
+    "careSeasonal": 300,
+    "careGrowthMonthly": 750
   }
 }

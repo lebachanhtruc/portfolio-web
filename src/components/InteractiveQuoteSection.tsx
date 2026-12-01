@@ -7,11 +7,15 @@ import {
   decodeQuoteToken,
   isShortQuoteId,
   verifyAdminPasscode,
+  type CareTier,
+  type DeliveryTier,
+  type PhotoTier,
   type QuotePresetOption,
   type QuoteServiceKey,
   type StoredQuotePayload,
   type TokenClientProfile,
-  type TokenSelections
+  type TokenSelections,
+  type WebsiteTier
 } from '../utils/quoteToken';
 import type { RemoteQuoteState } from '../App';
 
@@ -53,6 +57,10 @@ interface QuoteSelections {
   basicClips: number;
   influencerClips: number;
   websiteSelected: boolean;
+  websiteTier: WebsiteTier;
+  deliveryTier: DeliveryTier;
+  photoTier: PhotoTier;
+  careTier: CareTier;
 }
 
 const ZERO_SELECTIONS: QuoteSelections = {
@@ -65,7 +73,11 @@ const ZERO_SELECTIONS: QuoteSelections = {
   tvExtraClips: 0,
   basicClips: 0,
   influencerClips: 0,
-  websiteSelected: false
+  websiteSelected: false,
+  websiteTier: 'none',
+  deliveryTier: 'none',
+  photoTier: 'none',
+  careTier: 'none'
 };
 
 const copyText = {
@@ -128,7 +140,7 @@ const copyText = {
     item2Opt55: 'TV 55" ($450)',
     item2Opt65: 'TV 65" (+$150 = $600)',
     item2CtrlExtra: 'Số lượng Extra Clip làm thêm ($100/clip 20s)',
-    item3Title: '4. Sáng tạo Clip Cơ bản',
+    item3Title: '6. Sáng tạo Clip Cơ bản',
     item3Subtitle: 'Video quảng cáo ngắn 20 giây cho TV hoặc Mạng xã hội (Reels / TikTok)',
     item3Bullets: [
       'Sản xuất 01 clip quảng cáo ngắn (20 giây) tập trung làm nổi bật 01 món ăn/sản phẩm hoặc 01 chương trình khuyến mãi (lên ý tưởng ngắn, hiệu ứng chuyển động cơ bản trên 1 chủ thể, tiêu đề ngắn & nhạc nền).',
@@ -137,16 +149,16 @@ const copyText = {
       'Lưu ý: Bao gồm tối đa 02 lần chỉnh sửa chi tiết chữ/nhịp điệu.'
     ],
     item3CtrlClips: 'Số lượng Clip Cơ bản 20s ($100/clip)',
-    item4Title: '5. Sáng tạo Video Quảng Cáo Influencer / Review Trải Nghiệm',
+    item4Title: '7. Video Quảng Cáo Influencer / UGC Review Trải Nghiệm',
     item4Subtitle: 'Clip Reels / TikTok có người review thử món thực tế tại tiệm (30–35 giây / clip)',
     item4Bullets: [
       'Xây dựng kịch bản & lời thoại tự nhiên theo phong cách UGC / Influencer review: cảnh mở hộp, cầm sản phẩm cận cảnh và ăn thử trực tiếp trên khung hình kèm biểu cảm chân thực.',
       'Cắt dựng nhịp nhanh bắt mắt chuẩn mạng xã hội, lồng ghép thanh theo dõi các phần nổi bật (hook mở đầu, khoảnh khắc ăn thử ASMR, đánh giá 10/10) trong vùng hiển thị an toàn của Reels / TikTok.',
-      'Thiết kế đồ họa chữ động thu hút: tiêu đề lớn đầu clip, tag nhấn mạnh thành phần đặc trưng của món, phụ đề song ngữ đồng bộ khớp lời thoại cùng hiệu ứng sticker & âm thanh ASMR + nhạc nền.',
+      'Thiết kế đồ họa chữ động thu hút: tiêu đề lớn đầu clip, tag nhấn mạnh thành phần đặc trưng của món, phụ đề song ngữ FR/EN đồng bộ khớp lời thoại cùng hiệu ứng sticker & âm thanh ASMR + nhạc nền.',
       'Chèn thanh thông tin chốt đơn & kêu gọi ghé quán (tên tiệm, giá món, địa chỉ, số điện thoại, giờ mở cửa). Bàn giao file dọc Full HD 9:16, thời lượng chuẩn 30–35 giây/clip (kèm tối đa 02 lần chỉnh sửa; video bên cạnh là mẫu 20s minh họa phong cách thực tế).'
     ],
-    item4CtrlClips: 'Số lượng Video Influencer / Review 30–35s ($150/clip)',
-    item5Title: '6. Thi công Decal Kính',
+    item4CtrlClips: 'Số lượng Video UGC / Influencer Review 30–35s ($200/clip)',
+    item5Title: '8. Thi công Decal Kính Mặt Tiền',
     item5Subtitle: 'Đo đạc & thi công dán hoàn thiện tại mặt bằng (Tối thiểu 02 mặt kính)',
     item5Bullets: [
       'Đo đạc kích thước thực tế tại mặt bằng, vệ sinh bề mặt kính và thi công dán decal kính mặt tiền hoàn thiện (phẳng đẹp, thẩm mỹ).',
@@ -156,28 +168,79 @@ const copyText = {
     ],
     item5CtrlPanels: 'Số mặt kính thi công ($100/mặt, tối thiểu 2)',
     item5CtrlDesign: 'Số mặt cần Thiết kế Decal mới ($200/mặt)',
-    item6Title: '3. Thiết kế & Xây dựng Website Thương Hiệu Trọn Gói',
-    item6Subtitle: 'Website chuẩn F&B đa ngôn ngữ, tối ưu Mobile & SEO Google (Mẫu thực tế: patisseriedzung.ca)',
+    item6Title: '3. Website Chuyển Đổi Đa Ngôn Ngữ — 3 Mức Linh Hoạt',
+    item6Subtitle: 'Đủ Xương sống Cốt lõi ở mọi mức giá: Mobile 390px, FR/EN, SEO sạch, GA4 & Luật 25 (Mẫu: patisseriedzung.ca)',
     item6TabHome: '🌐 Trang chủ thực tế',
     item6TabMenu: '🍽️ Menu 44+ món & Bộ lọc',
     item6LiveLabel: '🌐 Xem web mẫu thực tế: patisseriedzung.ca ↗',
     item6Bullets: [
-      'Kiến trúc 5 khu vực hoàn chỉnh như Pâtisserie Dzung: Trang chủ Hero Video điện ảnh (có nút bật/tắt âm & phóng to), Thực đơn tương tác, Trang Đặt tiệc Catering 3 bước, Thư viện Ảnh/Reels kèm Lightbox và trang Thông tin giờ mở cửa / chỉ đường.',
-      'Hệ thống đa ngôn ngữ tức thì (tối đa 3–4 ngôn ngữ: Việt / Pháp / Anh / Hoa): tự động nhận diện ngôn ngữ và chuyển đổi mượt toàn bộ tên món, mô tả, bộ lọc & nút đặt hàng không cần tải lại trang.',
-      'Thực đơn tương tác thông minh (hỗ trợ 40+ món): song song 2 chế độ xem (Bảng Deli nhanh & Thẻ ảnh món ăn), tùy biến option từng món, bộ lọc dị ứng / chế độ ăn (Không đậu phộng, Thuần chay, Không thịt heo, Không sữa, Không gluten) và Giỏ gọi món tự cộng tổng tiền.',
-      'Tích hợp vận hành thực tế tại quán: tự động hiển thị trạng thái Đang mở cửa / Đã đóng cửa theo giờ Montréal, thẻ giới thiệu món sắp ra mắt (Coming Soon Reel), nút gọi điện / chỉ đường Google Maps 1 chạm.',
-      'Tối ưu SEO Google, Đo Lường & Luật 25 Québec: cài đặt sẵn Schema.org (Restaurant/Bakery, giờ mở cửa, menu & đánh giá), Google Search Console, Google Analytics 4 (Consent Mode v2), tùy chọn bản đồ nhiệt Microsoft Clarity, link UTM rút gọn theo tên miền (/ig, /fb, /maps, /qr) và thanh chấp thuận Cookie Luật 25.',
-      'Triển khai & bàn giao vận hành ($700.00): đưa web lên chạy ổn định trên tên miền riêng .ca/.com của quán (miễn phí duy trì server tiêu chuẩn) kèm tối đa 02 vòng tinh chỉnh trong lúc xây dựng. TYM Production lưu trữ & quản lý mã nguồn gốc — sau này khi tiệm cần đổi giá, thêm món hoặc chỉnh sửa nội dung, chỉ cần liên hệ TYM thực hiện (tính phí riêng theo thời điểm/khối lượng; chưa gồm phí mua tên miền ~$15–$25/năm & cổng thanh toán online/POS).'
+      'Mức 1 · Starter ($900 — Cốt lõi đủ chuẩn): Web 1 trang Mobile-First 390px gọn đẹp, song ngữ FR/EN chuẩn OQLF Québec, Menu/Bảng giá rõ ràng, nút Gọi điện/Chỉ đường/Đặt hàng 1 chạm, Technical SEO sạch (H1, Schema, Sitemap không rác), GA4 (Consent Mode v2) & Banner Cookie Luật 25.',
+      'Mức 2 · Pro / Growth ($2,250 — Phổ biến nhất): Toàn bộ Starter + Định hướng Nhận diện 360°, Thực đơn tương tác 40+ món & bộ lọc dị ứng, dọn sạch nền tảng/sitemap lỗi cũ, nhúng Reels, kết nối sâu PikaPoint/OpenTable/Booking, bản đồ nhiệt Microsoft Clarity + 5 link UTM (/ig, /fb, /maps, /qr) & tặng Quick-Fix Google Maps + IG Bio.',
+      'Mức 3 · Flagship ($2,850 — Toàn diện / Đa chi nhánh): Toàn bộ Pro + kiến trúc 5 khu vực như Pâtisserie Dzung (3–4 ngôn ngữ FR/EN/VI/ZH), trang Đặt tiệc Catering 3 bước / Tuyển dụng / Landing QR bao bì riêng, hỗ trợ nhiều chi nhánh & tối ưu A/B testing.',
+      'Triển khai & bàn giao vận hành: Đưa web lên chạy ổn định trên tên miền riêng .ca/.com (miễn phí hosting tĩnh tiêu chuẩn) kèm tối đa 02 vòng chỉnh sửa. TYM Production lưu trữ & quản lý mã nguồn (chưa gồm phí tên miền ~$15–$25/năm & cổng thanh toán POS/online).'
     ],
-    item6CtrlPackage: 'Chọn Gói Thiết kế Website Trọn Gói ($700)',
-    item6OptSelected: 'Gói Website ($700)',
+    item6CtrlPackage: 'Chọn mức Website phù hợp ngân sách',
+    item6OptStarter: 'Starter ($900)',
+    item6OptPro: 'Pro ($2,250)',
+    item6OptFlagship: 'Flagship ($2,850)',
+    item7Title: '4. Tối Ưu Giao Hàng 5 Lớp (Uber Eats · DoorDash · Đặt Trực Tiếp)',
+    item7Subtitle: 'Tối ưu doanh thu App, Upsell Add-on & Thiết kế ngôn ngữ Bill vào Bếp (POS/KDS)',
+    item7TabMenu: '🍽️ Menu & Upsell Add-on',
+    item7TabHero: '🍜 Ảnh Món & Hero App',
+    item7Bullets: [
+      '1. Xóa "đặt hàng mù" (Hình ảnh & Hero): Chuẩn hóa ảnh món & cắt lại Hero Banner sắc nét cho Uber Eats, DoorDash & kênh đặt trực tiếp.',
+      '2. Mô tả song ngữ FR/EN chuẩn Montréal: Sửa sạch lỗi dịch máy, làm rõ thành phần & dị ứng để khách bản xứ tự tin đặt món.',
+      '3. Cấu trúc giá bảo vệ biên lời: Cân đối mức giá trực tiếp vs App giao hàng để không bị lỗ ẩn trước phí hoa hồng 25–30%.',
+      '4. Hệ thống Upselling & Add-on từng món: Gắn cây lựa chọn tăng giá trị đơn AOV (đổi size, thêm thịt/topping, ghép khai vị, đồ uống & Combo).',
+      '5. Thiết kế ngôn ngữ Bill vào Bếp (POS/KDS): Chuẩn hóa mã món & tên in bếp ngắn gọn dễ đọc nhất (tách tên đẹp FR/EN cho khách với tên in bếp + cảnh báo dị ứng IN HOA), giúp bếp ra món nhanh giờ cao điểm & giảm sai sót/refund.'
+    ],
+    item7CtrlTier: 'Chọn mức Tối ưu Giao hàng 5 Lớp',
+    item7OptCore: 'Mức 1 · Chuẩn hóa 5 Lớp ($350)',
+    item7OptFull: 'Mức 2 · Full + Chụp ảnh món & QR ($650)',
+    item8Title: '5. Chụp Ảnh Thương Mại Chuyên Nghiệp Tại Tiệm',
+    item8Subtitle: 'Món ăn / Bộ Nail / Không gian · Hậu kỳ đồng bộ cho Web, Maps, Uber Eats & Social',
+    item8TabBts: '📸 Hậu trường & Ảnh món',
+    item8TabFood: '🥢 Ảnh thương mại hoàn thiện',
+    item8Bullets: [
+      'Mini Shoot kèm dự án ($250): Chụp trực tiếp tại tiệm & hậu kỳ chuẩn màu 8–10 ảnh món chủ lực / bộ nail signature giúp xóa ngay tình trạng trống ảnh.',
+      'Full Shoot chuyên nghiệp ($350): Chụp toàn diện 15–20 ảnh hậu kỳ (món ăn, đồ uống, không gian, mặt tiền) đồng bộ ánh sáng & góc máy chuẩn editorial.',
+      'Lưu ý: Nguyên liệu món ăn hoặc mẫu dịch vụ do tiệm chuẩn bị; bàn giao ảnh độ phân giải cao sẵn dùng cho mọi nền tảng.'
+    ],
+    item8CtrlTier: 'Chọn gói Chụp ảnh Thương mại',
+    item8OptMini: 'Mini Shoot 8–10 ảnh ($250)',
+    item8OptFull: 'Full Shoot 15–20 ảnh ($350)',
+    item9Title: '9. Hậu Dự Án & Chăm Sóc Tăng Trưởng (Tùy Chọn — Không Ràng Buộc)',
+    item9Subtitle: 'Hỗ trợ bởi quy trình AI + Kiểm duyệt trực tiếp · Chọn đúng nhu cầu sau khi Web/App đã chạy',
+    item9Bullets: [
+      'Mức 1 · Care & Maps ($180/tháng): Giữ Web mượt, cập nhật giá/món mới (2 lần/tháng), soạn trả lời Google Reviews FR/EN + cảnh báo review xấu, 2 bài Google Maps & báo cáo GA4 1 trang.',
+      'Mức 2 · Chiến dịch Theo Mùa ($300/đợt — Không phí tháng): Trọn gói các dịp lễ Tết/Valentine/Hè/Noel gồm Banner Web/Maps/App + 4–6 bài FR/EN + 1 clip 20s + file in Poster/Standee CMYK.',
+      'Mức 3 · Growth Có Quay Chụp ($750/tháng): Toàn bộ Mức 1 + 1 buổi trực tiếp tới tiệm quay/chụp mới hàng tháng + 8 bài & 2 Reels FR/EN + tối ưu khuyến mãi App + báo cáo ROI.'
+    ],
+    item9CtrlTier: 'Chọn gói Chăm sóc (Tùy chọn)',
+    item9OptCare: 'Care & Maps ($180/tháng)',
+    item9OptSeasonal: 'Gói Mùa Lễ ($300/đợt)',
+    item9OptGrowth: 'Growth + Quay chụp ($750/tháng)',
+    coreGuaranteeNote: 'Cam kết Cốt lõi TYM: Dù chọn gói Tiết kiệm nhất, mọi dự án Website đều giữ nguyên Mobile 390px chuẩn, Song ngữ FR/EN, Technical SEO sạch, GA4 & Luật 25 Québec.',
+    defaultPresetsHeading: 'Chọn nhanh theo mức ngân sách (bấm để tự cấu hình, vẫn tùy chỉnh thêm/bớt bên dưới):',
+    presetTier1Label: '🟢 Gói 1 · Starter (Web Cốt Lõi FR/EN + Luật 25)',
+    presetTier1Tag: '$900 CAD',
+    presetTier2Label: '🟠 Gói 2 · Growth ★ (Web Pro $2,250 + Delivery 5 Lớp $650)',
+    presetTier2Tag: '$2,900 CAD',
+    presetTier3Label: '⚫ Gói 3 · Flagship 360° (Gói 2 + TV 55" & TYM Screen +$450)',
+    presetTier3Tag: '$3,350 CAD',
     row1aTitle: '1A. Thiết kế Menu Tĩnh (In ấn Letter/A4 hoặc TV)',
     row1bTitle: '1B. Thiết kế Menu Động 4K (Animation từng món)',
-    row3Title: '4. Sáng tạo Video Clip Cơ bản (20 giây/clip)',
-    row4Title: '5. Video Quảng Cáo Influencer / Review Trải Nghiệm (30–35 giây/clip)',
-    row5Title: '6. Thi công Decal Kính Mặt Tiền (Tối thiểu 2 mặt)',
-    row6Title: '3. Thiết kế & Xây dựng Website Trọn Gói (Mẫu: patisseriedzung.ca)',
-    row6UnitLabel: '$700.00 / website trọn gói',
+    row3Title: '6. Sáng tạo Video Clip Cơ bản (20 giây/clip)',
+    row4Title: '7. Video Quảng Cáo UGC / Influencer Review (30–35 giây/clip)',
+    row5Title: '8. Thi công Decal Kính Mặt Tiền (Tối thiểu 2 mặt)',
+    row6Title: '3. Thiết kế & Xây dựng Website Chuyển Đổi (FR/EN + Luật 25)',
+    row6UnitLabel: '$900 / $2,250 / $2,850',
+    row7Title: '4. Tối ưu Giao Hàng 5 Lớp (Uber Eats · DoorDash · POS/KDS)',
+    row7UnitLabel: '$350 (Chuẩn hóa) / $650 (Full + Ảnh & QR)',
+    row8Title: '5. Chụp Ảnh Thương Mại Tại Tiệm',
+    row8UnitLabel: '$250 (Mini) / $350 (Full)',
+    row9Title: '9. Hậu Dự Án & Chăm Sóc Tăng Trưởng (Tùy chọn)',
+    row9UnitLabel: '$180/tháng · $300/đợt · $750/tháng',
     summaryCaption: 'Bảng Tổng Hợp & Dự Toán Chi Phí Dịch Vụ',
     colService: 'Hạng Mục Dịch Vụ',
     colUnitPrice: 'Đơn Giá Chuẩn',
@@ -311,7 +374,7 @@ const copyText = {
     item2Opt55: '55" TV ($450)',
     item2Opt65: '65" TV (+$150 = $600)',
     item2CtrlExtra: 'Extra 20s Clips ($100/clip)',
-    item3Title: '4. Basic Promotional Video Clip',
+    item3Title: '6. Basic Promotional Video Clip',
     item3Subtitle: '20-second spotlight video clip for TV Display or Social Media (Reels / TikTok)',
     item3Bullets: [
       'Production of 01 short promotional clip (20 seconds) spotlighting 01 dish/product or 01 promotion (concept, single-subject motion animation, title overlay & background music).',
@@ -320,16 +383,16 @@ const copyText = {
       'Note: Includes up to 02 revisions for text/timing details.'
     ],
     item3CtrlClips: 'Basic 20s Video Clips ($100/clip)',
-    item4Title: '5. Influencer / UGC Tasting Review Ad Video',
+    item4Title: '7. Influencer / UGC Tasting Review Ad Video',
     item4Subtitle: 'Social Reels / TikTok ad featuring on-camera product tasting & review (30–35 sec / clip)',
     item4Bullets: [
       'Scripted UGC / Influencer tasting production: attention-grabbing opening hook, unboxing, close-up food showcase, and authentic on-camera reaction & first bite.',
       'Fast-paced Reels / TikTok editing with top safe-zone story progress pills (hook, texture showcase, ASMR crunch bite, 10/10 verdict) engineered for high watch time.',
-      'Animated motion-graphics typography: bold dish headline & price callouts, floating ingredient tags, synchronized bilingual subtitles, expressive effects, ASMR audio cues, and background soundtrack.',
+      'Animated motion-graphics typography: bold dish headline & price callouts, floating ingredient tags, synchronized bilingual FR/EN subtitles, expressive effects, ASMR audio cues, and background soundtrack.',
       'Branded storefront closing CTA bar (shop name, dish price, street address, phone, opening hours). Delivered in 9:16 Full HD, 30–35 seconds/clip (includes up to 02 revisions; preview shows a 20s format demo).'
     ],
-    item4CtrlClips: 'Influencer / Review Ad Clips 30–35s ($150/clip)',
-    item5Title: '6. Storefront Window Decal Installation',
+    item4CtrlClips: 'UGC / Influencer Review Ad Clips 30–35s ($200/clip)',
+    item5Title: '8. Storefront Window Decal Installation',
     item5Subtitle: 'On-site measurement, surface prep & installation (Minimum 02 glass panels)',
     item5Bullets: [
       'On-site measurement, glass surface cleaning, and professional storefront decal installation.',
@@ -339,28 +402,79 @@ const copyText = {
     ],
     item5CtrlPanels: 'Glass Panels to Install ($100/panel, min 2)',
     item5CtrlDesign: 'New Decal Design Layouts ($200/layout)',
-    item6Title: '3. Custom Brand & Restaurant Website Package',
-    item6Subtitle: 'Multilingual F&B website optimized for mobile & Google SEO (Live reference: patisseriedzung.ca)',
+    item6Title: '3. Multilingual Conversion Website — 3 Flexible Tiers',
+    item6Subtitle: 'Core essentials guaranteed at every tier: Mobile 390px, FR/EN, Clean SEO, GA4 & Law 25 (Ref: patisseriedzung.ca)',
     item6TabHome: '🌐 Live Hero View',
     item6TabMenu: '🍽️ 44+ Dish Menu & Filters',
     item6LiveLabel: '🌐 View live example: patisseriedzung.ca ↗',
     item6Bullets: [
-      'Complete 5-view architecture (modeled after Pâtisserie Dzung): Hero cinema video player (mute & fullscreen controls), Interactive Menu, 3-step Catering & Events page, Photo/Reel Gallery with Lightbox, and Store Story/Visit view.',
-      'Instant multilingual switching (up to 3–4 languages: FR / EN / VI / ZH): translates full menus, descriptions, allergen notices, and booking prompts cleanly with zero page reload.',
-      'Smart Interactive Menu (supports 40+ dishes): dual Deli Board & Photo Card layouts, dish option pickers, live allergen/dietary filters (Peanut-Free, Vegan, Pork-Free option, Dairy-Free, Gluten-Free) + auto-calculating Quick Order Cart.',
-      'Built for real store operations: automated Montréal live Open/Closed & holiday banner status, Coming Soon dish teaser reel card, 1-tap phone call & Google Maps directions.',
-      'Technical SEO, Analytics & Québec Law 25: Schema.org Restaurant/Bakery structured data (GPS, hours, reviews & full hasMenu), Google Search Console, Google Analytics 4 (Consent Mode v2), optional Microsoft Clarity heatmaps, branded short UTM links (/ig, /fb, /maps, /qr) & Law 25 opt-in privacy banner.',
-      'Live launch & managed operations ($700.00): deployed on your custom .ca/.com domain (free standard server hosting) with up to 02 revision rounds during the build. TYM Production retains and manages the original source code — whenever you need future price updates, new items, or content edits, simply reach out to TYM (billed per request/scope; excludes ~$15–$25/yr domain registration & paid POS/online payment gateways).'
+      'Tier 1 · Starter ($900 — Core Essentials): Crisp single-page Mobile-First 390px site, bilingual FR/EN (Québec OQLF), clear menu/pricing, 1-tap Call/Directions/Order CTAs, clean Technical SEO (H1, Schema, clean sitemap), GA4 (Consent Mode v2) & Law 25 Cookie/Privacy compliance.',
+      'Tier 2 · Pro / Growth ($2,250 — Most Popular): Everything in Starter + 360° Brand Direction, 40+ dish interactive menu with allergen filters, legacy platform/sitemap cleanup, embedded Reels, deep PikaPoint/OpenTable/Booking wiring, Microsoft Clarity + 5 UTM short links & Google Maps/IG Bio Quick-Fix.',
+      'Tier 3 · Flagship ($2,850 — Full / Multi-Site): Everything in Pro + full 5-view architecture (3–4 languages FR/EN/VI/ZH), 3-step Catering & Events / Careers / O2O QR packaging pages, multi-location support & conversion A/B testing.',
+      'Managed launch: Deployed on your .ca/.com domain (free standard static hosting) with up to 02 revision rounds. TYM Production hosts & manages source code (excludes ~$15–$25/yr domain renewal & paid POS/online payment gateways).'
     ],
-    item6CtrlPackage: 'Select Turnkey Website Package ($700)',
-    item6OptSelected: 'Website Package ($700)',
+    item6CtrlPackage: 'Select Website Tier for Your Budget',
+    item6OptStarter: 'Starter ($900)',
+    item6OptPro: 'Pro ($2,250)',
+    item6OptFlagship: 'Flagship ($2,850)',
+    item7Title: '4. 5-Layer Delivery Apps Optimization (Uber Eats · DoorDash · Direct)',
+    item7Subtitle: 'Front-End Revenue & Upsell Add-Ons + Back-End Kitchen Bill (POS/KDS) Engineering',
+    item7TabMenu: '🍽️ Menu & Upsell Add-Ons',
+    item7TabHero: '🍜 Food Photos & App Hero',
+    item7Bullets: [
+      '1. End Blind Ordering (Photos & Hero): Standardize dish photography and hero banner framing across Uber Eats, DoorDash & Direct ordering.',
+      '2. Natural Montréal FR/EN Menu Copy: Fix machine translations and highlight ingredients/allergens so local diners order with confidence.',
+      '3. Margin-Safe Pricing Architecture: Align dine-in, direct pickup, and delivery app prices to protect margins against 25–30% commissions.',
+      '4. Modifier & Add-On Upsell Trees: Engineer smart upsells (size upgrades, extra protein, side appetizers, drinks & combos) to lift average order value (AOV).',
+      '5. Kitchen Bill & POS/KDS Language Design: Map customer-facing FR/EN titles to ultra-fast, short kitchen ticket aliases & UPPERCASE allergen alerts so your kitchen executes peak rush orders faster with fewer errors/refunds.'
+    ],
+    item7CtrlTier: 'Select 5-Layer Delivery Tier',
+    item7OptCore: 'Tier 1 · 5-Layer Setup ($350)',
+    item7OptFull: 'Tier 2 · Full + Photo Shoot & QR ($650)',
+    item8Title: '5. On-Site Commercial Photography Session',
+    item8Subtitle: 'Food / Nail Art / Interior · Color-graded for Website, Maps, Uber Eats & Social',
+    item8TabBts: '📸 Studio Lighting & BTS',
+    item8TabFood: '🥢 Final Commercial Shots',
+    item8Bullets: [
+      'Mini Shoot Add-On ($250): On-site shoot & retouching of 8–10 signature dishes or nail sets to immediately eliminate missing menu photos.',
+      'Full Commercial Shoot ($350): Comprehensive 15–20 retouched editorial shots (dishes, drinks, interior, storefront) with consistent studio lighting.',
+      'Note: Food ingredients or service models provided by client; delivered in high resolution ready for web, print, and delivery apps.'
+    ],
+    item8CtrlTier: 'Select Photography Tier',
+    item8OptMini: 'Mini Shoot 8–10 photos ($250)',
+    item8OptFull: 'Full Shoot 15–20 photos ($350)',
+    item9Title: '9. Post-Launch Care & Growth (Optional — Zero Lock-In)',
+    item9Subtitle: 'AI-assisted workflows + Founder creative QA · Available anytime after launch',
+    item9Bullets: [
+      'Tier 1 · Care & Maps ($180/mo): Site upkeep, price/menu updates (2x/mo), FR/EN Google Review reply drafts + negative review alerts, 2 Maps posts & 1-page GA4 report.',
+      'Tier 2 · Seasonal Campaign Pack ($300/campaign — No monthly fee): Holiday/launch sprint (Lunar New Year, Valentine, Summer, Christmas) with Web/Maps/App banners + 4–6 FR/EN posts + 1x 20s clip + CMYK print Poster/Standee file.',
+      'Tier 3 · Monthly Growth + On-Site Shoot ($750/mo): Everything in Care + 1 monthly on-site photo/video session + 8 FR/EN posts & 2 Reels + delivery promo tuning + ROI report.'
+    ],
+    item9CtrlTier: 'Select Optional Care Tier',
+    item9OptCare: 'Care & Maps ($180/mo)',
+    item9OptSeasonal: 'Seasonal Pack ($300/run)',
+    item9OptGrowth: 'Growth + Shoot ($750/mo)',
+    coreGuaranteeNote: 'TYM Core Guarantee: Even at our most affordable Starter tier, every website includes Mobile-First 390px UX, FR/EN bilingual compliance, clean SEO, GA4 & Québec Law 25.',
+    defaultPresetsHeading: 'Quick budget presets (1-click estimate — customize any item freely below):',
+    presetTier1Label: '🟢 Tier 1 · Starter (Core Website FR/EN + Law 25)',
+    presetTier1Tag: '$900 CAD',
+    presetTier2Label: '🟠 Tier 2 · Growth ★ (Web Pro $2,250 + 5-Layer Delivery $650)',
+    presetTier2Tag: '$2,900 CAD',
+    presetTier3Label: '⚫ Tier 3 · Flagship 360° (Growth + 55" TV & TYM Screen +$450)',
+    presetTier3Tag: '$3,350 CAD',
     row1aTitle: '1A. Static Menu Design (Letter/A4 Print or TV)',
     row1bTitle: '1B. Animated Digital Menu 4K (Per-Dish Animation)',
-    row3Title: '4. Basic Promotional Video Clip (20s / clip)',
-    row4Title: '5. Influencer / UGC Tasting Review Video (30–35s / clip)',
-    row5Title: '6. Storefront Window Decal Installation (Min. 2 panels)',
-    row6Title: '3. Custom Brand & Restaurant Website (Ref: patisseriedzung.ca)',
-    row6UnitLabel: '$700.00 / turnkey website',
+    row3Title: '6. Basic Promotional Video Clip (20s / clip)',
+    row4Title: '7. Influencer / UGC Tasting Review Video (30–35s / clip)',
+    row5Title: '8. Storefront Window Decal Installation (Min. 2 panels)',
+    row6Title: '3. Multilingual Conversion Website (FR/EN + Law 25)',
+    row6UnitLabel: '$900 / $2,250 / $2,850',
+    row7Title: '4. 5-Layer Delivery Apps Optimization (Uber Eats · DoorDash · POS/KDS)',
+    row7UnitLabel: '$350 (Setup) / $650 (Full + Photo & QR)',
+    row8Title: '5. On-Site Commercial Photography Session',
+    row8UnitLabel: '$250 (Mini) / $350 (Full)',
+    row9Title: '9. Post-Launch Care & Growth (Optional)',
+    row9UnitLabel: '$180/mo · $300/run · $750/mo',
     summaryCaption: 'Quotation Summary & Live Budget Estimator',
     colService: 'Service Item',
     colUnitPrice: 'Standard Rate',
@@ -494,7 +608,7 @@ const copyText = {
     item2Opt55: 'TV 55" (450 $)',
     item2Opt65: 'TV 65" (+150 $ = 600 $)',
     item2CtrlExtra: 'Clips supplémentaires 20s (100 $/clip)',
-    item3Title: '4. Création de Clip Vidéo de Base',
+    item3Title: '6. Création de Clip Vidéo de Base',
     item3Subtitle: 'Clip promotionnel de 20 secondes pour TV ou Réseaux Sociaux (Reels / TikTok)',
     item3Bullets: [
       'Production d’un clip court (20 secondes) mettant en vedette 01 plat/produit ou 01 promotion (concept, animation de base sur 1 sujet, titrage et musique).',
@@ -503,16 +617,16 @@ const copyText = {
       'Note : Inclut jusqu’à 02 révisions de détails.'
     ],
     item3CtrlClips: 'Nombre de Clips de Base 20s (100 $/clip)',
-    item4Title: '5. Vidéo Publicitaire Influenceur / Dégustation Produit',
+    item4Title: '7. Vidéo Publicitaire UGC / Influenceur Dégustation',
     item4Subtitle: 'Clip Reels / TikTok avec dégustation & réaction authentique face caméra (30–35 s / clip)',
     item4Bullets: [
       'Scénario et tournage style UGC / Influenceur : accroche visuelle dès les premières secondes, ouverture du plat, gros plans gourmands et réaction authentique à la dégustation.',
       'Montage dynamique optimisé pour Reels / TikTok avec barre de progression en zone sécurisée (accroche, texture, bouchée ASMR, note 10/10) pour maximiser la rétention.',
-      'Habillage graphique animé : titres d’accroche et prix, étiquettes flottantes des ingrédients, sous-titres bilingues synchronisés, effets visuels, bruitages ASMR et musique rythmée.',
+      'Habillage graphique animé : titres d’accroche et prix, étiquettes flottantes des ingrédients, sous-titres bilingues FR/EN synchronisés, effets visuels, bruitages ASMR et musique rythmée.',
       'Bandeau final complet du commerce (nom, tarif du plat, adresse, téléphone, heures d’ouverture). Format vertical 9:16 Full HD, durée standard 30–35 secondes/clip (jusqu’à 02 révisions incluses ; l’aperçu montre une démo de 20s).'
     ],
-    item4CtrlClips: 'Nombre de Vidéos Influenceur 30–35s (150 $/clip)',
-    item5Title: '6. Pose de Décalque sur Vitrine',
+    item4CtrlClips: 'Nombre de Vidéos UGC / Influenceur 30–35s (200 $/clip)',
+    item5Title: '8. Pose de Décalque sur Vitrine',
     item5Subtitle: 'Prise de mesures, nettoyage et pose sur vitrine (Minimum 02 panneaux)',
     item5Bullets: [
       'Prise de mesures sur place, nettoyage des vitres et pose professionnelle de décalque en façade.',
@@ -522,28 +636,79 @@ const copyText = {
     ],
     item5CtrlPanels: 'Vitres à poser (100 $/vitre, min 2)',
     item5CtrlDesign: 'Nouvelles maquettes de décalque (200 $/maquette)',
-    item6Title: '3. Conception & Développement de Site Web Sur Mesure',
-    item6Subtitle: 'Site vitrine F&B multilingue, rapide sur mobile & optimisé SEO Google (Réf. : patisseriedzung.ca)',
+    item6Title: '3. Site Web de Conversion Multilingue — 3 Niveaux Flexibles',
+    item6Subtitle: 'Essentiels garantis à chaque niveau : Mobile 390px, FR/EN, SEO propre, GA4 & Loi 25 (Réf. : patisseriedzung.ca)',
     item6TabHome: '🌐 Accueil en direct',
     item6TabMenu: '🍽️ Menu 44+ plats & Filtres',
     item6LiveLabel: '🌐 Voir le site réel : patisseriedzung.ca ↗',
     item6Bullets: [
-      'Architecture complète en 5 vues (modèle Pâtisserie Dzung) : Hero vidéo cinématographique (son/plein écran), Menu interactif, page Traiteur en 3 étapes, Galerie Photos/Reels avec Lightbox et page Visite/Horaires.',
-      'Changement de langue instantané (jusqu’à 3–4 langues : FR / EN / VI / ZH) : traduit menus, descriptions, filtres et appels à l’action sans rechargement.',
-      'Menu interactif 40+ plats : double affichage (Tableau Deli rapide & Cartes photo), sélecteur d’options, filtres allergènes/régimes (Sans arachides, Végétal, Sans porc, Sans lactose, Sans gluten) et panier d’estimation rapide.',
-      'Fonctionnalités métier réelles : statut Ouvert / Fermé automatique selon l’heure de Montréal (et avis de congé), carte teaser vidéo de nouveauté, appel et itinéraire Google Maps en 1 clic.',
-      'SEO technique, analytique & Loi 25 : données structurées Schema.org Restaurant/Bakery, Google Search Console, Google Analytics 4 (Consent Mode v2), option heatmaps Microsoft Clarity, liens UTM courts sur votre domaine (/ig, /fb, /maps, /qr) et bannière de consentement Loi 25 du Québec.',
-      'Mise en ligne & gestion opérationnelle (700,00 $) : déploiement sous votre domaine .ca/.com (hébergement serveur standard gratuit) avec jusqu’à 02 séries d’ajustements en cours de création. TYM Production conserve et gère le code source d’origine — pour toute future mise à jour de prix, ajout de plats ou retouche de contenu, il suffit de contacter TYM (facturé à la demande selon l’ampleur ; hors achat du domaine ~15–25 $/an et passerelle POS/paiement en ligne).'
+      'Niveau 1 · Starter (900 $ — Essentiel complet) : Site 1 page Mobile-First 390px, bilingue FR/EN conforme OQLF, menu/tarifs clairs, boutons Appel/Itinéraire/Commande en 1 clic, SEO technique propre (H1, Schema, Sitemap sain), GA4 (Consent Mode v2) & bannière Loi 25 Québec.',
+      'Niveau 2 · Pro / Croissance (2 250 $ — Le plus populaire) : Tout Starter + Direction de Marque 360°, Menu interactif 40+ plats avec filtres allergènes, nettoyage d’ancien site/sitemap, intégration Reels, connexion PikaPoint/OpenTable/Réservation, Microsoft Clarity + 5 liens UTM & Quick-Fix Google Maps/IG.',
+      'Niveau 3 · Flagship (2 850 $ — Complet / Multi-succursales) : Tout Pro + architecture 5 vues (3–4 langues FR/EN/VI/ZH), page Traiteur 3 étapes / Carrières / QR emballage, support multi-adresses & tests A/B.',
+      'Mise en ligne gérée : Déployé sur votre domaine .ca/.com (hébergement statique standard gratuit) avec 02 séries de révisions. TYM Production gère le code source (hors renouvellement domaine ~15–25 $/an et passerelle POS/paiement).'
     ],
-    item6CtrlPackage: 'Choisir le Forfait Site Web Clé en Main (700 $)',
-    item6OptSelected: 'Forfait Site Web (700 $)',
+    item6CtrlPackage: 'Choisir le niveau Site Web selon votre budget',
+    item6OptStarter: 'Starter (900 $)',
+    item6OptPro: 'Pro (2 250 $)',
+    item6OptFlagship: 'Flagship (2 850 $)',
+    item7Title: '4. Optimisation Livraison 5 Couches (Uber Eats · DoorDash · Direct)',
+    item7Subtitle: 'Revenus Front-End, Upsell Add-on & Langage des Billets Cuisine (POS/KDS)',
+    item7TabMenu: '🍽️ Menu & Upsell Add-on',
+    item7TabHero: '🍜 Photos Plats & Bannière',
+    item7Bullets: [
+      '1. Finir la commande à l’aveugle (Photos & Hero) : Photos de plats uniformisées et bannière Hero recadrée sur Uber Eats, DoorDash & commande directe.',
+      '2. Rédaction FR/EN naturelle (Montréal) : Correction des erreurs de traduction, ingrédients et allergènes clairs pour rassurer les clients locaux.',
+      '3. Structure tarifaire protégeant vos marges : Équilibrage prix sur place vs applis pour éviter les pertes liées aux commissions de 25–30 %.',
+      '4. Arbre d’Upsell & Add-ons par plat : Options intelligentes (format, extra viande, entrées, boissons & combos) pour augmenter le panier moyen (AOV).',
+      '5. Langage des Billets Cuisine (POS/KDS) : Séparation entre le nom séduisant FR/EN client et l’alias court/lisible imprimé en cuisine + alertes allergènes EN MAJUSCULES pour accélérer le service et réduire les erreurs/remboursements.'
+    ],
+    item7CtrlTier: 'Choisir le niveau Livraison 5 Couches',
+    item7OptCore: 'Niveau 1 · Config 5 Couches (350 $)',
+    item7OptFull: 'Niveau 2 · Complet + Photos & QR (650 $)',
+    item8Title: '5. Séance Photo Commerciale Sur Place',
+    item8Subtitle: 'Plats / Ongles / Ambiance · Retouche homogène pour Web, Maps, Uber Eats & Réseaux',
+    item8TabBts: '📸 Éclairage Studio & Coulisses',
+    item8TabFood: '🥢 Photos Finales Commerciales',
+    item8Bullets: [
+      'Mini Shoot (250 $) : Prise de vue sur place et retouche de 8–10 plats ou poses phares pour combler immédiatement les visuels manquants.',
+      'Full Shoot Commercial (350 $) : 15–20 photos éditoriales retouchées (plats, boissons, salle, façade) avec éclairage studio uniforme.',
+      'Note : Ingrédients ou modèles fournis par le commerce ; remise en haute résolution prête pour web, impression et applis.'
+    ],
+    item8CtrlTier: 'Choisir le forfait Photo',
+    item8OptMini: 'Mini Shoot 8–10 photos (250 $)',
+    item8OptFull: 'Full Shoot 15–20 photos (350 $)',
+    item9Title: '9. Suivi Après-Lancement & Croissance (Optionnel — Sans Engagement)',
+    item9Subtitle: 'Assisté par IA + Validation créative directe · Flexible selon votre saison',
+    item9Bullets: [
+      'Niveau 1 · Care & Maps (180 $/mois) : Maintien du site, mises à jour prix/menu (2x/mois), réponses aux avis Google FR/EN + alertes avis négatifs, 2 publications Maps & rapport GA4.',
+      'Niveau 2 · Pack Saisonnier (300 $/campagne — Sans abonnement) : Campagne clé en main (Fêtes, Saint-Valentin, Été) : bannières Web/Maps/App + 4–6 posts FR/EN + 1 clip 20s + fichier CMYK Affiche/Chevalet.',
+      'Niveau 3 · Croissance + Tournage Sur Place (750 $/mois) : Tout Care + 1 séance photo/vidéo mensuelle sur place + 8 posts & 2 Reels FR/EN + promos applis + rapport ROI.'
+    ],
+    item9CtrlTier: 'Choisir le suivi optionnel',
+    item9OptCare: 'Care & Maps (180 $/mois)',
+    item9OptSeasonal: 'Pack Saisonnier (300 $/camp.)',
+    item9OptGrowth: 'Croissance + Shoot (750 $/mois)',
+    coreGuaranteeNote: 'Garantie Essentielle TYM : Même au niveau Starter, chaque site inclut Mobile 390px, bilinguisme FR/EN OQLF, SEO technique propre, GA4 et conformité Loi 25 Québec.',
+    defaultPresetsHeading: 'Sélection rapide par budget (1 clic — personnalisable librement ci-dessous) :',
+    presetTier1Label: '🟢 Forfait 1 · Starter (Site Web Cœur FR/EN + Loi 25)',
+    presetTier1Tag: '900 $ CAD',
+    presetTier2Label: '🟠 Forfait 2 · Croissance ★ (Web Pro 2 250 $ + Livraison 5 Couches 650 $)',
+    presetTier2Tag: '2 900 $ CAD',
+    presetTier3Label: '⚫ Forfait 3 · Flagship 360° (Forfait 2 + TV 55" & TYM Screen +450 $)',
+    presetTier3Tag: '3 350 $ CAD',
     row1aTitle: '1A. Conception Menu Statique (Impression Lettre/A4 ou TV)',
     row1bTitle: '1B. Conception Menu Animé 4K (Animation par plat)',
-    row3Title: '4. Création de Clip Vidéo de Base (20s / clip)',
-    row4Title: '5. Vidéo Publicitaire Influenceur / Dégustation (30–35s / clip)',
-    row5Title: '6. Pose de Décalque sur Vitrine (Min. 2 vitres)',
-    row6Title: '3. Site Web Sur Mesure Multilingue (Réf. : patisseriedzung.ca)',
-    row6UnitLabel: '700,00 $ / forfait clé en main',
+    row3Title: '6. Création de Clip Vidéo de Base (20s / clip)',
+    row4Title: '7. Vidéo Publicitaire UGC / Influenceur (30–35s / clip)',
+    row5Title: '8. Pose de Décalque sur Vitrine (Min. 2 vitres)',
+    row6Title: '3. Site Web de Conversion Multilingue (FR/EN + Loi 25)',
+    row6UnitLabel: '900 $ / 2 250 $ / 2 850 $',
+    row7Title: '4. Optimisation Livraison 5 Couches (Uber Eats · DoorDash · POS/KDS)',
+    row7UnitLabel: '350 $ (Config) / 650 $ (Complet + Photos & QR)',
+    row8Title: '5. Séance Photo Commerciale Sur Place',
+    row8UnitLabel: '250 $ (Mini) / 350 $ (Full)',
+    row9Title: '9. Suivi Après-Lancement & Croissance (Optionnel)',
+    row9UnitLabel: '180 $/mois · 300 $/camp. · 750 $/mois',
     summaryCaption: 'Récapitulatif du Devis & Calculateur de Budget',
     colService: 'Service',
     colUnitPrice: 'Tarif Unitaire',
@@ -648,19 +813,38 @@ export default function InteractiveQuoteSection({
     validityDays: 30
   });
 
-  const toQuoteSelections = (s?: TokenSelections): QuoteSelections => ({
-    ...ZERO_SELECTIONS,
-    staticMenuPages: Number(s?.staticMenuPages ?? 0),
-    animatedMenuScreens: Number(s?.animatedMenuScreens ?? 0),
-    decalPanels: Number(s?.decalPanels ?? 0),
-    decalDesignCount: Number(s?.decalDesignCount ?? 0),
-    tvComboSelected: Boolean(s?.tvComboSelected),
-    tvSize: s?.tvSize === '65' ? '65' : '55',
-    tvExtraClips: Number(s?.tvExtraClips ?? 0),
-    basicClips: Number(s?.basicClips ?? 0),
-    influencerClips: Number(s?.influencerClips ?? 0),
-    websiteSelected: Boolean(s?.websiteSelected)
-  });
+  const toQuoteSelections = (s?: TokenSelections): QuoteSelections => {
+    const resolvedWebTier: WebsiteTier =
+      s?.websiteTier === 'starter' ||
+      s?.websiteTier === 'pro' ||
+      s?.websiteTier === 'flagship' ||
+      s?.websiteTier === 'none'
+        ? s.websiteTier
+        : s?.websiteSelected
+          ? 'starter'
+          : 'none';
+    return {
+      ...ZERO_SELECTIONS,
+      staticMenuPages: Number(s?.staticMenuPages ?? 0),
+      animatedMenuScreens: Number(s?.animatedMenuScreens ?? 0),
+      decalPanels: Number(s?.decalPanels ?? 0),
+      decalDesignCount: Number(s?.decalDesignCount ?? 0),
+      tvComboSelected: Boolean(s?.tvComboSelected),
+      tvSize: s?.tvSize === '65' ? '65' : '55',
+      tvExtraClips: Number(s?.tvExtraClips ?? 0),
+      basicClips: Number(s?.basicClips ?? 0),
+      influencerClips: Number(s?.influencerClips ?? 0),
+      websiteSelected: resolvedWebTier !== 'none',
+      websiteTier: resolvedWebTier,
+      deliveryTier:
+        s?.deliveryTier === 'core' || s?.deliveryTier === 'full' ? s.deliveryTier : 'none',
+      photoTier: s?.photoTier === 'mini' || s?.photoTier === 'full' ? s.photoTier : 'none',
+      careTier:
+        s?.careTier === 'care' || s?.careTier === 'seasonal' || s?.careTier === 'growth'
+          ? s.careTier
+          : 'none'
+    };
+  };
 
   // Determine initial quote strictly from signed ?q= token, short ID, or public Standard Rate Card (ZERO client PII in bundle)
   const buildStandardProfile = (langCode: string = language): ClientProfile => {
@@ -723,7 +907,24 @@ export default function InteractiveQuoteSection({
         }
       }
 
-      // Allow anonymous numeric estimate links only (?smenu=...&amenu=...), keeping zero client identity
+      // Allow anonymous numeric estimate links only (?smenu=...&web=pro&deliv=full...), keeping zero client identity
+      const rawWeb = params.get('web');
+      const webTierParam: WebsiteTier =
+        rawWeb === 'starter' || rawWeb === 'pro' || rawWeb === 'flagship'
+          ? rawWeb
+          : rawWeb === '1'
+            ? 'starter'
+            : 'none';
+      const rawDeliv = params.get('deliv');
+      const delivTierParam: DeliveryTier =
+        rawDeliv === 'core' || rawDeliv === 'full' ? rawDeliv : 'none';
+      const rawPhoto = params.get('photo');
+      const photoTierParam: PhotoTier =
+        rawPhoto === 'mini' || rawPhoto === 'full' ? rawPhoto : 'none';
+      const rawCare = params.get('care');
+      const careTierParam: CareTier =
+        rawCare === 'care' || rawCare === 'seasonal' || rawCare === 'growth' ? rawCare : 'none';
+
       return {
         activeToken: null,
         hasAdminParam,
@@ -741,7 +942,11 @@ export default function InteractiveQuoteSection({
           tvExtraClips: Number(params.get('extra') ?? 0),
           basicClips: Number(params.get('clip') ?? 0),
           influencerClips: Number(params.get('uclip') ?? 0),
-          websiteSelected: params.get('web') === '1'
+          websiteSelected: webTierParam !== 'none',
+          websiteTier: webTierParam,
+          deliveryTier: delivTierParam,
+          photoTier: photoTierParam,
+          careTier: careTierParam
         }
       };
     }
@@ -817,10 +1022,12 @@ export default function InteractiveQuoteSection({
     setClientProfile((prev) => (prev.id === 'standard' ? buildStandardProfile(language) : prev));
   }, [language]);
 
-  // Media preview tabs inside Card 1, Card 2 (TV Combo), and Card 6 (Website)
+  // Media preview tabs inside Card 1, Card 2 (TV Combo), Card 3 (Website), Card 4 (Delivery), Card 5 (Photo)
   const [item1MediaTab, setItem1MediaTab] = useState<'animated' | 'static'>('animated');
   const [tvMediaTab, setTvMediaTab] = useState<'realtv' | 'sampleclip'>('realtv');
   const [item6MediaTab, setItem6MediaTab] = useState<'home' | 'menu'>('home');
+  const [deliveryMediaTab, setDeliveryMediaTab] = useState<'menu' | 'hero'>('menu');
+  const [photoMediaTab, setPhotoMediaTab] = useState<'bts' | 'food'>('bts');
 
   // Copy link notification state
   const [copiedLink, setCopiedLink] = useState(false);
@@ -1014,10 +1221,45 @@ export default function InteractiveQuoteSection({
   const decalInstallSubtotal = selections.decalPanels * rates.decalPerPanel;
   const decalDesignSubtotal = selections.decalDesignCount * rates.decalDesignPerLayout;
   const item5Subtotal = decalInstallSubtotal + decalDesignSubtotal;
-  const item6Subtotal = selections.websiteSelected ? rates.websitePackage : 0;
+  const item6Subtotal =
+    selections.websiteTier === 'flagship'
+      ? rates.websiteFlagship
+      : selections.websiteTier === 'pro'
+        ? rates.websitePro
+        : selections.websiteTier === 'starter'
+          ? rates.websiteStarter
+          : 0;
+  const item7Subtotal =
+    selections.deliveryTier === 'full'
+      ? rates.deliveryFull
+      : selections.deliveryTier === 'core'
+        ? rates.deliveryCore
+        : 0;
+  const item8Subtotal =
+    selections.photoTier === 'full'
+      ? rates.photoFull
+      : selections.photoTier === 'mini'
+        ? rates.photoMini
+        : 0;
+  const item9Subtotal =
+    selections.careTier === 'growth'
+      ? rates.careGrowthMonthly
+      : selections.careTier === 'seasonal'
+        ? rates.careSeasonal
+        : selections.careTier === 'care'
+          ? rates.careMonthly
+          : 0;
 
   const grandTotal =
-    item1Subtotal + item2Subtotal + item3Subtotal + item4Subtotal + item5Subtotal + item6Subtotal;
+    item1Subtotal +
+    item2Subtotal +
+    item3Subtotal +
+    item4Subtotal +
+    item5Subtotal +
+    item6Subtotal +
+    item7Subtotal +
+    item8Subtotal +
+    item9Subtotal;
   const depositAmount = Math.round(grandTotal * (clientProfile.depositPercent / 100) * 100) / 100;
   const balanceAmount = Math.round((grandTotal - depositAmount) * 100) / 100;
 
@@ -1049,8 +1291,17 @@ export default function InteractiveQuoteSection({
     url.searchParams.set('uclip', String(selections.influencerClips));
     url.searchParams.set('decal', String(selections.decalPanels));
     url.searchParams.set('ddesign', String(selections.decalDesignCount));
-    if (selections.websiteSelected) {
-      url.searchParams.set('web', '1');
+    if (selections.websiteTier !== 'none') {
+      url.searchParams.set('web', selections.websiteTier);
+    }
+    if (selections.deliveryTier !== 'none') {
+      url.searchParams.set('deliv', selections.deliveryTier);
+    }
+    if (selections.photoTier !== 'none') {
+      url.searchParams.set('photo', selections.photoTier);
+    }
+    if (selections.careTier !== 'none') {
+      url.searchParams.set('care', selections.careTier);
     }
     url.hash = encodeURIComponent('section-Pricing & Services');
     return url.toString();
@@ -1224,6 +1475,35 @@ export default function InteractiveQuoteSection({
   const mediaInfluencerClip = '/Media/quote-showcase/clip-influencer-demo.mp4';
   const mediaWebsiteHome = '/Media/quote-showcase/patisserie-dzung-home.jpg';
   const mediaWebsiteMenu = '/Media/quote-showcase/patisserie-dzung-menu.jpg';
+  const mediaDeliveryHero = '/Media/posters/Pho_Soupe_720p.jpg';
+  const mediaPhotoBts = '/Media/posters/studio-bts-food-closeup.jpg';
+  const mediaPhotoFood = encodeMediaPath('/Media/posters/House Grill Rice Pork 720p.jpg');
+  const mediaCareGrowth = '/Media/quote-showcase/patisserie-dzung-instagram.jpg';
+
+  const defaultDynamicPresets: QuotePresetOption[] = [
+    {
+      label: c.presetTier1Label,
+      priceTag: c.presetTier1Tag,
+      selections: { websiteSelected: true, websiteTier: 'starter' }
+    },
+    {
+      label: c.presetTier2Label,
+      priceTag: c.presetTier2Tag,
+      selections: { websiteSelected: true, websiteTier: 'pro', deliveryTier: 'full' }
+    },
+    {
+      label: c.presetTier3Label,
+      priceTag: c.presetTier3Tag,
+      selections: {
+        websiteSelected: true,
+        websiteTier: 'pro',
+        deliveryTier: 'full',
+        tvComboSelected: true,
+        tvSize: '55'
+      }
+    }
+  ];
+  const activePresets = presets.length > 0 ? presets : defaultDynamicPresets;
 
   const teaserCopy =
     language === 'fr'
@@ -1462,10 +1742,10 @@ export default function InteractiveQuoteSection({
 
         <p className="quote-intro-paragraph">{c.introText}</p>
 
-        {presets.length > 0 && (
+        {activePresets.length > 0 && (
           <div className="quote-presets-bar no-print">
             <div className="quote-presets-header">
-              <span>{c.presetsHeading}</span>
+              <span>{presets.length > 0 ? c.presetsHeading : c.defaultPresetsHeading}</span>
               <button
                 type="button"
                 className="preset-reset-btn"
@@ -1475,7 +1755,7 @@ export default function InteractiveQuoteSection({
               </button>
             </div>
             <div className="quote-presets-grid">
-              {presets.map((preset, idx) => {
+              {activePresets.map((preset, idx) => {
                 const target = toQuoteSelections(preset.selections);
                 const active =
                   selections.staticMenuPages === target.staticMenuPages &&
@@ -1484,11 +1764,15 @@ export default function InteractiveQuoteSection({
                   selections.tvComboSelected === target.tvComboSelected &&
                   selections.decalPanels === target.decalPanels &&
                   selections.influencerClips === target.influencerClips &&
-                  selections.websiteSelected === target.websiteSelected;
+                  selections.websiteTier === target.websiteTier &&
+                  selections.deliveryTier === target.deliveryTier &&
+                  selections.photoTier === target.photoTier &&
+                  selections.careTier === target.careTier;
                 return (
                   <button
                     key={idx}
                     type="button"
+                    aria-pressed={active}
                     className={`quote-preset-chip ${active ? 'active' : ''}`}
                     onClick={() => setSelections(target)}
                   >
@@ -1500,6 +1784,7 @@ export default function InteractiveQuoteSection({
                 );
               })}
             </div>
+            <p className="quote-core-guarantee-note">{c.coreGuaranteeNote}</p>
           </div>
         )}
 
@@ -1877,9 +2162,17 @@ export default function InteractiveQuoteSection({
                   <p className="service-item-subtitle">{c.item6Subtitle}</p>
                 </div>
                 <div className="service-price-badges">
+                  <div className="price-pill">
+                    <span className="price-amount">${rates.websiteStarter}</span>
+                    <span className="price-unit">Starter</span>
+                  </div>
                   <div className="price-pill accent">
-                    <span className="price-amount">$700.00</span>
-                    <span className="price-unit">{c.unitTurnkeySite}</span>
+                    <span className="price-amount">${rates.websitePro.toLocaleString('en-US')}</span>
+                    <span className="price-unit">Pro ★</span>
+                  </div>
+                  <div className="price-pill">
+                    <span className="price-amount">${rates.websiteFlagship.toLocaleString('en-US')}</span>
+                    <span className="price-unit">Flagship</span>
                   </div>
                 </div>
               </div>
@@ -1894,21 +2187,259 @@ export default function InteractiveQuoteSection({
                 <div className="qty-control-row">
                   <span className="qty-label">{c.item6CtrlPackage}</span>
                   <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    {(['starter', 'pro', 'flagship'] as const).map((tier) => {
+                      const isSel = selections.websiteTier === tier;
+                      const label =
+                        tier === 'starter'
+                          ? c.item6OptStarter
+                          : tier === 'pro'
+                            ? c.item6OptPro
+                            : c.item6OptFlagship;
+                      return (
+                        <button
+                          key={tier}
+                          type="button"
+                          aria-pressed={isSel}
+                          className={`combo-toggle-btn ${isSel ? 'selected' : ''}`}
+                          onClick={() =>
+                            setSelections((s) => ({
+                              ...s,
+                              websiteSelected: true,
+                              websiteTier: tier
+                            }))
+                          }
+                        >
+                          {isSel ? `✓ ${label}` : label}
+                        </button>
+                      );
+                    })}
                     <button
                       type="button"
-                      className={`combo-toggle-btn ${selections.websiteSelected ? 'selected' : ''}`}
+                      aria-pressed={selections.websiteTier === 'none'}
+                      className={`combo-toggle-btn ${selections.websiteTier === 'none' ? 'selected' : ''}`}
                       onClick={() =>
-                        setSelections((s) => ({ ...s, websiteSelected: true }))
+                        setSelections((s) => ({
+                          ...s,
+                          websiteSelected: false,
+                          websiteTier: 'none'
+                        }))
                       }
                     >
-                      {selections.websiteSelected ? `✓ ${c.item6OptSelected}` : c.item6OptSelected}
+                      {c.notSelected}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          )}
+
+          {/* CARD 4: 5-LAYER DELIVERY APPS OPTIMIZATION (UBER EATS / DOORDASH / POS-KDS) */}
+          {isItemVisible('delivery') && (
+          <article className="quote-service-card">
+            <div className="service-media-column">
+              <div className="service-media-tabs no-print">
+                <button
+                  type="button"
+                  aria-pressed={deliveryMediaTab === 'menu'}
+                  className={`media-tab-btn ${deliveryMediaTab === 'menu' ? 'active' : ''}`}
+                  onClick={() => setDeliveryMediaTab('menu')}
+                >
+                  {c.item7TabMenu}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={deliveryMediaTab === 'hero'}
+                  className={`media-tab-btn ${deliveryMediaTab === 'hero' ? 'active' : ''}`}
+                  onClick={() => setDeliveryMediaTab('hero')}
+                >
+                  {c.item7TabHero}
+                </button>
+              </div>
+
+              <div className="service-media-frame">
+                <img
+                  src={deliveryMediaTab === 'menu' ? mediaWebsiteMenu : mediaDeliveryHero}
+                  alt="5-Layer Delivery Apps Optimization Preview"
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="service-preview-img"
+                />
+                <button
+                  type="button"
+                  className="media-expand-btn no-print"
+                  onClick={() =>
+                    openMediaModal(
+                      c.item7Title,
+                      'image',
+                      deliveryMediaTab === 'menu' ? mediaWebsiteMenu : mediaDeliveryHero
+                    )
+                  }
+                >
+                  {c.expandMediaBtn}
+                </button>
+              </div>
+            </div>
+
+            <div className="service-details-column">
+              <div className="service-card-header">
+                <div>
+                  <h4 className="service-item-title">{c.item7Title}</h4>
+                  <p className="service-item-subtitle">{c.item7Subtitle}</p>
+                </div>
+                <div className="service-price-badges">
+                  <div className="price-pill">
+                    <span className="price-amount">${rates.deliveryCore}</span>
+                    <span className="price-unit">5 Layers</span>
+                  </div>
+                  <div className="price-pill accent">
+                    <span className="price-amount">${rates.deliveryFull}</span>
+                    <span className="price-unit">Full + Photo &amp; QR</span>
+                  </div>
+                </div>
+              </div>
+
+              <ul className="service-bullet-list">
+                {c.item7Bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+
+              <div className="service-interactive-controls no-print">
+                <div className="qty-control-row">
+                  <span className="qty-label">{c.item7CtrlTier}</span>
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      aria-pressed={selections.deliveryTier === 'core'}
+                      className={`combo-toggle-btn ${selections.deliveryTier === 'core' ? 'selected' : ''}`}
+                      onClick={() => setSelections((s) => ({ ...s, deliveryTier: 'core' }))}
+                    >
+                      {selections.deliveryTier === 'core' ? `✓ ${c.item7OptCore}` : c.item7OptCore}
                     </button>
                     <button
                       type="button"
-                      className={`combo-toggle-btn ${!selections.websiteSelected ? 'selected' : ''}`}
-                      onClick={() =>
-                        setSelections((s) => ({ ...s, websiteSelected: false }))
-                      }
+                      aria-pressed={selections.deliveryTier === 'full'}
+                      className={`combo-toggle-btn ${selections.deliveryTier === 'full' ? 'selected' : ''}`}
+                      onClick={() => setSelections((s) => ({ ...s, deliveryTier: 'full' }))}
+                    >
+                      {selections.deliveryTier === 'full' ? `✓ ${c.item7OptFull}` : c.item7OptFull}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={selections.deliveryTier === 'none'}
+                      className={`combo-toggle-btn ${selections.deliveryTier === 'none' ? 'selected' : ''}`}
+                      onClick={() => setSelections((s) => ({ ...s, deliveryTier: 'none' }))}
+                    >
+                      {c.notSelected}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          )}
+
+          {/* CARD 5: ON-SITE COMMERCIAL PHOTOGRAPHY */}
+          {isItemVisible('photo') && (
+          <article className="quote-service-card">
+            <div className="service-media-column">
+              <div className="service-media-tabs no-print">
+                <button
+                  type="button"
+                  aria-pressed={photoMediaTab === 'bts'}
+                  className={`media-tab-btn ${photoMediaTab === 'bts' ? 'active' : ''}`}
+                  onClick={() => setPhotoMediaTab('bts')}
+                >
+                  {c.item8TabBts}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={photoMediaTab === 'food'}
+                  className={`media-tab-btn ${photoMediaTab === 'food' ? 'active' : ''}`}
+                  onClick={() => setPhotoMediaTab('food')}
+                >
+                  {c.item8TabFood}
+                </button>
+              </div>
+
+              <div className="service-media-frame">
+                <img
+                  src={photoMediaTab === 'bts' ? mediaPhotoBts : mediaPhotoFood}
+                  alt="Commercial On-Site Food Photography"
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="service-preview-img"
+                />
+                <button
+                  type="button"
+                  className="media-expand-btn no-print"
+                  onClick={() =>
+                    openMediaModal(
+                      c.item8Title,
+                      'image',
+                      photoMediaTab === 'bts' ? mediaPhotoBts : mediaPhotoFood
+                    )
+                  }
+                >
+                  {c.expandMediaBtn}
+                </button>
+              </div>
+            </div>
+
+            <div className="service-details-column">
+              <div className="service-card-header">
+                <div>
+                  <h4 className="service-item-title">{c.item8Title}</h4>
+                  <p className="service-item-subtitle">{c.item8Subtitle}</p>
+                </div>
+                <div className="service-price-badges">
+                  <div className="price-pill">
+                    <span className="price-amount">${rates.photoMini}</span>
+                    <span className="price-unit">Mini (8–10)</span>
+                  </div>
+                  <div className="price-pill accent">
+                    <span className="price-amount">${rates.photoFull}</span>
+                    <span className="price-unit">Full (15–20)</span>
+                  </div>
+                </div>
+              </div>
+
+              <ul className="service-bullet-list">
+                {c.item8Bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+
+              <div className="service-interactive-controls no-print">
+                <div className="qty-control-row">
+                  <span className="qty-label">{c.item8CtrlTier}</span>
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      aria-pressed={selections.photoTier === 'mini'}
+                      className={`combo-toggle-btn ${selections.photoTier === 'mini' ? 'selected' : ''}`}
+                      onClick={() => setSelections((s) => ({ ...s, photoTier: 'mini' }))}
+                    >
+                      {selections.photoTier === 'mini' ? `✓ ${c.item8OptMini}` : c.item8OptMini}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={selections.photoTier === 'full'}
+                      className={`combo-toggle-btn ${selections.photoTier === 'full' ? 'selected' : ''}`}
+                      onClick={() => setSelections((s) => ({ ...s, photoTier: 'full' }))}
+                    >
+                      {selections.photoTier === 'full' ? `✓ ${c.item8OptFull}` : c.item8OptFull}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={selections.photoTier === 'none'}
+                      className={`combo-toggle-btn ${selections.photoTier === 'none' ? 'selected' : ''}`}
+                      onClick={() => setSelections((s) => ({ ...s, photoTier: 'none' }))}
                     >
                       {c.notSelected}
                     </button>
@@ -2170,9 +2701,100 @@ export default function InteractiveQuoteSection({
             </div>
           </article>
           )}
+
+          {/* CARD 9: OPTIONAL POST-LAUNCH CARE & GROWTH (3 FLEXIBLE TIERS) */}
+          {isItemVisible('care') && (
+          <article className="quote-service-card">
+            <div className="service-media-column">
+              <div className="service-media-frame">
+                <img
+                  src={mediaCareGrowth}
+                  alt="Post-Launch Social & Google Maps Growth Showcase"
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="service-preview-img"
+                />
+                <button
+                  type="button"
+                  className="media-expand-btn no-print"
+                  onClick={() => openMediaModal(c.item9Title, 'image', mediaCareGrowth)}
+                >
+                  {c.expandMediaBtn}
+                </button>
+              </div>
+            </div>
+
+            <div className="service-details-column">
+              <div className="service-card-header">
+                <div>
+                  <h4 className="service-item-title">{c.item9Title}</h4>
+                  <p className="service-item-subtitle">{c.item9Subtitle}</p>
+                </div>
+                <div className="service-price-badges">
+                  <div className="price-pill">
+                    <span className="price-amount">${rates.careMonthly}/mo</span>
+                    <span className="price-unit">Care</span>
+                  </div>
+                  <div className="price-pill">
+                    <span className="price-amount">${rates.careSeasonal}</span>
+                    <span className="price-unit">Seasonal</span>
+                  </div>
+                  <div className="price-pill accent">
+                    <span className="price-amount">${rates.careGrowthMonthly}/mo</span>
+                    <span className="price-unit">Growth + Shoot</span>
+                  </div>
+                </div>
+              </div>
+
+              <ul className="service-bullet-list">
+                {c.item9Bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+
+              <div className="service-interactive-controls no-print">
+                <div className="qty-control-row">
+                  <span className="qty-label">{c.item9CtrlTier}</span>
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    {(['care', 'seasonal', 'growth'] as const).map((tier) => {
+                      const isSel = selections.careTier === tier;
+                      const label =
+                        tier === 'care'
+                          ? c.item9OptCare
+                          : tier === 'seasonal'
+                            ? c.item9OptSeasonal
+                            : c.item9OptGrowth;
+                      return (
+                        <button
+                          key={tier}
+                          type="button"
+                          aria-pressed={isSel}
+                          className={`combo-toggle-btn ${isSel ? 'selected' : ''}`}
+                          onClick={() => setSelections((s) => ({ ...s, careTier: tier }))}
+                        >
+                          {isSel ? `✓ ${label}` : label}
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      aria-pressed={selections.careTier === 'none'}
+                      className={`combo-toggle-btn ${selections.careTier === 'none' ? 'selected' : ''}`}
+                      onClick={() => setSelections((s) => ({ ...s, careTier: 'none' }))}
+                    >
+                      {c.notSelected}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          )}
         </div>
 
-        {visibleItems && visibleItems.length > 0 && visibleItems.length < 6 && (
+        {visibleItems && visibleItems.length > 0 && visibleItems.length < 9 && (
           <div className="quote-expand-other-wrap no-print">
             <button
               type="button"
@@ -2250,8 +2872,44 @@ export default function InteractiveQuoteSection({
                 <tr>
                   <th scope="row">{c.row6Title}</th>
                   <td>{c.row6UnitLabel}</td>
-                  <td>{selections.websiteSelected ? c.yesSelected : '0'}</td>
+                  <td>
+                    {selections.websiteTier === 'starter'
+                      ? c.item6OptStarter
+                      : selections.websiteTier === 'pro'
+                        ? c.item6OptPro
+                        : selections.websiteTier === 'flagship'
+                          ? c.item6OptFlagship
+                          : '0'}
+                  </td>
                   <td>${item6Subtotal.toFixed(2)}</td>
+                </tr>
+              )}
+              {isItemVisible('delivery') && (
+                <tr>
+                  <th scope="row">{c.row7Title}</th>
+                  <td>{c.row7UnitLabel}</td>
+                  <td>
+                    {selections.deliveryTier === 'core'
+                      ? c.item7OptCore
+                      : selections.deliveryTier === 'full'
+                        ? c.item7OptFull
+                        : '0'}
+                  </td>
+                  <td>${item7Subtotal.toFixed(2)}</td>
+                </tr>
+              )}
+              {isItemVisible('photo') && (
+                <tr>
+                  <th scope="row">{c.row8Title}</th>
+                  <td>{c.row8UnitLabel}</td>
+                  <td>
+                    {selections.photoTier === 'mini'
+                      ? c.item8OptMini
+                      : selections.photoTier === 'full'
+                        ? c.item8OptFull
+                        : '0'}
+                  </td>
+                  <td>${item8Subtotal.toFixed(2)}</td>
                 </tr>
               )}
               {isItemVisible('basicClip') && (
@@ -2281,6 +2939,22 @@ export default function InteractiveQuoteSection({
                       : ''}
                   </td>
                   <td>${item5Subtotal.toFixed(2)}</td>
+                </tr>
+              )}
+              {isItemVisible('care') && (
+                <tr>
+                  <th scope="row">{c.row9Title}</th>
+                  <td>{c.row9UnitLabel}</td>
+                  <td>
+                    {selections.careTier === 'care'
+                      ? c.item9OptCare
+                      : selections.careTier === 'seasonal'
+                        ? c.item9OptSeasonal
+                        : selections.careTier === 'growth'
+                          ? c.item9OptGrowth
+                          : '0'}
+                  </td>
+                  <td>${item9Subtotal.toFixed(2)}</td>
                 </tr>
               )}
             </tbody>

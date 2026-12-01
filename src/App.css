@@ -1968,12 +1968,22 @@ section {
   gap: 0.65rem;
 }
 
+.quote-core-guarantee-note {
+  margin-block-start: 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  padding-inline-start: 0.7rem;
+  border-inline-start: 3px solid #c084fc;
+}
+
 .quote-preset-chip {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.25rem;
   text-align: left;
+  min-block-size: 44px;
   padding: 0.7rem 0.9rem;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1981,6 +1991,14 @@ section {
   color: #e2e8f0;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.quote-preset-chip:focus-visible,
+.combo-toggle-btn:focus-visible,
+.qty-stepper button:focus-visible,
+.media-tab-btn:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
 }
 
 .quote-preset-chip:hover {
@@ -2292,6 +2310,7 @@ section {
 }
 
 .combo-toggle-btn {
+  min-block-size: 36px;
   padding: 0.45rem 0.95rem;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -2299,7 +2318,17 @@ section {
   color: #cbd5e1;
   font-size: 0.82rem;
   font-weight: 700;
+  cursor: pointer;
   transition: all 0.2s ease;
+}
+
+@media (pointer: coarse) {
+  .combo-toggle-btn,
+  .qty-stepper button,
+  .media-tab-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
 }
 
 .combo-toggle-btn.selected {

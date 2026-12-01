@@ -18,6 +18,11 @@ interface TokenClientProfile {
   phone: string;
 }
 
+type WebsiteTier = 'none' | 'starter' | 'pro' | 'flagship';
+type DeliveryTier = 'none' | 'core' | 'full';
+type PhotoTier = 'none' | 'mini' | 'full';
+type CareTier = 'none' | 'care' | 'seasonal' | 'growth';
+
 interface TokenSelections {
   staticMenuPages?: number;
   animatedMenuScreens?: number;
@@ -28,9 +33,23 @@ interface TokenSelections {
   tvExtraClips?: number;
   basicClips?: number;
   influencerClips?: number;
+  websiteSelected?: boolean;
+  websiteTier?: WebsiteTier;
+  deliveryTier?: DeliveryTier;
+  photoTier?: PhotoTier;
+  careTier?: CareTier;
 }
 
-type QuoteServiceKey = 'menu' | 'tvCombo' | 'basicClip' | 'influencer' | 'decal';
+type QuoteServiceKey =
+  | 'menu'
+  | 'tvCombo'
+  | 'website'
+  | 'delivery'
+  | 'photo'
+  | 'basicClip'
+  | 'influencer'
+  | 'decal'
+  | 'care';
 
 interface QuotePresetOption {
   label: string;
@@ -54,9 +73,13 @@ const MAX_REQUEST_BYTES = 16 * 1024;
 const ALLOWED_SERVICE_KEYS = new Set<QuoteServiceKey>([
   'menu',
   'tvCombo',
+  'website',
+  'delivery',
+  'photo',
   'basicClip',
   'influencer',
-  'decal'
+  'decal',
+  'care'
 ]);
 
 function isShortQuoteId(value: string | null | undefined): value is string {
@@ -107,9 +130,27 @@ function nonNegInt(val: unknown, max = 500): number {
   return Math.min(Math.floor(num), max);
 }
 
+function sanitizeWebsiteTier(val: unknown, fallbackSelected: boolean): WebsiteTier {
+  if (val === 'starter' || val === 'pro' || val === 'flagship' || val === 'none') return val;
+  return fallbackSelected ? 'starter' : 'none';
+}
+
+function sanitizeDeliveryTier(val: unknown): DeliveryTier {
+  return val === 'core' || val === 'full' ? val : 'none';
+}
+
+function sanitizePhotoTier(val: unknown): PhotoTier {
+  return val === 'mini' || val === 'full' ? val : 'none';
+}
+
+function sanitizeCareTier(val: unknown): CareTier {
+  return val === 'care' || val === 'seasonal' || val === 'growth' ? val : 'none';
+}
+
 function sanitizeSelections(raw: unknown): TokenSelections | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
   const s = raw as Record<string, unknown>;
+  const websiteTier = sanitizeWebsiteTier(s.websiteTier, Boolean(s.websiteSelected));
   return {
     staticMenuPages: nonNegInt(s.staticMenuPages),
     animatedMenuScreens: nonNegInt(s.animatedMenuScreens),
@@ -119,7 +160,12 @@ function sanitizeSelections(raw: unknown): TokenSelections | undefined {
     tvSize: s.tvSize === '65' ? '65' : '55',
     tvExtraClips: nonNegInt(s.tvExtraClips),
     basicClips: nonNegInt(s.basicClips),
-    influencerClips: nonNegInt(s.influencerClips)
+    influencerClips: nonNegInt(s.influencerClips),
+    websiteSelected: websiteTier !== 'none',
+    websiteTier,
+    deliveryTier: sanitizeDeliveryTier(s.deliveryTier),
+    photoTier: sanitizePhotoTier(s.photoTier),
+    careTier: sanitizeCareTier(s.careTier)
   };
 }
 
@@ -150,7 +196,7 @@ function sanitizePayload(raw: unknown): StoredQuotePayload | null {
     ? body.visibleItems
         .map((item) => String(item) as QuoteServiceKey)
         .filter((item) => ALLOWED_SERVICE_KEYS.has(item))
-        .slice(0, 5)
+        .slice(0, 9)
     : undefined;
 
   const presets = Array.isArray(body.presets)
