@@ -16,37 +16,73 @@ const translations = { en, vi, fr };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const urlLang = params.get('lang') as Language;
-      if (urlLang && ['en', 'vi', 'fr'].includes(urlLang)) {
-        return urlLang;
-      }
-      if (params.has('q') || params.has('quote') || params.has('admin')) {
-        return 'vi';
-      }
-      const savedLang = localStorage.getItem('app_language') as Language;
+const USER_LANG_STORAGE_KEY = 'tym_user_selected_lang';
+
+function detectBrowserLanguage(): Language {
+  if (typeof navigator === 'undefined') return 'en';
+  const candidates =
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : navigator.language
+        ? [navigator.language]
+        : [];
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const base = raw.toLowerCase().split(/[-_]/)[0];
+    if (base === 'vi' || base === 'fr' || base === 'en') {
+      return base;
+    }
+  }
+  return 'en';
+}
+
+function resolveInitialLanguage(): Language {
+  if (typeof window !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get('lang')?.toLowerCase() as Language | undefined;
+    if (urlLang && ['en', 'vi', 'fr'].includes(urlLang)) {
+      return urlLang;
+    }
+    try {
+      localStorage.removeItem('app_language');
+      const savedLang = localStorage.getItem(USER_LANG_STORAGE_KEY) as Language | null;
       if (savedLang && ['en', 'vi', 'fr'].includes(savedLang)) {
         return savedLang;
       }
+    } catch {
+      // Ignore storage access errors in private browsing modes
     }
-    return 'en';
-  });
+    return detectBrowserLanguage();
+  }
+  return 'en';
+}
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [language, setLanguageState] = useState<Language>(resolveInitialLanguage);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('q') || params.has('quote') || params.has('admin') || params.has('lang')) return;
-    const savedLang = localStorage.getItem('app_language') as Language;
-    if (savedLang && ['en', 'vi', 'fr'].includes(savedLang)) {
-      setLanguageState(savedLang);
-    }
+    const handleLanguageChange = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('lang')) return;
+      try {
+        localStorage.removeItem(USER_LANG_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      setLanguageState(detectBrowserLanguage());
+    };
+    window.addEventListener('languagechange', handleLanguageChange);
+    return () => window.removeEventListener('languagechange', handleLanguageChange);
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('app_language', lang);
+    try {
+      localStorage.setItem(USER_LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   const t = (key: string): string => {
