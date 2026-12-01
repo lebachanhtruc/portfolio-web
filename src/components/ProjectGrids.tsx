@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useId } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import projectsData from '../data/projects.json';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import ViewportVideo from './ViewportVideo';
@@ -17,6 +17,75 @@ export interface GalleryItem {
   subtitle: string;
   brand: string;
 }
+
+interface CaseMeta {
+  pill: string;
+  tools: string[];
+  swatches: string[];
+}
+
+const CASE_STUDY_META: Record<string, CaseMeta> = {
+  CaseStudyLXRStudio: {
+    pill: 'LUXURY STUDIO',
+    tools: ['Lr', 'Ps', 'Studio', 'QC'],
+    swatches: ['#111110', '#C4281C', '#D8B56C', '#F2EFE9']
+  },
+  CaseStudyLXRLuxury: {
+    pill: 'EDITORIAL CAMPAIGN',
+    tools: ['Ps', 'Lr', 'Pr', 'MJ'],
+    swatches: ['#191817', '#A46A3C', '#E6DEC8', '#EBB03E']
+  },
+  AICommercialTVCsGoogleFlow: {
+    pill: 'AI COMMERCIAL TVC',
+    tools: ['Veo', 'Flow', 'Ps', 'Pr'],
+    swatches: ['#1A120E', '#EBB03E', '#F3C969', '#F4F1EA']
+  },
+  CaseStudyShushuGastronomy: {
+    pill: 'CULINARY & AI',
+    tools: ['Lr', 'Ps', 'MJ', 'Studio'],
+    swatches: ['#181615', '#D64F2A', '#E2B46E', '#F4EFE6']
+  },
+  CaseStudyLimeGriffintown: {
+    pill: 'F&B BRAND VISUALS',
+    tools: ['Lr', 'Ps', 'MJ', 'Uber'],
+    swatches: ['#1A241E', '#96B852', '#D96432', '#F3EDE2']
+  },
+  CaseStudySeasonalFineDining: {
+    pill: 'SEASONAL CAMPAIGNS',
+    tools: ['Lr', 'Ps', 'MJ'],
+    swatches: ['#1C1416', '#9E2A2B', '#DFB775', '#F6F1E9']
+  },
+  DigitalMenu4KAndCommercialAds: {
+    pill: '4K MOTION & REELS',
+    tools: ['Pr', 'Ps', '4K', '9:16'],
+    swatches: ['#111110', '#EBB03E', '#F2C14E', '#F2EFE9']
+  },
+  Project9AigeneratedVideoforpublicScreenTV: {
+    pill: 'STOREFRONT TV LOOP',
+    tools: ['Pr', 'Veo', '55"', 'TV'],
+    swatches: ['#161615', '#D9921F', '#D9A14A', '#F4F1EA']
+  },
+  WebsiteDesignPatisserieDzung: {
+    pill: 'WEB & CRO 0→1',
+    tools: ['Fg', 'React', 'GA4', 'Law25'],
+    swatches: ['#2E1C16', '#C9963B', '#FAF4EC', '#EBB03E']
+  },
+  TYMScreenRetailSignage: {
+    pill: 'RETAIL TV SAAS',
+    tools: ['Next', 'R2', 'Kotlin', 'Gemini'],
+    swatches: ['#111110', '#EBB03E', '#38BDF8', '#F2EFE9']
+  },
+  CommercialPrintPrePressArchive: {
+    pill: 'PRE-PRESS & PANTONE',
+    tools: ['Ai', 'Id', 'CMYK', '101 C'],
+    swatches: ['#1A1A19', '#F7EA48', '#D9921F', '#F2EFE9']
+  },
+  MenuDesignAndStorefrontBranding: {
+    pill: 'PRINT & VINYL',
+    tools: ['Ai', 'Id', 'Ps', 'CMYK'],
+    swatches: ['#181817', '#D9921F', '#E9DFCF', '#3B3732']
+  }
+};
 
 const getPosterPath = (videoPath: string): string | undefined => {
   const filename = videoPath.split('/').pop() || '';
@@ -55,55 +124,18 @@ const getObjectPosition = (src: string) => {
 
 function ProjectGroup({
   project,
-  animClass,
+  caseNumber,
   onOpenLightbox,
   onOpenCvProfile,
   onOpenQuote
 }: {
   project: any;
-  animClass: string;
+  caseNumber: string;
   onOpenLightbox: (items: GalleryItem[], startIndex: number) => void;
   onOpenCvProfile?: () => void;
   onOpenQuote?: (targetId?: string, offset?: number) => void;
 }) {
   const { t, translations } = useLanguage();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scrollState, setScrollState] = useState<'start' | 'middle' | 'end'>('start');
-
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const { scrollLeft, scrollWidth, clientWidth } = e.currentTarget;
-    if (scrollLeft <= 10) {
-      setScrollState('start');
-    } else if (Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 10) {
-      setScrollState('end');
-    } else {
-      setScrollState('middle');
-    }
-  };
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const animObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('out-view');
-            entry.target.classList.add('in-view');
-          }
-        });
-      },
-      { rootMargin: '-4% 0px -4% 0px' }
-    );
-
-    const cards = containerRef.current.querySelectorAll('.project-card');
-    cards.forEach((card) => {
-      card.classList.add('out-view');
-      animObserver.observe(card);
-    });
-
-    return () => animObserver.disconnect();
-  }, [project.id]);
 
   const getLocalizedCardTitle = (path: string) => {
     const cardTitlesObj = (translations as any)?.projects?.cardTitles;
@@ -113,9 +145,17 @@ function ProjectGroup({
     }
 
     let list: string[] = cardTitlesObj?.photography || ['Captured Frame'];
-    if (project.brand?.includes('LXR') || project.category === 'Luxury' || project.title.toLowerCase().includes('product')) {
+    if (
+      project.brand?.includes('LXR') ||
+      project.category === 'Luxury' ||
+      project.title.toLowerCase().includes('product')
+    ) {
       list = cardTitlesObj?.luxury || list;
-    } else if (project.category === 'Culinary' || project.category === 'AI x Photography' || project.title === 'The Culinary Art') {
+    } else if (
+      project.category === 'Culinary' ||
+      project.category === 'AI x Photography' ||
+      project.title === 'The Culinary Art'
+    ) {
       list = cardTitlesObj?.food || list;
     } else if (project.category === 'Videography') {
       list = cardTitlesObj?.videography || list;
@@ -159,7 +199,12 @@ function ProjectGroup({
                   ? t('projects.slider.impactLuxuryStudio')
                   : undefined;
 
-  // Build ordered gallery items array for lightbox Next/Prev navigation inside this group
+  const meta: CaseMeta = CASE_STUDY_META[project.id] || {
+    pill: project.category.toUpperCase(),
+    tools: ['Ps', 'Ai'],
+    swatches: ['#111110', '#EBB03E', '#F2EFE9']
+  };
+
   const galleryItems: GalleryItem[] = [
     ...(project.pairs || []).map((pair: any) => ({
       kind: 'pair' as const,
@@ -193,7 +238,7 @@ function ProjectGroup({
   const pairCount = project.pairs?.length || 0;
   const itemCount = pairCount + (project.standalone?.length || 0);
 
-  let gridClass = 'vertical-grid';
+  let gridClass = 'grid-4-col';
   if (isWebsiteShowcase) {
     gridClass = 'website-showcase-grid';
   } else if (project.featuredLandscapeFirst) {
@@ -201,23 +246,13 @@ function ProjectGroup({
   } else if (project.landscapeShowcase) {
     gridClass = 'landscape-showcase-grid';
   } else if (project.portraitShowcase) {
-    gridClass = 'portrait-showcase-grid';
-  } else if (project.category === 'Photography') {
-    gridClass = 'masonry-grid';
-  } else if (itemCount === 10) {
-    gridClass = 'grid-5x2';
-  } else if (itemCount === 5) {
-    gridClass = 'grid-5-cols';
+    gridClass = 'grid-4-col portrait-showcase-grid';
   } else if (itemCount === 3) {
-    gridClass = 'grid-3-cols-center-high';
-  } else if (itemCount === 4 || itemCount === 8) {
-    gridClass = 'vertical-grid';
-  } else if (itemCount % 3 === 0) {
-    gridClass = 'grid-3-cols';
+    gridClass = 'grid-3-col';
   } else if (itemCount === 2) {
-    gridClass = 'grid-2-cols';
-  } else if (itemCount === 1) {
-    gridClass = 'grid-1-col';
+    gridClass = 'grid-2-col';
+  } else {
+    gridClass = 'grid-4-col';
   }
 
   const isContainItem = () => Boolean(project.containMedia);
@@ -225,14 +260,13 @@ function ProjectGroup({
   const renderMedia = (src: string, index = 0) => {
     const safeSrc = encodeMediaPath(src);
     const isFeaturedVideo = Boolean(project.featuredLandscapeFirst && index === 0);
-    const containClass = isContainItem() ? 'contain-fit' : '';
     if (src.toLowerCase().endsWith('.mp4') || src.toLowerCase().endsWith('.mov')) {
       const rawPoster = getPosterPath(src);
       return (
         <ViewportVideo
           src={safeSrc}
           poster={rawPoster ? encodeMediaPath(rawPoster) : undefined}
-          className={`project-media ${containClass}`.trim()}
+          className="project-video"
         />
       );
     }
@@ -243,29 +277,87 @@ function ProjectGroup({
         alt={getLocalizedCardTitle(src)}
         loading="lazy"
         decoding="async"
-        width={isWebsiteShowcase ? 1280 : isFeaturedVideo ? 1920 : project.landscapeShowcase ? 1200 : project.portraitShowcase ? 800 : 540}
-        height={isWebsiteShowcase ? 800 : isFeaturedVideo ? 1080 : project.landscapeShowcase ? 800 : project.portraitShowcase ? 1000 : 960}
-        className={`project-media ${containClass}`.trim()}
+        width={
+          isWebsiteShowcase
+            ? 1280
+            : isFeaturedVideo
+              ? 1920
+              : project.landscapeShowcase
+                ? 1200
+                : project.portraitShowcase
+                  ? 800
+                  : 540
+        }
+        height={
+          isWebsiteShowcase
+            ? 800
+            : isFeaturedVideo
+              ? 1080
+              : project.landscapeShowcase
+                ? 800
+                : project.portraitShowcase
+                  ? 1000
+                  : 960
+        }
+        className="project-img"
         style={position ? { objectPosition: position } : undefined}
       />
     );
   };
 
   return (
-    <div id={`project-${project.id}`} className="project-group" ref={containerRef}>
-      <h3 className="project-group-title">
-        {t(`projects.titles.${project.title}`)} <span className="project-title-sep" aria-hidden="true">·</span>{' '}
-        <span className="highlight-text">{project.brand}</span>
-      </h3>
-      {groupImpactBadge && (
-        <div className="project-impact-banner">
-          <span className="slider-impact-dot" aria-hidden="true" />
-          <span>{groupImpactBadge}</span>
+    <article id={`project-${project.id}`} className="project-group">
+      {/* Behance Portfolio 2026 Case-Study Header */}
+      <div className="case-header-grid">
+        <div>
+          <div className="case-pill-row">
+            <span className="case-category-pill">{meta.pill}</span>
+            <span className="case-index-label">
+              PROJECT {caseNumber} / {project.brand}
+            </span>
+          </div>
+          <h3 className="project-group-title">{t(`projects.titles.${project.title}`)}</h3>
+          {(showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
+            <p className="case-desc-copy">
+              {showcaseData?.subtitle || platformShowcaseData?.subtitle}
+            </p>
+          )}
         </div>
-      )}
+
+        <div className="case-meta-col">
+          {/* Software / AI Tool Badges */}
+          <div className="case-tools-row" aria-label="Tools and stack">
+            {meta.tools.map((tool, i) => (
+              <span
+                key={i}
+                className={`tool-square-badge ${i === 0 ? 'accent-tool' : ''}`}
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+
+          {/* Client Impact / Proof Callout */}
+          {groupImpactBadge && <div className="case-impact-box">{groupImpactBadge}</div>}
+
+          {/* Project Color Palette Swatches */}
+          <div className="case-swatches-row" aria-label="Project color palette">
+            <span className="case-swatch-label">PALETTE</span>
+            {meta.swatches.map((hex, i) => (
+              <span
+                key={i}
+                className="case-swatch-chip"
+                style={{ backgroundColor: hex }}
+                title={hex}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Live Links & Architecture Actions for Patisserie Dzung */}
       {showcaseData && (
         <div className="website-showcase-intro">
-          <p className="website-showcase-subtitle">{showcaseData.subtitle}</p>
           <div className="website-showcase-tags">
             {(showcaseData.tags as string[]).map((tag, i) => (
               <span key={i} className="website-showcase-tag">
@@ -339,9 +431,10 @@ function ProjectGroup({
           </div>
         </div>
       )}
+
+      {/* Live Links & Architecture Actions for TYM Screen */}
       {platformShowcaseData && (
         <div className="website-showcase-intro">
-          <p className="website-showcase-subtitle">{platformShowcaseData.subtitle}</p>
           <div className="website-showcase-tags">
             {(platformShowcaseData.tags as string[]).map((tag, i) => (
               <span key={i} className="website-showcase-tag">
@@ -391,14 +484,9 @@ function ProjectGroup({
           </div>
         </div>
       )}
-      <div className="mobile-swipe-indicator">
-        {scrollState !== 'start' && <span className="swipe-arrow-left">←</span>}
-        <span>{t('projects.swipeToExplore')}</span>
-        {scrollState !== 'end' && <span className="swipe-arrow">→</span>}
-      </div>
 
-      <div className={`projects-grid ${gridClass} ${animClass}`} onScroll={handleScroll}>
-        {/* Render Before/After Interactive Pairs */}
+      {/* Editorial Photography & Video Grid */}
+      <div className={`projects-grid ${gridClass}`}>
         {project.pairs &&
           project.pairs.map((pair: any, index: number) => (
             <div key={`pair-${index}`} className="project-card">
@@ -412,7 +500,7 @@ function ProjectGroup({
                 </div>
                 <div className="card-info">
                   <div className="card-info-left">
-                    <h3 className="card-title">{t('projects.slider.retouch')}</h3>
+                    <h4 className="card-title">{t('projects.slider.retouch')}</h4>
                     <p className="card-subtitle">{localizedCategory}</p>
                   </div>
                   <div className="card-badge">{project.brand}</div>
@@ -421,7 +509,6 @@ function ProjectGroup({
             </div>
           ))}
 
-        {/* Render Standalone Media */}
         {project.standalone &&
           project.standalone.map((src: string, index: number) => {
             let easterEggVideo: string | undefined;
@@ -450,17 +537,20 @@ function ProjectGroup({
               <div
                 key={`standalone-${index}`}
                 className={`project-card ${isEasterEggTarget ? 'easter-egg-desktop' : ''} ${project.featuredLandscapeFirst && index === 0 ? 'featured-landscape-card' : ''} ${isLandscapeCenterpiece ? 'landscape-centerpiece-card' : ''} ${isWebsiteHeroCenterpiece ? 'website-showcase-hero-card' : ''}`.trim()}
-                style={{ '--mobile-order': (index + 1) * 10 } as React.CSSProperties}
                 onMouseEnter={(e) => {
                   if (!isEasterEggTarget) return;
-                  const vid = e.currentTarget.querySelector('video.hover-video') as HTMLVideoElement | null;
+                  const vid = e.currentTarget.querySelector(
+                    'video.hover-video'
+                  ) as HTMLVideoElement | null;
                   if (vid && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     vid.play().catch(() => {});
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!isEasterEggTarget) return;
-                  const vid = e.currentTarget.querySelector('video.hover-video') as HTMLVideoElement | null;
+                  const vid = e.currentTarget.querySelector(
+                    'video.hover-video'
+                  ) as HTMLVideoElement | null;
                   vid?.pause();
                 }}
               >
@@ -498,7 +588,7 @@ function ProjectGroup({
                   </button>
                   <div className="card-info">
                     <div className="card-info-left">
-                      <h3 className="card-title">{getLocalizedCardTitle(src)}</h3>
+                      <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
                       <p className="card-subtitle">{localizedCategory}</p>
                     </div>
                   </div>
@@ -522,11 +612,7 @@ function ProjectGroup({
             if (!easterEggVideo) return null;
 
             return (
-              <div
-                key={`mobile-inject-${index}`}
-                className="project-card easter-egg-mobile-only"
-                style={{ '--mobile-order': (index + 1) * 10 + 5 } as React.CSSProperties}
-              >
+              <div key={`mobile-inject-${index}`} className="project-card easter-egg-mobile-only">
                 <div className="card-inner">
                   <button
                     type="button"
@@ -547,11 +633,15 @@ function ProjectGroup({
                     }
                     aria-label={t('projects.cardTitles.bts')}
                   >
-                    <ViewportVideo src={easterEggVideo} poster={easterEggPoster} />
+                    <ViewportVideo
+                      src={easterEggVideo}
+                      poster={easterEggPoster}
+                      className="project-video"
+                    />
                   </button>
                   <div className="card-info">
                     <div className="card-info-left">
-                      <h3 className="card-title">{t('projects.cardTitles.bts')}</h3>
+                      <h4 className="card-title">{t('projects.cardTitles.bts')}</h4>
                       <p className="card-subtitle">{t('projects.cardTitles.btsSub')}</p>
                     </div>
                   </div>
@@ -560,7 +650,7 @@ function ProjectGroup({
             );
           })}
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -582,12 +672,8 @@ export default function ProjectGrids({
   const tabs = ['Luxury', 'Culinary', 'Web', 'Print'];
   const [activeTab, setActiveTab] = useState('Luxury');
   const [showAllCulinary, setShowAllCulinary] = useState(false);
-  const [isNavStuck, setIsNavStuck] = useState(false);
-  const stickyShellRef = useRef<HTMLDivElement>(null);
-  const stickySentinelRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
-  // Lightbox <dialog closedby="any"> state
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const lightboxTitleId = useId();
   const [lightboxState, setLightboxState] = useState<{
@@ -596,23 +682,10 @@ export default function ProjectGrids({
     showingBts: boolean;
   } | null>(null);
 
-  // Track sticky state (progressive fallback alongside @container scroll-state) & active section highlight
   useEffect(() => {
-    const sentinel = stickySentinelRef.current;
-    let stuckObserver: IntersectionObserver | null = null;
-    if (sentinel) {
-      stuckObserver = new IntersectionObserver(
-        ([entry]) => {
-          setIsNavStuck(!entry.isIntersecting && entry.boundingClientRect.top < 20);
-        },
-        { threshold: [0, 1] }
-      );
-      stuckObserver.observe(sentinel);
-    }
-
-    const sectionIds = ['Luxury', 'Culinary', 'Web', 'Print', 'Pricing & Services'];
+    const sectionIds = ['Luxury', 'Culinary', 'Web', 'Print', 'Services'];
     const handleScrollActive = () => {
-      const probeY = 180;
+      const probeY = 190;
       let current = sectionIds[0];
       for (const id of sectionIds) {
         const el = document.getElementById(`section-${id}`);
@@ -636,13 +709,11 @@ export default function ProjectGrids({
     handleScrollActive();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      stuckObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
-  // Light-dismiss fallback for browsers without native closedBy (e.g., Safari)
   useEffect(() => {
     const dialog = lightboxRef.current;
     if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
@@ -650,13 +721,12 @@ export default function ProjectGrids({
     const handleClick = (event: MouseEvent) => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
-      const isDialogContent =
+      const inside =
         rect.top <= event.clientY &&
         event.clientY <= rect.top + rect.height &&
         rect.left <= event.clientX &&
         event.clientX <= rect.left + rect.width;
-      if (isDialogContent) return;
-      dialog.close();
+      if (!inside) dialog.close();
     };
 
     dialog.addEventListener('click', handleClick);
@@ -665,13 +735,14 @@ export default function ProjectGrids({
 
   const isLightboxOpen = lightboxState !== null;
 
-  // Prev/Next keyboard shortcuts inside opened gallery modal
   useEffect(() => {
     if (!isLightboxOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') {
         setLightboxState((prev) =>
-          prev ? { ...prev, index: (prev.index + 1) % prev.items.length, showingBts: false } : null
+          prev
+            ? { ...prev, index: (prev.index + 1) % prev.items.length, showingBts: false }
+            : null
         );
       } else if (e.key === 'ArrowLeft') {
         setLightboxState((prev) =>
@@ -701,117 +772,119 @@ export default function ProjectGrids({
       return;
     }
     const el = sectionRefs.current[tab] || document.getElementById(`section-${tab}`);
-    const offset = tab === 'Pricing & Services' ? 20 : undefined;
-    void scrollToElement(el, offset);
+    void scrollToElement(el, 20);
   };
 
-  const chapterTabs = ['Luxury', 'Culinary', 'Web', 'Print'];
   const chaptersCopy = ((translations as any)?.projects?.chapters || {}) as Record<
     string,
     { index: string; title: string; subtitle: string }
   >;
   const activeLightboxItem = lightboxState ? lightboxState.items[lightboxState.index] : null;
 
+  let projectCounter = 0;
+
   return (
-    <section className="projects-masterpiece container" style={{ position: 'relative' }}>
-      <div ref={stickySentinelRef} className="sticky-nav-sentinel" aria-hidden="true" />
-      <div
-        id="portfolio-nav-dock"
-        ref={stickyShellRef}
-        className={`sticky-nav-shell ${isNavStuck ? 'is-stuck' : ''}`}
-      >
-        <nav className="pill-menu sticky-pill-bar" aria-label="Portfolio chapters">
-          {chapterTabs.map((menuTab) => (
+    <section className="projects-masterpiece-wrap surface-grid-dark no-print">
+      <div className="container">
+        {/* Sticky Physical Rounded Folder-Tab Navigation */}
+        <div id="portfolio-nav-dock" className="sticky-nav-shell">
+          <nav className="folder-tab-bar" aria-label="Portfolio chapters">
+            {tabs.map((menuTab) => (
+              <button
+                key={menuTab}
+                type="button"
+                className={`folder-tab-btn ${activeTab === menuTab ? 'active' : ''}`}
+                aria-current={activeTab === menuTab ? 'true' : undefined}
+                onClick={() => scrollToSection(menuTab)}
+              >
+                {t(`projects.tabs.${menuTab}`)}
+              </button>
+            ))}
+            <span className="folder-tab-divider" aria-hidden="true" />
             <button
-              key={menuTab}
               type="button"
-              className={`pill-btn ${activeTab === menuTab ? 'active' : ''}`}
-              aria-current={activeTab === menuTab ? 'true' : undefined}
-              onClick={() => scrollToSection(menuTab)}
+              className="folder-tab-btn quote-tab"
+              onClick={() => scrollToSection('Services')}
             >
-              {t(`projects.tabs.${menuTab}`)}
+              05 {t('projects.tabs.Pricing & Services')}
             </button>
-          ))}
-          <span className="sticky-pill-divider" aria-hidden="true" />
-          <button
-            type="button"
-            className={`pill-btn pill-btn-quote ${activeTab === 'Pricing & Services' ? 'active' : ''}`}
-            aria-current={activeTab === 'Pricing & Services' ? 'true' : undefined}
-            onClick={() => scrollToSection('Pricing & Services')}
-          >
-            {t('projects.tabs.Pricing & Services')}
-          </button>
-        </nav>
+          </nav>
+        </div>
+
+        {/* Chapters & Case Studies */}
+        <div className="projects-container">
+          {tabs.map((tab) => {
+            const allTabProjects = projectsData.filter((p) => p.category === tab);
+            if (allTabProjects.length === 0) return null;
+            const chapter = chaptersCopy[tab];
+            const isCulinaryChapter = tab === 'Culinary';
+            const visibleTabProjects =
+              isCulinaryChapter && !showAllCulinary
+                ? allTabProjects.filter((p) => FEATURED_CULINARY_IDS.has(p.id))
+                : allTabProjects;
+            const hasHiddenCulinary =
+              isCulinaryChapter && allTabProjects.length > visibleTabProjects.length;
+
+            return (
+              <div
+                key={tab}
+                id={`section-${tab}`}
+                ref={(el) => {
+                  sectionRefs.current[tab] = el;
+                }}
+                className="category-section"
+              >
+                {chapter && (
+                  <header className="folder-chapter-divider">
+                    <div className="folder-chapter-tab">
+                      <span className="folder-tab-index">{chapter.index}</span>
+                      <span>{t(`projects.tabs.${tab}`).replace(/^\d+\s+/, '')}</span>
+                    </div>
+                    <div className="folder-chapter-body">
+                      <div>
+                        <h2 className="editorial-chapter-title">{chapter.title}</h2>
+                        <p className="editorial-chapter-subtitle">{chapter.subtitle}</p>
+                      </div>
+                    </div>
+                  </header>
+                )}
+
+                {visibleTabProjects.map((project: any) => {
+                  projectCounter += 1;
+                  const caseNum = String(projectCounter).padStart(2, '0');
+                  return (
+                    <ProjectGroup
+                      key={project.id}
+                      project={project}
+                      caseNumber={caseNum}
+                      onOpenLightbox={openLightbox}
+                      onOpenCvProfile={onOpenCvProfile}
+                      onOpenQuote={onOpenQuote}
+                    />
+                  );
+                })}
+
+                {(hasHiddenCulinary || (isCulinaryChapter && showAllCulinary)) && (
+                  <div className="culinary-expand-wrap">
+                    <button
+                      type="button"
+                      className="studio-btn-ghost"
+                      aria-expanded={showAllCulinary}
+                      onClick={() => setShowAllCulinary((prev) => !prev)}
+                    >
+                      {showAllCulinary
+                        ? t('projects.collapseCulinary')
+                        : t('projects.expandCulinary')}
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="projects-container">
-        {tabs.map((tab) => {
-          const allTabProjects = projectsData.filter((p) => p.category === tab);
-          if (allTabProjects.length === 0) return null;
-          const chapter = chaptersCopy[tab];
-          const isCulinaryChapter = tab === 'Culinary';
-          const visibleTabProjects =
-            isCulinaryChapter && !showAllCulinary
-              ? allTabProjects.filter((p) => FEATURED_CULINARY_IDS.has(p.id))
-              : allTabProjects;
-          const hasHiddenCulinary = isCulinaryChapter && allTabProjects.length > visibleTabProjects.length;
-
-          return (
-            <div
-              key={tab}
-              id={`section-${tab}`}
-              ref={(el) => {
-                sectionRefs.current[tab] = el;
-              }}
-              className="category-section"
-            >
-              {chapter && (
-                <header className="editorial-chapter-header">
-                  <div className="editorial-chapter-meta">
-                    <span className="editorial-chapter-index">{chapter.index}</span>
-                    <span className="editorial-chapter-rule" aria-hidden="true" />
-                  </div>
-                  <div className="editorial-chapter-copy">
-                    <h2 className="editorial-chapter-title">{chapter.title}</h2>
-                    <p className="editorial-chapter-subtitle">{chapter.subtitle}</p>
-                  </div>
-                </header>
-              )}
-
-              {visibleTabProjects.map((project: any) => {
-                const globalIndex = projectsData.findIndex((p) => p.id === project.id);
-                return (
-                  <ProjectGroup
-                    key={project.id}
-                    project={project}
-                    animClass={project.disableAnimation ? '' : `scroll-anim-${(globalIndex % 13) + 1}`}
-                    onOpenLightbox={openLightbox}
-                    onOpenCvProfile={onOpenCvProfile}
-                    onOpenQuote={onOpenQuote}
-                  />
-                );
-              })}
-
-              {(hasHiddenCulinary || (isCulinaryChapter && showAllCulinary)) && (
-                <div className="culinary-expand-wrap">
-                  <button
-                    type="button"
-                    className="studio-btn-ghost culinary-expand-btn"
-                    aria-expanded={showAllCulinary}
-                    onClick={() => setShowAllCulinary((prev) => !prev)}
-                  >
-                    {showAllCulinary
-                      ? t('projects.collapseCulinary')
-                      : t('projects.expandCulinary')}
-                  </button>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Portfolio Fullscreen Lightbox Dialog (following light-dismiss-a-dialog guidance) */}
+      {/* Fullscreen Lightbox Dialog */}
       <dialog
         ref={lightboxRef}
         {...({ closedby: 'any' } as any)}
@@ -825,15 +898,15 @@ export default function ProjectGrids({
               <div>
                 <h3 id={lightboxTitleId}>{activeLightboxItem.title}</h3>
                 <span className="lightbox-meta-sub">
-                  {activeLightboxItem.subtitle} • {activeLightboxItem.brand} ({lightboxState!.index + 1}/
-                  {lightboxState!.items.length})
+                  {activeLightboxItem.subtitle} • {activeLightboxItem.brand} (
+                  {lightboxState!.index + 1}/{lightboxState!.items.length})
                 </span>
               </div>
               <div className="lightbox-header-actions">
                 {activeLightboxItem.btsVideo && (
                   <button
                     type="button"
-                    className="lightbox-nav-btn bts-toggle"
+                    className="lightbox-nav-btn"
                     onClick={() =>
                       setLightboxState((prev) =>
                         prev ? { ...prev, showingBts: !prev.showingBts } : null
@@ -855,7 +928,8 @@ export default function ProjectGrids({
                           prev
                             ? {
                                 ...prev,
-                                index: (prev.index - 1 + prev.items.length) % prev.items.length,
+                                index:
+                                  (prev.index - 1 + prev.items.length) % prev.items.length,
                                 showingBts: false
                               }
                             : null

@@ -1,127 +1,178 @@
 :root {
-  --bg-color: #050505;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a0a0a0;
-  --accent-color: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.05);
-  
-  --font-primary: 'Inter', sans-serif;
-  --font-display: 'Outfit', sans-serif;
+  /* Official TYM Production Logo Surfaces (favicon.svg) */
+  --bg-dark: #111110;
+  --bg-dark-2: #181816;
+  --bg-dark-3: #22211e;
+  --bg-cream: #f2efe9;
+  --bg-cream-card: #faf8f4;
+  --bg-cream-2: #e7e2d8;
+
+  /* Typography Ink Tokens (WCAG AA/AAA Verified) */
+  --ink-light: #f2efe9;
+  --ink-light-muted: #bdb8ae;
+  --ink-light-dim: #a5a096;
+  --ink-dark: #111110;
+  --ink-dark-muted: #47443e;
+  --ink-dark-dim: #666159;
+
+  /* Official TYM Swiss Amber Gold (#FFE3A3 -> #EBB03E -> #D9921F) */
+  --tym-gold-light: #ffe3a3;
+  --tym-gold: #ebb03e;
+  --tym-gold-hover: #f3c15c;
+  --tym-gold-deep: #d9921f;
+  --tym-gold-ink: #8a5607; /* 5.7:1 WCAG AA on #F2EFE9 warm paper */
+  --tym-gold-tint-dark: rgba(235, 176, 62, 0.14);
+  --tym-gold-tint-light: rgba(217, 146, 31, 0.12);
+
+  /* Semantic Accent Aliases */
+  --vermilion: var(--tym-gold);
+  --vermilion-solid: var(--tym-gold);
+  --vermilion-solid-hover: var(--tym-gold-hover);
+  --vermilion-bright: var(--tym-gold-light);
+  --vermilion-tint-dark: var(--tym-gold-tint-dark);
+  --vermilion-tint-light: var(--tym-gold-tint-light);
+
+  /* Structural Lines & Graph Grid */
+  --line-dark: rgba(242, 239, 233, 0.12);
+  --line-dark-strong: rgba(242, 239, 233, 0.24);
+  --line-cream: rgba(17, 17, 16, 0.12);
+  --line-cream-strong: rgba(17, 17, 16, 0.26);
+  --grid-dark: rgba(242, 239, 233, 0.045);
+  --grid-cream: rgba(17, 17, 16, 0.065);
+  --grid-size: 36px;
+
+  /* Typography Families (100% Native Vietnamese Diacritics) */
+  --font-display: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-primary: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Newsreader', Georgia, serif;
+
+  /* Legacy Var Bridges for Quote Engine */
+  --bg-color: var(--bg-dark);
+  --text-primary: var(--ink-light);
+  --text-secondary: var(--ink-light-muted);
+  --accent-color: var(--tym-gold);
+  --glass-bg: rgba(24, 24, 22, 0.88);
+  --glass-border: var(--line-dark);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
+  scroll-behavior: smooth;
   scroll-padding-top: 84px;
   scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-}
-
-img {
-  max-inline-size: 100%;
-  block-size: auto;
+  background-color: var(--bg-dark);
 }
 
 body {
-  background-color: var(--bg-color);
-  color: var(--text-primary);
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
   font-family: var(--font-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
   overflow-wrap: break-word;
   line-height: 1.6;
-  cursor: none; /* Hide default cursor */
 }
 
-/* Ambient "Midnight Amethyst" Background Effect (Pre-baked blur+hue for 60fps compositing) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: -4%;
-  z-index: -1;
-  background-image: url('/images/nature_bokeh_amethyst.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  pointer-events: none;
-  transform: translateZ(0);
+img,
+video,
+svg {
+  max-inline-size: 100%;
+  display: block;
 }
 
-/* Ensure links and buttons don't show default cursor when custom cursor is active */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  a, button, input, textarea {
-    cursor: none !important;
-  }
+img {
+  block-size: auto;
 }
 
-@media (prefers-reduced-motion: reduce), (pointer: coarse) {
-  body, a, button, input, textarea {
-    cursor: auto !important;
-  }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  text-transform: uppercase;
+button {
+  cursor: pointer;
 }
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
-  transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
-}
-
-.text-outline:hover {
-  color: #fff;
-  -webkit-text-stroke: 1px #fff;
-}
-
-.text-massive {
-  font-size: clamp(4rem, 12vw, 10rem);
-  white-space: nowrap;
-}
-
 
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* Utilities */
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
+:focus-visible {
+  outline: 2px solid var(--tym-gold);
+  outline-offset: 3px;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #fff 0%, #888 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .container {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 5%;
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 48px);
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Technical Graph Paper Surface Utilities */
+.surface-grid-dark {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  background-image:
+    linear-gradient(to right, var(--grid-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-dark) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center top;
 }
 
-.animate-fade-in {
-  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.surface-grid-cream {
+  background-color: var(--bg-cream);
+  color: var(--ink-dark);
+  background-image:
+    linear-gradient(to right, var(--grid-cream) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-cream) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center top;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

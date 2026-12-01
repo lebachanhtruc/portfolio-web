@@ -42,7 +42,33 @@
         "desc": "Prépresse CMJN Montréal, emballage bilingue FR/EN, cahier 21 pages InDesign & menus.",
         "cta": "Voir l'Archive Print →"
       }
-    ]
+    ],
+    "navStory": "Parcours",
+    "navWork": "Projets",
+    "navServices": "Services",
+    "navQuote": "Devis",
+    "navCv": "CV",
+    "kickerLeft": "DÉPART · SAÏGON (25 ANS)",
+    "kickerRight": "CANADA · ~10 ANS ICI",
+    "displayTop": "Saigon",
+    "displayBottom": "Montréal",
+    "stickerName": "BA CHANH TRUC LE",
+    "stickerRole": "TYM PRODUCTION · PORTFOLIO CRÉATIF",
+    "captionLine": "Parti de Saïgon à 25 ans pour le Canada — près de 10 ans bâtis à Montréal, de l’imprimerie DEP et du luxe LXR à TYM Production & l’IA.",
+    "ctaWork": "Explorer les Projets ↓",
+    "ctaServices": "Services & Tarifs →",
+    "marquee": [
+      "SGN (25) → CANADA",
+      "TYM PRODUCTION",
+      "DIRECTION ARTISTIQUE",
+      "PHOTOGRAPHIE LUXE",
+      "TVC COMMERCIAL IA",
+      "WEB & CRO",
+      "PRINT & PRÉPRESSE"
+    ],
+    "displayTopAccent": "à 25 ans",
+    "displayBottomAccent": "Canada",
+    "stickerFlight": "✈ SGN → YUL · 2017–2026 · PRÈS DE 10 ANS"
   },
   "about": {
     "modes": {
@@ -55,15 +81,27 @@
       "ctaSwitchAgency": "← Retour au Studio & Projets",
       "ctaExpandStudio": "Découvrir le Studio & BTS ↓",
       "ctaCollapseStudio": "Masquer le Studio ↑",
-      "teaserSummary": "Photo Lead LXR · 4 TVC IA 9:16 Livrés · TYM Screen v1.7.0 · +12 % YoY (2,3 M$+) · FR / EN / VI",
+      "teaserSummary": "Photo Lead LXR · 4 TVC IA 9:16 Livrés · TYM Screen v2.0 (TV v1.9.0) · +12 % YoY (2,3 M$+) · FR / EN / VI",
       "agencyHeadline": "Un savoir-faire visuel pensé pour la croissance commerciale",
       "agencyLead": "De la direction photo luxe en Amérique du Nord chez LXR aux marques culinaires de Montréal — combinant photographie studio, vidéo commerciale IA Google Flow / VEO, sites web CRO multilingues, affichage TV cloud (TYM Screen) et prépresse CMJN sous un même toit.",
       "btsCaption": "EN STUDIO · MONTRÉAL",
       "proofStats": [
-        { "value": "LXR", "label": "Photography Lead Am. du Nord" },
-        { "value": "4 TVC", "label": "20s 9:16 Google Flow/VEO" },
-        { "value": "+12%", "label": "Commandes YoY (2,3 M$+)" },
-        { "value": "4,9★", "label": "Google SEO (119) · TYM Screen" }
+        {
+          "value": "LXR",
+          "label": "Photography Lead Am. du Nord"
+        },
+        {
+          "value": "4 TVC",
+          "label": "20s 9:16 Google Flow/VEO"
+        },
+        {
+          "value": "+12%",
+          "label": "Commandes YoY (2,3 M$+)"
+        },
+        {
+          "value": "4,9★",
+          "label": "Google SEO (119) · TYM Screen"
+        }
       ],
       "scopeTags": [
         "Studio Luxe & Culinaire",
@@ -161,33 +199,33 @@
         ]
       },
       "tymScreenSpotlight": {
-        "badge": "PLATEFORME TV VITRINE CLOUD · v1.7.0",
-        "title": "TYM Screen — Affichage Numérique 9:16 & Diffusion TVC IA",
+        "badge": "PLATEFORME AFFICHAGE TV COMMERCIALE · v2.0 (APK v1.9.0)",
+        "title": "TYM Screen v2.0 — SaaS Double Portail & Lecteur Android TV v1.9.0",
         "period": "11/2026 – Présent",
-        "summary": "Plateforme SaaS multi-locataires à 0 $/mois + lecteur natif Kotlin Android/Fire TV diffusant 4 TVC commerciaux IA 9:16 (Google Flow/VEO) en direct chez Pâtisserie Dzung — remplaçant les abonnements commerciaux à 8–15 $/écran.",
-        "ctaLive": "Ouvrir TYM Screen Studio ↗",
+        "summary": "Plateforme SaaS multi-secteurs à coût cloud de base 0 $/mois : portail commerçant /studio sans jargon séparé du portail agence /admin (RBAC, facturation, journal d’audit, vitrine Loi 25), modes Obsidian/Jour, promos IA Gemini bilingues avec aperçu TV & suivi QR ROI, et lecteur natif Kotlin Android/Fire TV v1.9.0 signé de façon permanente.",
+        "ctaLive": "Ouvrir TYM Screen v2.0 ↗",
         "ctaRepo": "Monorepo GitHub ↗",
-        "demoHint": "Déploiement réel en boutique : Next.js 15 Studio sur Vercel + Cloudflare R2 (0 $ trafic) + Supabase RLS multi-locataires + APK Kotlin Media3 en boucle portrait 12h/jour.",
+        "demoHint": "Déployé en boutique : Next.js 15 + Cloudflare R2 + Supabase RLS + Copilote Gemini & Vision QA + APK Kotlin v1.9.0 (OTA distant, zone de sécurité Overscan 5 % & alerte coupure 10 min).",
         "cards": [
           {
-            "tag": "Cloud 0 $/mois",
-            "title": "Next.js 15 Studio, R2 & RLS Multi-Locataires",
-            "desc": "Téléversements présignés Cloudflare R2, schéma PostgreSQL 9 tables (Agence → Point de vente → Écran), Portail Client RBAC et synchronisation ETag 304."
+            "tag": "v2.0 Double Portail",
+            "title": "/studio Commerçant Zéro-Tech & /admin Agence RBAC",
+            "desc": "Isolation stricte RBAC, publication vidéo en 1 étape, modes Obsidian & Jour, guide interactif 3 clics, infobulles FR/EN/VI instantanées, gestion SaaS & conformité Loi 25."
           },
           {
-            "tag": "Kotlin Fire TV",
-            "title": "Rotation Matérielle 90° & Anti-Marquage",
-            "desc": "Lecteur natif Kotlin Media3 ExoPlayer avec rotation matricielle TextureView (0°/90°/180°/270°), redémarrage watchdog à 4h et décalage de pixels."
+            "tag": "IA & QR ROI",
+            "title": "Promos Bilingues Gemini, Aperçu TV Direct & Suivi QR",
+            "desc": "Une phrase suffit pour générer un bandeau FR/EN/VI conforme Québec prévisualisé sur le vrai menu 4K avant diffusion, avec suivi des scans QR ROI et contrôle Gemini Vision QA."
           },
           {
-            "tag": "Hors-Ligne",
-            "title": "Cache Atomique SHA-256 & Horaires Dayparting",
-            "desc": "Vérifie l'empreinte SHA-256 avant substitution atomique et synchronise la logique horaire TypeScript ↔ Kotlin (America/Toronto) même en cas de coupure Wi-Fi."
+            "tag": "Android TV v1.9.0",
+            "title": "Lecteur Kotlin Media3 Signé, Rotation 90° & OTA Distant",
+            "desc": "APK v1.9.0 signé de façon permanente : cartes Flash/QR bordure or en zone sûre Overscan 5 %, rotation matérielle TextureView 90°, watchdog 4h et mise à jour OTA en 1 clic."
           },
           {
-            "tag": "IA & Analytique",
-            "title": "Proof of Play CSV, OTA & Gemini Vision QA",
-            "desc": "Journalisation paginée des diffusions avec export CSV, mises à jour OTA APK à distance, alertes flash instantanées et contrôle qualité par Google Gemini Vision."
+            "tag": "Hors-Ligne & Sécurité",
+            "title": "Cache SHA-256, Horaires 24h & Moniteur Coupure 10 Min",
+            "desc": "Substitution atomique SHA-256 100 % hors-ligne sans Wi-Fi, horaires visuels 24h (America/Toronto), durcissement API SSRF/401 & alertes automatiques en 10 minutes."
           }
         ]
       },
@@ -257,7 +295,7 @@
             "Next.js 15, React 19, TypeScript, Vite & Tailwind CSS v4",
             "Cloudflare R2, Supabase PostgreSQL (RLS) & Vercel Functions",
             "Google GenAI SDK (Gemini JSON Structuré & Vision QA)",
-            "Lecteur Kotlin Android/Fire TV Media3 (TYM Screen v1.7.0)",
+            "Lecteur Kotlin Android/Fire TV Media3 (TYM Screen v2.0 (TV v1.9.0))",
             "QA Puppeteer E2E, Vitest, mathjs AST & CSV/XLSX"
           ]
         }
@@ -308,7 +346,7 @@
       },
       "t2": {
         "role": "Fondateur — Designer Multimédia Senior, Producteur Visuel IA & Croissance",
-        "desc": "Production de 4 TVC 20s 9:16 IA bilingues via pipelines First-Frame → Last-Frame Google Flow / VEO + Photoshop & Premiere Pro ; lancement de TYM Screen v1.7.0 (Next.js + R2 + Supabase + lecteur TV Kotlin), lebachanhtruc.ca (showreel 46s + devis Blob) et écosystème 0→1 Pâtisserie Dzung (Google 4,9★ / 119 avis, IG Business, Design System Figma 49 vars, site 4 langues, GA4/Clarity/Looker Studio, test A/B 50/50 & Loi 25)."
+        "desc": "Production de 4 TVC 20s 9:16 IA bilingues via pipelines First-Frame → Last-Frame Google Flow / VEO + Photoshop & Premiere Pro ; lancement de TYM Screen v2.0 (TV v1.9.0) (Next.js + R2 + Supabase + lecteur TV Kotlin), lebachanhtruc.ca (showreel 46s + devis Blob) et écosystème 0→1 Pâtisserie Dzung (Google 4,9★ / 119 avis, IG Business, Design System Figma 49 vars, site 4 langues, GA4/Clarity/Looker Studio, test A/B 50/50 & Loi 25)."
       },
       "t3": {
         "role": "Responsable Opérations — Croissance Digitale & Systèmes POS",
@@ -328,7 +366,7 @@
     "tabs": {
       "Luxury": "01 Luxe",
       "Culinary": "02 Culinaire",
-      "Web": "03 Web",
+      "Web": "03 Systèmes",
       "Print": "04 Print",
       "AI x Photography": "Photographie IA",
       "Videography": "Vidéo IA & Motion",
@@ -348,8 +386,8 @@
       },
       "Web": {
         "index": "03",
-        "title": "Web Croissance, Figma & TYM Screen",
-        "subtitle": "Sites multilingues 0→1 (Google 4,9★, Figma 49 vars, GA4/Clarity CRO, Loi 25) + plateforme d'affichage TV cloud TYM Screen v1.7.0."
+        "title": "Sites Web, Affichage TV & Systèmes Digitaux",
+        "subtitle": "Sites web multilingues 0→1 (Google 4,9★, Figma 49 vars, GA4/Clarity CRO, Loi 25) + plateforme d’affichage TV commerciale TYM Screen v2.0 & Android TV v1.9.0."
       },
       "Print": {
         "index": "04",
@@ -373,7 +411,7 @@
     },
     "titles": {
       "AI Commercial TVCs (Google Flow / VEO)": "TVC Commerciaux IA (9:16 · Google Flow / VEO)",
-      "TYM Screen — Retail TV Signage Platform": "TYM Screen v1.7.0 — Affichage TV Vitrine Cloud",
+      "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Plateforme Affichage TV & Studio Cloud",
       "Sensory Experience": "Expérience Sensorielle",
       "Broadcast Vision": "TV Vitrine & Boucles Vidéo",
       "Website Design & Ordering": "Site Web Sur Mesure",
@@ -408,20 +446,20 @@
       "cardCategory": "Web & UX/UI Clé en Main"
     },
     "tymScreenShowcase": {
-      "subtitle": "Plateforme cloud d'affichage TV vitrine 9:16 bâtie à 0 $/mois (Next.js 15 Studio + Cloudflare R2 + Supabase RLS + lecteur Kotlin Android/Fire TV v1.7.0) diffusant 4 TVC commerciaux IA avec rotation 90°, cache SHA-256 hors-ligne, dayparting, Proof of Play CSV & Gemini Vision QA.",
+      "subtitle": "Plateforme SaaS d’affichage TV commerciale v2.0 séparant /studio (portail commerçant zéro-tech) et /admin (RBAC agence) : thèmes Obsidian & Mode Jour, publication 1 étape, copilote IA Gemini bilingue FR/VI + aperçu TV en direct & suivi QR ROI, infobulles VI/FR/EN, Loi 25 & lecteur Kotlin Android/Fire TV v1.9.0.",
       "tags": [
-        "Next.js 15 + R2 (0 $/mois)",
-        "Kotlin Fire TV Portrait 90°",
-        "Cache Hors-Ligne SHA-256",
-        "Dayparting & OTA à Distance",
-        "Portail Client RBAC & PoP CSV",
-        "Gemini Vision QA"
+        "TYM Screen v2.0 · /studio & /admin",
+        "Obsidian + Mode Jour Zéro-Tech",
+        "Promos IA FR/VI + Aperçu TV & QR ROI",
+        "Kotlin Fire TV v1.9.0 · Rotation 90°",
+        "Cache Hors-Ligne SHA-256 · 24h",
+        "Infobulles FR/EN/VI · Alerte 10 Min"
       ],
-      "liveCta": "Ouvrir TYM Screen Studio ↗",
-      "repoCta": "Code Source GitHub ↗",
-      "tvcsCta": "Voir les 4 TVC IA 9:16 ↑",
-      "cvArchCta": "Architecture Système (CV) →",
-      "cardCategory": "Signalétique Cloud & Pipeline IA"
+      "liveCta": "Ouvrir TYM Screen v2.0 ↗",
+      "repoCta": "Monorepo GitHub ↗",
+      "tvcsCta": "Voir 4 TVC IA 9:16 ↑",
+      "cvArchCta": "Architecture v2.0 (CV) →",
+      "cardCategory": "App Affichage TV & Plateforme Cloud"
     },
     "cardTitles": {
       "food": [
@@ -474,7 +512,7 @@
         "tvc-bap-xao-tom-kho": "Maïs Beurre · TVC IA 20s",
         "tvc-xoi-ga-mam-nhi": "Poulet Caramélisé · TVC 20s",
         "tvc-banh-bong-lan-trung-muoi": "Gâteau Œufs Salés · TVC 20s",
-        "tym-screen-player-preview": "TYM Screen v1.7.0 — Lecteur TV Vitrine Vertical 90° (9:16)",
+        "tym-screen-player-preview": "TYM Screen v2.0 (TV v1.9.0) — Lecteur TV Vitrine Vertical 90° (9:16)",
         "tvc-first-last-frame-pipeline": "Pipeline Vidéo IA First-Frame → Last-Frame Verrouillé (Google Flow / VEO)",
         "menu-dong-demo": "Menu Numérique TV 4K Animé",
         "clip-influencer-demo": "Vidéo Influenceur / Dégustation",
@@ -506,7 +544,11 @@
         "lxr-spring-gucci-bamboo": "Gucci Bamboo — Bleu Cobalt",
         "lxr-hand-lv-damier-hermes": "LV Damier & Hermès Médor",
         "lxr-hand-gucci-dionysus": "Gucci Dionysus — Éditorial",
-        "lxr-hand-lv-graffiti": "LV Sprouse Graffiti — Ombre"
+        "lxr-hand-lv-graffiti": "LV Sprouse Graffiti — Ombre",
+        "tym-screen-v2-studio-obsidian": "TYM Screen v2.0 Studio (Obsidian) — Hub Tâches & Aperçu TV 4K en Direct",
+        "tym-screen-v2-daylight-mode": "Mode Jour (Daylight) — Lisibilité Maximale au Comptoir en Plein Jour",
+        "tym-screen-v2-playlists-ai-tvcs": "Listes de Lecture 9:16 (4 TVC IA Livrés) & Infobulles Instantanées",
+        "tym-screen-v2-promo-ai-qr": "Copilote IA Promos FR/EN/VI + Code QR & Aperçu Écran TV en Direct"
       }
     },
     "lightbox": {
@@ -525,5 +567,159 @@
     "headline": "Créons un impact mesurable.",
     "copy": "© 2026 Truc Le · TYM Production · Montréal, QC",
     "rateCard": "Tarifs"
+  },
+  "story": {
+    "eyebrow": "00 / PARCOURS · SGN → YUL",
+    "greeting": "Bonjour, je suis Truc Le.",
+    "headline": "Parti de Saïgon à 25 ans. Près de 10 ans bâtis à Montréal.",
+    "paragraphs": [
+      "Il y a près de dix ans, à 25 ans, j’ai quitté l’effervescence de Saïgon avec mon baccalauréat en Marketing pour tout recommencer à Montréal. Ici, j’ai réappris le métier sur le terrain en infographie et impression (DEP Rosemont), séparé des plaques Pantone à la main, puis accédé au poste de Photography Lead Amérique du Nord pour le luxe chez LXRandCo.",
+      "Des studios luxe, j’ai plongé dans les opérations F&B multi-sites (2,3 M$+/an) pour comprendre chaque bon de cuisine, marge et conversion. Aujourd’hui, avec TYM Production, je réunis ces près de 10 ans à Montréal — regard artistique, rigueur prépresse, sens des affaires et systèmes IA (Google Flow/VEO, Gemini, Antigravity) — pour créer des marques et sites qui marquent et vendent."
+    ],
+    "boardingPass": {
+      "label": "CARNET DE ROUTE & STUDIO",
+      "fromCode": "SGN",
+      "fromSub": "SAÏGON · 25 ANS",
+      "toCode": "YUL",
+      "toSub": "MONTRÉAL · ~10 ANS",
+      "coords": "10.8231° N → 45.5017° N",
+      "stamp": "TYM PRODUCTION · FONDATEUR"
+    },
+    "milestones": [
+      {
+        "year": "2015 · SGN",
+        "title": "B.A. Marketing",
+        "sub": "Univ. Internationale (VNU-HCMC)"
+      },
+      {
+        "year": "2019 · YUL",
+        "title": "DEP Infographie & Print",
+        "sub": "Rosemont · CMJN & Pantone"
+      },
+      {
+        "year": "2020–2022",
+        "title": "Photo Lead Am. du Nord",
+        "sub": "LXRandCo · Dior, LV, Gucci, Hermès"
+      },
+      {
+        "year": "2022–2026",
+        "title": "2,3 M$+ Ops & TYM Production",
+        "sub": "TVC IA · Web CRO · SaaS · PSPO I"
+      }
+    ],
+    "photoStickerCaption": "EN STUDIO · MONTRÉAL",
+    "storyCtaServices": "Découvrir les Services ↓",
+    "storyCtaCv": "Lire le Profil & CV Complet →"
+  },
+  "services": {
+    "eyebrow": "05 / SERVICES & FORFAITS · TYM PRODUCTION",
+    "headline": "Pensé pour capter l’œil. Conçu pour convertir.",
+    "lead": "Direction artistique, prise de vue, design Figma, intégration web, télémétrie GA4/Clarity et prépresse CMJN livrés en direct — sans intermédiaire. Choisissez un forfait ou composez à la carte.",
+    "cards": [
+      {
+        "index": "01",
+        "category": "WEB & UX/UI",
+        "title": "Sites Web de Conversion Multilingues",
+        "price": "900 $ – 2 850 $ CAD",
+        "desc": "Mobile-first 390px conforme OQLF FR/EN/VI, menus filtrables par allergènes, SEO technique propre, GA4 Consent Mode v2, Clarity & Loi 25 Québec.",
+        "deliverables": [
+          "Mobile 390px & OQLF FR/EN",
+          "SEO Schema & GA4 + Clarity",
+          "Consentement Loi 25 Québec"
+        ],
+        "tools": [
+          "Fg",
+          "Next",
+          "GA4",
+          "CRO"
+        ]
+      },
+      {
+        "index": "02",
+        "category": "LIVRAISON & PHOTO",
+        "title": "Livraison 5 Couches & Photo Culinaire",
+        "price": "250 $ – 650 $ CAD",
+        "desc": "Shooting sur place au restaurant, fin des commandes à l’aveugle sur Uber Eats/DoorDash, tarification protectrice de marge, arbres d’upsell AOV & clarté des billets cuisine POS/KDS.",
+        "deliverables": [
+          "Shooting & Retouche IA",
+          "Upsells + Marges protégées",
+          "Clarté des bons cuisine POS/KDS"
+        ],
+        "tools": [
+          "Lr",
+          "Ps",
+          "POS",
+          "AOV"
+        ]
+      },
+      {
+        "index": "03",
+        "category": "FILM IA & MOTION",
+        "title": "TVC IA 9:16 & Menus Animés 4K",
+        "price": "200 $ – 350 $ CAD",
+        "desc": "TVC commerciaux 20s 9:16 verrouillés First→Last Frame (Google Flow / VEO), Reels dégustation UGC 30–35s bilingues et tableaux de menu TV animés 4K.",
+        "deliverables": [
+          "TVC IA 20s 9:16 bilingues",
+          "Reels UGC / Dégustation 30–35s",
+          "Menus TV Animés 4K"
+        ],
+        "tools": [
+          "Veo",
+          "Pr",
+          "Ps",
+          "4K"
+        ]
+      },
+      {
+        "index": "04",
+        "category": "AFFICHAGE & PRINT",
+        "title": "TV Vitrine TYM Screen & Print CMJN",
+        "price": "450 $ Combo TV · 200 $ Print",
+        "desc": "Installation clé en main TV 55\"/65\" en vitrine avec boucle cloud TYM Screen + 3 clips vitrine ; mise en page CMJN de menus imprimés et lettrage vinyle.",
+        "deliverables": [
+          "Combo TV 55\" + 3 Clips Loop",
+          "Plateforme TYM Screen Cloud",
+          "Prépresse CMJN & Vinyle Vitrine"
+        ],
+        "tools": [
+          "Ai",
+          "Id",
+          "TV",
+          "CMYK"
+        ]
+      }
+    ],
+    "tiersTitle": "3 Forfaits Clairs · Sans Abonnement Forcé",
+    "tiers": [
+      {
+        "name": "Forfait 1 · Starter",
+        "price": "900 $",
+        "unit": "CAD",
+        "summary": "Site Web FR/EN Mobile-First 390px + SEO propre + GA4 + Loi 25 Québec.",
+        "featured": false
+      },
+      {
+        "name": "Forfait 2 · Growth ★",
+        "price": "2 900 $",
+        "unit": "CAD",
+        "summary": "Site Web Pro 360° (2 250 $) + Livraison 5 Couches, Photo & POS/KDS (650 $).",
+        "featured": true
+      },
+      {
+        "name": "Forfait 3 · Flagship 360°",
+        "price": "3 350 $",
+        "unit": "CAD",
+        "summary": "Forfait Growth complet + TV Vitrine 55\", 3 Clips 9:16 & TYM Screen (+450 $).",
+        "featured": false
+      }
+    ],
+    "ctaCalculator": "Ouvrir l’Estimateur Interactif ↓",
+    "ctaDirect": "Envoyer un Courriel / SMS"
+  },
+  "outro": {
+    "eyebrow": "DISPONIBLE POUR MANDATS · MONTRÉAL & À DISTANCE",
+    "headline": "Créons un univers visuel mémorable — et rentable.",
+    "reelBtn": "▶ Voir le Showreel 46s",
+    "directLabel": "CONTACT DIRECT"
   }
 }

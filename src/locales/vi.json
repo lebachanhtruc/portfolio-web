@@ -42,7 +42,33 @@
         "desc": "Chế bản CMYK tại Montréal, bao bì song ngữ FR/EN, sổ tay 21 trang InDesign & menu 3D.",
         "cta": "Xem Hồ Sơ In Ấn →"
       }
-    ]
+    ],
+    "navStory": "Câu Chuyện",
+    "navWork": "Dự Án",
+    "navServices": "Dịch Vụ",
+    "navQuote": "Báo Giá",
+    "navCv": "Hồ Sơ CV",
+    "kickerLeft": "KHỞI HÀNH · SÀI GÒN (25 TUỔI)",
+    "kickerRight": "CANADA · ~10 NĂM ĐỊNH CƯ",
+    "displayTop": "Saigon",
+    "displayBottom": "Montréal",
+    "stickerName": "BA CHANH TRUC LE",
+    "stickerRole": "TYM PRODUCTION · CREATIVE PORTFOLIO",
+    "captionLine": "Chàng trai rời Sài Gòn năm 25 tuổi để sang Canada — gần 10 năm xây dựng sự nghiệp từ in ấn DEP, nhiếp ảnh hàng hiệu LXR đến TYM Production & hệ thống AI.",
+    "ctaWork": "Xem Dự Án Nổi Bật ↓",
+    "ctaServices": "Dịch Vụ & Báo Giá →",
+    "marquee": [
+      "SGN (25) → CANADA",
+      "TYM PRODUCTION",
+      "ART DIRECTION",
+      "LUXURY PHOTOGRAPHY",
+      "AI COMMERCIAL TVC",
+      "BRAND & WEB CRO",
+      "PRINT & PRE-PRESS"
+    ],
+    "displayTopAccent": "tuổi 25",
+    "displayBottomAccent": "Canada",
+    "stickerFlight": "✈ SGN → YUL · 2017–2026 · GẦN 10 NĂM"
   },
   "about": {
     "modes": {
@@ -55,15 +81,27 @@
       "ctaSwitchAgency": "← Quay Lại Studio & Dự Án",
       "ctaExpandStudio": "Mở Chi Tiết Studio & BTS ↓",
       "ctaCollapseStudio": "Thu Gọn Studio ↑",
-      "teaserSummary": "LXR Photo Lead · 4 TVC AI 9:16 Đã Phát Sóng · TYM Screen v1.7.0 · +12% YoY ($2.3M+) · EN / FR / VI",
+      "teaserSummary": "LXR Photo Lead · 4 TVC AI 9:16 Đã Phát Sóng · TYM Screen v2.0 (TV v1.9.0) · +12% YoY ($2.3M+) · VI / EN / FR",
       "agencyHeadline": "Chất lượng thị giác tạo ra tăng trưởng kinh doanh thật",
       "agencyLead": "Từ chỉ đạo nhiếp ảnh hàng hiệu Bắc Mỹ tại LXR đến các thương hiệu F&B tại Montréal — kết hợp chụp studio, TVC AI thương mại Google Flow / VEO, website CRO đa ngôn ngữ, hệ thống TV mặt tiền cloud (TYM Screen) và chế bản in CMYK trong cùng một quy trình.",
       "btsCaption": "HẬU TRƯỜNG · STUDIO MONTRÉAL",
       "proofStats": [
-        { "value": "LXR", "label": "Photography Lead Bắc Mỹ" },
-        { "value": "4 TVC", "label": "20s 9:16 Google Flow/VEO" },
-        { "value": "+12%", "label": "Đơn Số YoY ($2.3M+)" },
-        { "value": "4.9★", "label": "Google SEO (119) · TYM Screen" }
+        {
+          "value": "LXR",
+          "label": "Photography Lead Bắc Mỹ"
+        },
+        {
+          "value": "4 TVC",
+          "label": "20s 9:16 Google Flow/VEO"
+        },
+        {
+          "value": "+12%",
+          "label": "Đơn Số YoY ($2.3M+)"
+        },
+        {
+          "value": "4.9★",
+          "label": "Google SEO (119) · TYM Screen"
+        }
       ],
       "scopeTags": [
         "Studio Luxury & Ẩm Thực",
@@ -161,33 +199,33 @@
         ]
       },
       "tymScreenSpotlight": {
-        "badge": "NỀN TẢNG TV MẶT TIỀN CLOUD · v1.7.0",
-        "title": "TYM Screen — Biển Hiệu TV Dọc 9:16 & Phát Sóng TVC AI",
+        "badge": "NỀN TẢNG TRÌNH CHIẾU TV THƯƠNG MẠI · v2.0 (APK v1.9.0)",
+        "title": "TYM Screen v2.0 — Dual-Portal SaaS & App Android TV v1.9.0",
         "period": "11/2026 – Hiện tại",
-        "summary": "Nền tảng SaaS quản lý TV mặt tiền đa khách hàng chi phí $0/tháng + ứng dụng gốc Kotlin Android/Fire TV đang phát 4 TVC thương mại AI 9:16 (Google Flow/VEO) trực tiếp tại Pâtisserie Dzung — thay thế SaaS $8–$15/màn hình/tháng.",
-        "ctaLive": "Mở TYM Screen Studio ↗",
+        "summary": "Nền tảng SaaS trình chiếu màn hình TV đa ngành chi phí hạ tầng $0/tháng: tách bạch cổng /studio cho chủ quán không rành kỹ thuật & /admin cho Agency (RBAC + Billing + Audit Log), chế độ Obsidian/Daylight, AI viết khuyến mãi song ngữ kèm QR ROI, trang thương mại chuẩn Luật 25 và app Android/Fire TV Kotlin Media3 v1.9.0 ký số vĩnh viễn.",
+        "ctaLive": "Mở TYM Screen v2.0 ↗",
         "ctaRepo": "Mã nguồn GitHub ↗",
-        "demoHint": "Vận hành thực tế tại cửa hàng: Next.js 15 Studio trên Vercel + Cloudflare R2 ($0 băng thông) + Supabase RLS đa tenant + APK Kotlin Media3 chạy vòng lặp dọc 12 giờ/ngày.",
+        "demoHint": "Chạy thật ngoài tiệm: Next.js 15 + Cloudflare R2 + Supabase Multi-Tenant RLS + Gemini AI Copilot & Vision QA + APK Kotlin v1.9.0 (OTA từ xa, vùng an toàn Overscan 5% & cảnh báo mất mạng 10 phút).",
         "cards": [
           {
-            "tag": "Cloud $0/tháng",
-            "title": "Next.js 15 Studio, R2 & Supabase RLS",
-            "desc": "Upload trực tiếp Cloudflare R2 bằng presigned URL, lược đồ 9 bảng PostgreSQL (Agency → Chi nhánh → Màn hình), Client Portal RBAC và đồng bộ manifest ETag 304."
+            "tag": "v2.0 Dual Portal",
+            "title": "/studio Chủ Quán Zero-Tech & /admin Agency RBAC",
+            "desc": "Khóa hoàn toàn UI quản trị khỏi góc nhìn khách, đăng video 1 bước, giao diện Obsidian/Daylight, hướng dẫn 3 chạm, Tooltip VI/FR/EN tức thì, SaaS Billing, Audit Log & trang thương mại chuẩn Luật 25."
           },
           {
-            "tag": "Kotlin Fire TV",
-            "title": "Xoay Phần Cứng 90° & Chống Burn-In",
-            "desc": "Ứng dụng gốc Kotlin Media3 ExoPlayer dùng ma trận TextureView (0°/90°/180°/270°) xoay TV dọc 9:16 sắc nét, tự khởi động lại 4h sáng (watchdog) và dịch pixel chống lưu ảnh."
+            "tag": "AI & QR ROI",
+            "title": "Gemini AI Khuyến Mãi Song Ngữ, QR Tracking & Xem Trước TV",
+            "desc": "Gõ 1 câu để Gemini viết thông báo Pháp–Việt/Anh chuẩn Québec kèm xem trước trực tiếp trên khung TV 16:9/9:16 trước khi đẩy phát, đo lượt quét QR ROI & kiểm duyệt bằng Gemini Vision QA."
           },
           {
-            "tag": "Chạy Offline 100%",
-            "title": "Cache Nguyên Tử SHA-256 & Lịch Dayparting",
-            "desc": "Kiểm chứng mã băm SHA-256 trước khi hoán đổi file an toàn và đồng nhất logic chia khung giờ TypeScript ↔ Kotlin (America/Toronto) ngay cả khi mất Wi-Fi."
+            "tag": "Android TV v1.9.0",
+            "title": "Kotlin Media3 Ký Số Vĩnh Viễn, Xoay 90° & OTA Từ Xa",
+            "desc": "Ứng dụng gốc Fire TV/Android TV ký số vĩnh viễn v1.9.0: thẻ Flash/QR viền Gold chuẩn Overscan 5%, xoay TextureView 90°, tự chuyển cảnh mượt, watchdog 4h sáng & đẩy cập nhật OTA 1 chạm."
           },
           {
-            "tag": "AI & Đo Lường",
-            "title": "Proof of Play CSV, OTA & Gemini Vision QA",
-            "desc": "Nhật ký phát sóng phân trang xuất CSV, cập nhật APK OTA từ xa, thông báo khẩn tức thì và kiểm duyệt chất lượng nội dung bằng Google Gemini Vision QA."
+            "tag": "Offline & Bảo Mật",
+            "title": "Cache SHA-256, Lịch 24h & Cảnh Báo Rớt Mạng 10 Phút",
+            "desc": "Hoán đổi file nguyên tử SHA-256 chạy 100% offline khi mất Wi-Fi, đồng bộ lịch giờ 24h (America/Toronto), gia cố chống SSRF/401 RBAC & cron cảnh báo Telegram khi TV mất tín hiệu."
           }
         ]
       },
@@ -257,7 +295,7 @@
             "Next.js 15, React 19, TypeScript, Vite & Tailwind CSS v4",
             "Cloudflare R2, Supabase PostgreSQL (RLS) & Vercel Functions",
             "Google GenAI SDK (Gemini Structured JSON & Vision QA)",
-            "App Gốc Kotlin Android/Fire TV Media3 (TYM Screen v1.7.0)",
+            "App Gốc Kotlin Android/Fire TV Media3 (TYM Screen v2.0 (TV v1.9.0))",
             "Kiểm Thử Puppeteer E2E, Vitest, mathjs AST & CSV/XLSX"
           ]
         }
@@ -308,7 +346,7 @@
       },
       "t2": {
         "role": "Nhà Sáng Lập — Senior Multimedia Designer, Đạo Diễn AI Visual & Tăng Trưởng",
-        "desc": "Sản xuất 4 TVC thương mại AI 20s 9:16 song ngữ theo pipeline khóa First-Frame → Last-Frame bằng Google Flow / VEO + Photoshop & Premiere Pro; xây dựng nền tảng TV cửa kính TYM Screen v1.7.0 (Next.js + Cloudflare R2 + Supabase + app Kotlin Android/Fire TV), lebachanhtruc.ca (showreel 46s + báo giá) và hệ sinh thái 0→1 Pâtisserie Dzung (Google 4.9★ / 119 đánh giá, IG Business, Figma 49 vars, web 4 ngôn ngữ, GA4/Clarity/Looker Studio, A/B Test 50/50 & Luật 25)."
+        "desc": "Sản xuất 4 TVC thương mại AI 20s 9:16 song ngữ theo pipeline khóa First-Frame → Last-Frame bằng Google Flow / VEO + Photoshop & Premiere Pro; xây dựng nền tảng TV cửa kính TYM Screen v2.0 (TV v1.9.0) (Next.js + Cloudflare R2 + Supabase + app Kotlin Android/Fire TV), lebachanhtruc.ca (showreel 46s + báo giá) và hệ sinh thái 0→1 Pâtisserie Dzung (Google 4.9★ / 119 đánh giá, IG Business, Figma 49 vars, web 4 ngôn ngữ, GA4/Clarity/Looker Studio, A/B Test 50/50 & Luật 25)."
       },
       "t3": {
         "role": "Quản Lý Vận Hành — Tăng Trưởng Số & Tích Hợp POS",
@@ -328,7 +366,7 @@
     "tabs": {
       "Luxury": "01 Luxury",
       "Culinary": "02 Ẩm Thực",
-      "Web": "03 Web",
+      "Web": "03 Hệ Thống Số",
       "Print": "04 In Ấn",
       "AI x Photography": "Nhiếp Ảnh AI",
       "Videography": "Video AI & Quay Phim",
@@ -348,8 +386,8 @@
       },
       "Web": {
         "index": "03",
-        "title": "Website Tăng Trưởng, Figma & TYM Screen",
-        "subtitle": "Hệ sinh thái web 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity CRO, Luật 25) + nền tảng quản lý TV mặt tiền cloud TYM Screen v1.7.0."
+        "title": "Website, App Trình Chiếu TV & Hệ Thống Số",
+        "subtitle": "Hệ sinh thái web tăng trưởng 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity CRO, Luật 25) + nền tảng trình chiếu TV thương mại TYM Screen v2.0 & Android TV v1.9.0."
       },
       "Print": {
         "index": "04",
@@ -373,7 +411,7 @@
     },
     "titles": {
       "AI Commercial TVCs (Google Flow / VEO)": "TVC Thương Mại AI (9:16 · Google Flow / VEO)",
-      "TYM Screen — Retail TV Signage Platform": "TYM Screen v1.7.0 — Nền Tảng TV Mặt Tiền Cloud",
+      "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Nền Tảng Trình Chiếu TV & Studio Cloud",
       "Sensory Experience": "Trải Nghiệm Đa Giác Quan",
       "Broadcast Vision": "TV Mặt Tiền & Chuỗi Video Món Ăn",
       "Website Design & Ordering": "Thiết Kế Website Thương Hiệu",
@@ -408,20 +446,20 @@
       "cardCategory": "Website & UX/UI Trọn Gói"
     },
     "tymScreenShowcase": {
-      "subtitle": "Nền tảng cloud quản lý TV mặt tiền dọc 9:16 chi phí $0/tháng (Next.js 15 Studio + Cloudflare R2 + Supabase Multi-Tenant RLS + app Kotlin Android/Fire TV v1.7.0) phát trực tiếp 4 TVC AI thương mại với xoay phần cứng 90°, cache offline SHA-256, dayparting, Proof of Play CSV & Gemini Vision QA.",
+      "subtitle": "Nền tảng SaaS trình chiếu TV thương mại v2.0 tách biệt cổng /studio (Chủ tiệm không rành kỹ thuật) & /admin (Agency RBAC): giao diện Obsidian & Daylight, đăng video 1 bước, AI viết khuyến mãi song ngữ FR/VI + xem trước mặt TV + theo dõi lượt quét QR ROI, Tooltip VI/FR/EN, Luật 25 & app Android/Fire TV Kotlin v1.9.0.",
       "tags": [
-        "Next.js 15 + R2 ($0/tháng)",
-        "Kotlin Fire TV Xoay 90°",
-        "Cache Offline SHA-256",
-        "Dayparting & OTA Từ Xa",
-        "Client Portal RBAC & PoP CSV",
-        "Gemini Vision QA"
+        "TYM Screen v2.0 · /studio & /admin",
+        "Obsidian + Daylight Zero-Tech UX",
+        "AI Promo FR/VI + Xem Trước TV & QR ROI",
+        "App Kotlin Fire TV v1.9.0 · Xoay 90°",
+        "Cache Offline SHA-256 · Lịch 24h",
+        "Tooltip VI/FR/EN · Cảnh Báo 10 Phút"
       ],
-      "liveCta": "Mở TYM Screen Studio ↗",
+      "liveCta": "Mở TYM Screen v2.0 ↗",
       "repoCta": "Mã Nguồn GitHub ↗",
       "tvcsCta": "Xem 4 TVC AI 9:16 ↑",
-      "cvArchCta": "Kiến Trúc Hệ Thống (CV) →",
-      "cardCategory": "Biển Hiệu Cloud & Pipeline AI"
+      "cvArchCta": "Kiến Trúc v2.0 (CV) →",
+      "cardCategory": "App Trình Chiếu TV & Hệ Thống Cloud"
     },
     "cardTitles": {
       "food": [
@@ -474,7 +512,7 @@
         "tvc-bap-xao-tom-kho": "Bắp Xào Tép Khô · TVC AI 20s",
         "tvc-xoi-ga-mam-nhi": "Xôi Gà Mắm Nhĩ · TVC AI 20s",
         "tvc-banh-bong-lan-trung-muoi": "Bông Lan Trứng Muối · TVC 20s",
-        "tym-screen-player-preview": "TYM Screen v1.7.0 — Trình Phát TV Mặt Tiền Dọc 90° (9:16)",
+        "tym-screen-player-preview": "TYM Screen v2.0 (TV v1.9.0) — Trình Phát TV Mặt Tiền Dọc 90° (9:16)",
         "tvc-first-last-frame-pipeline": "Quy Trình Khóa Góc First-Frame → Last-Frame (Google Flow / VEO)",
         "menu-dong-demo": "Menu TV Động 4K (Animation)",
         "clip-influencer-demo": "Clip Influencer / Review Món",
@@ -506,7 +544,11 @@
         "lxr-spring-gucci-bamboo": "Gucci Bamboo — Color-Block",
         "lxr-hand-lv-damier-hermes": "LV Damier & Vòng Hermès",
         "lxr-hand-gucci-dionysus": "Gucci Dionysus — Chụp Tay",
-        "lxr-hand-lv-graffiti": "LV Graffiti — Bóng Đổ"
+        "lxr-hand-lv-graffiti": "LV Graffiti — Bóng Đổ",
+        "tym-screen-v2-studio-obsidian": "TYM Screen v2.0 Studio (Obsidian) — Trung Tâm Tác Vụ & Spotlight TV 4K",
+        "tym-screen-v2-daylight-mode": "Chế Độ Nền Sáng (Daylight) — Tối Ưu Cho Chủ Quán Ngoài Quầy Nhiều Nắng",
+        "tym-screen-v2-playlists-ai-tvcs": "Quản Lý Bộ Nội Dung 9:16 (4 TVC AI Đã Phát Sóng) & Tooltip Giải Thích Tức Thì",
+        "tym-screen-v2-promo-ai-qr": "AI Soạn Khuyến Mãi Song Ngữ FR/VI + Mã QR & Xem Trước Mặt TV Trực Tiếp"
       }
     },
     "lightbox": {
@@ -525,5 +567,159 @@
     "headline": "Cùng tạo nên giá trị đo lường được.",
     "copy": "© 2026 Truc Le · TYM Production · Montréal, QC",
     "rateCard": "Bảng Giá"
+  },
+  "story": {
+    "eyebrow": "00 / CÂU CHUYỆN CÁ NHÂN · SGN → YUL",
+    "greeting": "Chào, mình là Trực Lê.",
+    "headline": "Rời Sài Gòn năm 25 tuổi. Gần 10 năm lớn lên cùng Montréal.",
+    "paragraphs": [
+      "Gần mười năm trước, ở tuổi 25, mình rời nhịp sống rực lửa của Sài Gòn với tấm bằng Cử nhân Marketing trong hành lý để bắt đầu lại từ đầu tại Montréal. Ở thành phố tuyết trắng này, mình đi học lại từ gốc nghề Thiết kế Đồ họa & In ấn (DEP Rosemont), tự tay tách phim Pantone, rồi trở thành Photography Lead Bắc Mỹ cho các thương hiệu xa xỉ tại LXRandCo.",
+      "Từ phòng studio hàng hiệu, mình bước thẳng ra tiền tuyến vận hành chuỗi F&B quy mô $2.3M+/năm — để hiểu tận gốc từng tờ bill bếp, biên lợi nhuận và trải nghiệm khách hàng. Hôm nay, cùng TYM Production, mình gom trọn gần một thập kỷ ấy — con mắt nghệ thuật, kỷ luật chế bản, tư duy P&L và sức mạnh AI (Google Flow/VEO, Gemini, Antigravity) — để tạo nên những dự án đẹp đáng nhớ và bán được hàng."
+    ],
+    "boardingPass": {
+      "label": "HÀNH TRÌNH ĐỊNH CƯ & SÁNG TẠO",
+      "fromCode": "SGN",
+      "fromSub": "SÀI GÒN · 25 TUỔI",
+      "toCode": "YUL",
+      "toSub": "MONTRÉAL · ~10 NĂM",
+      "coords": "10.8231° N → 45.5017° N",
+      "stamp": "TYM PRODUCTION · FOUNDER"
+    },
+    "milestones": [
+      {
+        "year": "2015 · SGN",
+        "title": "Cử Nhân Marketing",
+        "sub": "ĐH Quốc Tế (VNU-HCMC)"
+      },
+      {
+        "year": "2019 · YUL",
+        "title": "DEP Đồ Họa & In Ấn",
+        "sub": "Rosemont Tech · CMYK & Pantone"
+      },
+      {
+        "year": "2020–2022",
+        "title": "Photography Lead Bắc Mỹ",
+        "sub": "LXRandCo · Dior, LV, Gucci, Hermès"
+      },
+      {
+        "year": "2022–2026",
+        "title": "$2.3M+ Ops & TYM Production",
+        "sub": "AI TVC · Web CRO · SaaS · PSPO I"
+      }
+    ],
+    "photoStickerCaption": "ON-SET · MONTRÉAL STUDIO",
+    "storyCtaServices": "Xem Dịch Vụ Mình Cung Cấp ↓",
+    "storyCtaCv": "Đọc Hồ Sơ & CV Chi Tiết →"
+  },
+  "services": {
+    "eyebrow": "05 / DỊCH VỤ CUNG CẤP · TYM PRODUCTION",
+    "headline": "Thiết kế để thương hiệu nổi bật. Kỹ thuật để ra đơn thật.",
+    "lead": "Trực tiếp từ ý tưởng, quay chụp, UX/UI Figma đến lập trình, đo lường GA4/Clarity và chế bản in ấn — không qua tầng trung gian. Bạn có thể chọn gói trọn bộ hoặc ghép lẻ theo ngân sách.",
+    "cards": [
+      {
+        "index": "01",
+        "category": "WEB & UX/UI",
+        "title": "Website Chuyển Đổi Đa Ngôn Ngữ",
+        "price": "Từ $900 – $2,850 CAD",
+        "desc": "Mobile-first 390px chuẩn UX, song ngữ FR/EN/VI, thực đơn lọc dị ứng, Technical SEO sạch, GA4 Consent Mode v2, Clarity heatmaps & Luật 25 Québec.",
+        "deliverables": [
+          "Mobile 390px & OQLF FR/EN",
+          "SEO Schema & GA4 + Clarity",
+          "Chuẩn Luật 25 Québec"
+        ],
+        "tools": [
+          "Fg",
+          "Next",
+          "GA4",
+          "CRO"
+        ]
+      },
+      {
+        "index": "02",
+        "category": "DELIVERY & PHOTO",
+        "title": "Tối Ưu Giao Hàng 5 Lớp & Chụp Ảnh Món",
+        "price": "$250 – $650 CAD",
+        "desc": "Chụp ảnh món/không gian tại tiệm hậu kỳ đồng bộ, xóa đặt hàng mù trên Uber Eats & DoorDash, cân giá bảo vệ biên lời, cây Upsell tăng AOV & chuẩn hóa Bill Bếp POS/KDS.",
+        "deliverables": [
+          "Chụp món thực tế & AI Retouch",
+          "Cây Upsell + Cân giá App",
+          "Chuẩn hóa tên in bếp POS/KDS"
+        ],
+        "tools": [
+          "Lr",
+          "Ps",
+          "POS",
+          "AOV"
+        ]
+      },
+      {
+        "index": "03",
+        "category": "AI FILM & MOTION",
+        "title": "TVC Thương Mại AI 9:16 & Menu Động 4K",
+        "price": "$200 – $350 CAD",
+        "desc": "Sản xuất TVC 20s 9:16 khóa First→Last Frame (Google Flow / VEO), video UGC/Influencer ăn thử 30–35s chuẩn Reels/TikTok và bảng Menu TV Động 4K.",
+        "deliverables": [
+          "TVC AI 20s 9:16 song ngữ",
+          "UGC / Influencer Reels 30–35s",
+          "Menu TV Động 4K Animation"
+        ],
+        "tools": [
+          "Veo",
+          "Pr",
+          "Ps",
+          "4K"
+        ]
+      },
+      {
+        "index": "04",
+        "category": "SIGNAGE & PRINT",
+        "title": "TV Mặt Tiền TYM Screen & In Ấn CMYK",
+        "price": "$450 Combo TV · $200 In Ấn",
+        "desc": "Lắp đặt trọn gói TV mặt tiền 55\"/65\" chạy vòng lặp cloud TYM Screen cùng 3 clip hút khách đi bộ; thiết kế menu giấy chuẩn chế bản CMYK & thi công decal kính.",
+        "deliverables": [
+          "Combo TV 55\" + 3 Clip Loop",
+          "Nền tảng TYM Screen Cloud",
+          "Chế bản CMYK & Decal Kính"
+        ],
+        "tools": [
+          "Ai",
+          "Id",
+          "TV",
+          "CMYK"
+        ]
+      }
+    ],
+    "tiersTitle": "3 Gói Giải Pháp Rõ Ràng · Không Ép Phí Tháng",
+    "tiers": [
+      {
+        "name": "Gói 1 · Starter",
+        "price": "$900",
+        "unit": "CAD",
+        "summary": "Website cốt lõi FR/EN mượt trên Mobile 390px + SEO sạch + GA4 + Luật 25 Québec.",
+        "featured": false
+      },
+      {
+        "name": "Gói 2 · Growth ★",
+        "price": "$2,900",
+        "unit": "CAD",
+        "summary": "Web Pro 360° ($2,250) + Tối ưu Giao hàng 5 Lớp, chụp món & chuẩn Bill Bếp ($650).",
+        "featured": true
+      },
+      {
+        "name": "Gói 3 · Flagship 360°",
+        "price": "$3,350",
+        "unit": "CAD",
+        "summary": "Trọn Gói 2 + Lắp TV 55\" mặt tiền, 3 clip loop 9:16 & TYM Screen (+$450).",
+        "featured": false
+      }
+    ],
+    "ctaCalculator": "Mở Bảng Dự Toán Tương Tác ↓",
+    "ctaDirect": "Nhắn Tin / Gửi Email Trực Tiếp"
+  },
+  "outro": {
+    "eyebrow": "SẴN SÀNG CHO DỰ ÁN TIẾP THEO · MONTRÉAL & REMOTE",
+    "headline": "Biến ý tưởng thành hình ảnh khó quên và kết quả thật.",
+    "reelBtn": "▶ Xem Showreel 46s",
+    "directLabel": "LIÊN HỆ TRỰC TIẾP"
   }
 }

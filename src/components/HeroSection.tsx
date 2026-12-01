@@ -1,216 +1,299 @@
 import { useLanguage } from '../contexts/LanguageContext';
-import { useId, useState } from 'react';
 import { scrollToElementById } from '../utils/scroll';
-import { encodeMediaPath } from '../utils/media';
-
-interface KilnCardCopy {
-  eyebrow: string;
-  title: string;
-  desc: string;
-  cta: string;
-}
-
-interface KilnCardSpec {
-  id: string;
-  targetId: string;
-  image: string;
-  objectPosition: string;
-  collapsedImage?: string;
-  collapsedObjectPosition?: string;
-  width: number;
-  height: number;
-  collapsedWidth?: number;
-  collapsedHeight?: number;
-  priority: boolean;
-}
-
-const KILN_CARDS: readonly KilnCardSpec[] = [
-  {
-    id: 'luxury',
-    targetId: 'section-Luxury',
-    image: '/Media/lxr-editorial/lxr-cny-dior-saddle.webp',
-    objectPosition: 'center 78%',
-    width: 1067,
-    height: 1600,
-    priority: true
-  },
-  {
-    id: 'culinary',
-    targetId: 'section-Culinary',
-    image:
-      '/Media/AI Graphic Design and Photo Shoot/Project 4 - food photography and ai poster create/2025 Nov 06 - SHUSHUTO Spring Menu Set0280.jpg',
-    objectPosition: 'center 52%',
-    width: 1200,
-    height: 1800,
-    priority: false
-  },
-  {
-    id: 'web',
-    targetId: 'section-Web',
-    image: '/Media/quote-showcase/patisserie-dzung-home.jpg',
-    objectPosition: '4% top',
-    collapsedImage: '/Media/quote-showcase/patisserie-dzung-mobile-hero.webp',
-    collapsedObjectPosition: 'center top',
-    width: 1280,
-    height: 800,
-    collapsedWidth: 720,
-    collapsedHeight: 1580,
-    priority: false
-  },
-  {
-    id: 'print',
-    targetId: 'section-Print',
-    image: '/Media/print-archive/hero-print-film-separations.webp',
-    objectPosition: '64% center',
-    collapsedImage: '/Media/print-archive/hero-print-pantone-press.webp',
-    collapsedObjectPosition: 'center 52%',
-    width: 1500,
-    height: 1080,
-    collapsedWidth: 1080,
-    collapsedHeight: 1440,
-    priority: false
-  }
-];
 
 export default function HeroSection({
-  onNavigatePillar
+  onNavigatePillar,
+  onOpenShowreel,
+  onOpenCvProfile,
+  onOpenQuote
 }: {
   onNavigatePillar?: (targetId: string) => void;
+  onOpenShowreel?: () => void;
+  onOpenCvProfile?: () => void;
+  onOpenQuote?: () => void;
 }) {
-  const { t, translations } = useLanguage();
-  const [activeKiln, setActiveKiln] = useState(0);
-  const kilnBaseId = useId();
+  const { language, setLanguage, t, translations } = useLanguage();
+  const heroExtra = (translations as any)?.hero || {};
+  const marqueeItems: string[] = Array.isArray(heroExtra.marquee)
+    ? heroExtra.marquee
+    : [
+        'SGN (25) → CANADA',
+        'TYM PRODUCTION',
+        'ART DIRECTION',
+        'LUXURY PHOTOGRAPHY',
+        'AI COMMERCIAL TVC',
+        'BRAND & WEB CRO',
+        'PRINT & PRE-PRESS'
+      ];
 
-  const handleKilnHover = (idx: number) => {
-    if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
-      setActiveKiln(idx);
-    }
-  };
-
-  const handlePillarNavigate = (targetId: string) => {
+  const handleJump = (targetId: string) => {
     if (onNavigatePillar) {
       onNavigatePillar(targetId);
       return;
     }
-    void scrollToElementById(targetId);
+    void scrollToElementById(targetId, 16);
   };
 
-  const kilnItems: KilnCardCopy[] = (translations as any)?.hero?.kiln || [];
-
   return (
-    <section className="hero-masterpiece hero-editorial-split">
-      <header className="hero-micro-header">
-        <span className="hero-identity-name">TRUC LE</span>
-        <span className="hero-identity-meta">MONTRÉAL · 2026</span>
-      </header>
+    <header className="hero-masterpiece surface-grid-dark" id="top">
+      {/* Top Minimal Studio Bar with Official TYM SVG Mark */}
+      <div className="hero-topbar no-print">
+        <a href="#top" className="hero-brand-mark" aria-label="TYM Production — Ba Chanh Truc Le">
+          <img
+            src="/favicon.svg"
+            alt=""
+            width={30}
+            height={30}
+            className="hero-brand-logo"
+          />
+          <span className="hero-brand-text">TYM / TRUC LE</span>
+        </a>
 
-      {/* Editorial 4-Pillar Spring Accordion backed by translucent peeking PORTFOLIO wordmark */}
-      <div
-        className="hero-kiln-stage"
-        role="region"
-        aria-label={t('hero.kilnAria')}
-      >
-        <h1 className="hero-ghost-wordmark" aria-label="Truc Le — Portfolio">
-          PORTFOLIO
-        </h1>
+        <nav className="hero-nav-links" aria-label="Primary navigation">
+          <button
+            type="button"
+            className="hero-nav-btn"
+            onClick={() => void scrollToElementById('about-studio', 12)}
+          >
+            {heroExtra.navStory || 'Story'}
+          </button>
+          <button
+            type="button"
+            className="hero-nav-btn"
+            onClick={() => handleJump('section-Luxury')}
+          >
+            {heroExtra.navWork || 'Work'}
+          </button>
+          <button
+            type="button"
+            className="hero-nav-btn"
+            onClick={() => handleJump('section-Services')}
+          >
+            {heroExtra.navServices || 'Services'}
+          </button>
+          {onOpenCvProfile && (
+            <button type="button" className="hero-nav-btn" onClick={onOpenCvProfile}>
+              {heroExtra.navCv || 'CV'}
+            </button>
+          )}
+          <button
+            type="button"
+            className="hero-nav-btn"
+            onClick={() => (onOpenQuote ? onOpenQuote() : handleJump('section-Pricing & Services'))}
+          >
+            {heroExtra.navQuote || 'Rates'}
+          </button>
+        </nav>
 
-        <div className="kiln-strip">
-          {KILN_CARDS.map((card, idx) => {
-            const copy = kilnItems[idx] || {
-              eyebrow: `0${idx + 1}`,
-              title: card.id,
-              desc: '',
-              cta: 'Explore →'
-            };
-            const isActive = activeKiln === idx;
-            const panelId = `${kilnBaseId}-panel-${card.id}`;
-
-            return (
-              <article
-                key={card.id}
-                data-pillar={card.id}
-                className={`kiln-card ${isActive ? 'is-active' : ''}`}
-                onMouseEnter={() => handleKilnHover(idx)}
+        <div className="hero-topbar-right">
+          <div className="hero-lang-pills" role="group" aria-label="Language switcher">
+            {(['vi', 'en', 'fr'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                className={`hero-lang-btn ${language === code ? 'active' : ''}`}
+                aria-pressed={language === code}
+                onClick={() => setLanguage(code)}
               >
-                <img
-                  src={encodeMediaPath(card.image)}
-                  alt={`${copy.title} — ${copy.desc}`}
-                  width={card.width}
-                  height={card.height}
-                  {...(card.priority ? { fetchPriority: 'high' as const, decoding: 'sync' as const } : {})}
-                  className={`kiln-card-img ${card.collapsedImage ? 'kiln-card-img--expanded' : ''}`.trim()}
-                  style={{ objectPosition: card.objectPosition }}
-                />
-                {card.collapsedImage && (
-                  <img
-                    src={encodeMediaPath(card.collapsedImage)}
-                    alt=""
-                    aria-hidden="true"
-                    width={card.collapsedWidth ?? card.width}
-                    height={card.collapsedHeight ?? card.height}
-                    decoding="async"
-                    className="kiln-card-img kiln-card-img--collapsed"
-                    style={{ objectPosition: card.collapsedObjectPosition || 'center top' }}
-                  />
-                )}
-                <div className="kiln-card-scrim" aria-hidden="true" />
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
 
-                <button
-                  type="button"
-                  className="kiln-card-trigger"
-                  aria-expanded={isActive}
-                  aria-controls={panelId}
-                  aria-label={`${copy.eyebrow} — ${copy.title}`}
-                  onClick={() => setActiveKiln(idx)}
-                  onFocus={() => setActiveKiln(idx)}
-                />
-
-                <div className="kiln-card-chrome">
-                  <div className="kiln-card-top">
-                    <span className="kiln-card-eyebrow">{copy.eyebrow}</span>
-                    <span className="kiln-card-toggle" aria-hidden="true">
-                      +
-                    </span>
-                  </div>
-
-                  <div className="kiln-card-bottom">
-                    <h2 className="kiln-card-title">{copy.title}</h2>
-                    <div
-                      id={panelId}
-                      className="kiln-card-reveal"
-                      aria-hidden={!isActive}
-                    >
-                      <div className="kiln-card-details">
-                        <p className="kiln-card-desc">{copy.desc}</p>
-                        <button
-                          type="button"
-                          className="kiln-card-cta"
-                          tabIndex={isActive ? 0 : -1}
-                          onClick={() => handlePillarNavigate(card.targetId)}
-                        >
-                          {copy.cta}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {onOpenShowreel && (
+            <button type="button" className="hero-topbar-reel" onClick={onOpenShowreel}>
+              <span aria-hidden="true">▶</span>
+              <span>REEL</span>
+            </button>
+          )}
         </div>
       </div>
 
-      <button
-        type="button"
-        className="hero-scroll-cue"
-        onClick={() => void scrollToElementById('about-studio', 0)}
-        aria-label={t('hero.scrollAria')}
-      >
-        <span className="hero-scroll-label">{t('hero.scrollCue')}</span>
-        <span className="hero-scroll-track" aria-hidden="true">
-          <span className="hero-scroll-thumb" />
-        </span>
-      </button>
-    </section>
+      {/* Main Story-Driven Flatlay Stage: Left = Saigon (Age 25) -> Right = Canada / Montréal Craft */}
+      <div className="hero-stage">
+        {/* Golden Flight-Path Bezier Arc: SGN (10.82° N) -> YUL (45.50° N) */}
+        <svg
+          className="hero-bezier-bg"
+          viewBox="0 0 1440 760"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <path
+            d="M 95 615 C 320 555, 450 225, 760 280 C 1020 326, 1170 215, 1365 110"
+            stroke="rgba(235,176,62,0.34)"
+            strokeWidth="1.5"
+            strokeDasharray="6 7"
+          />
+          {/* Departure Node: SGN */}
+          <circle cx="195" cy="575" r="5" fill="#EBB03E" />
+          <circle cx="195" cy="575" r="11" stroke="rgba(235,176,62,0.4)" strokeWidth="1" />
+          {/* Arrival Node: YUL */}
+          <circle cx="1235" cy="182" r="5" fill="#FFE3A3" />
+          <circle cx="1235" cy="182" r="11" stroke="rgba(255,227,163,0.4)" strokeWidth="1" />
+          {/* Minimalist Plane Vector climbing UP-RIGHT toward Montréal, Canada */}
+          <g transform="translate(1078, 250) rotate(-25)">
+            <path
+              d="M 10 0 L -8 -7 L -4 0 L -8 7 Z"
+              fill="#EBB03E"
+            />
+          </g>
+        </svg>
+
+        {/* 4 Bespoke Saigon (Left) & Montréal (Right) Architectural Landmark Icons */}
+        <div className="hero-flatlay-layer" aria-hidden="true">
+          {/* LEFT: SAIGON ICONIC LANDMARKS */}
+          <figure className="hero-landmark hero-landmark-benthanh">
+            <img
+              src="/Media/hero-props/sgn-benthanh.webp"
+              alt=""
+              className="hero-landmark-img"
+              width={540}
+              height={474}
+              fetchPriority="high"
+              decoding="async"
+            />
+            <figcaption className="hero-landmark-tag">SGN · BẾN THÀNH</figcaption>
+          </figure>
+
+          <figure className="hero-landmark hero-landmark-bitexco">
+            <img
+              src="/Media/hero-props/sgn-bitexco.webp"
+              alt=""
+              className="hero-landmark-img"
+              width={440}
+              height={709}
+              decoding="async"
+            />
+            <figcaption className="hero-landmark-tag">SGN · BITEXCO</figcaption>
+          </figure>
+
+          {/* RIGHT: MONTRÉAL ICONIC LANDMARKS */}
+          <figure className="hero-landmark hero-landmark-olympic">
+            <img
+              src="/Media/hero-props/yul-olympic.webp"
+              alt=""
+              className="hero-landmark-img"
+              width={560}
+              height={474}
+              fetchPriority="high"
+              decoding="async"
+            />
+            <figcaption className="hero-landmark-tag">YUL · STADE OLYMPIQUE</figcaption>
+          </figure>
+
+          <figure className="hero-landmark hero-landmark-biosphere">
+            <img
+              src="/Media/hero-props/yul-biosphere.webp"
+              alt=""
+              className="hero-landmark-img"
+              width={520}
+              height={484}
+              decoding="async"
+            />
+            <figcaption className="hero-landmark-tag">YUL · BIOSPHÈRE</figcaption>
+          </figure>
+        </div>
+
+        {/* Centerpiece Saigon -> Montréal Story Poster */}
+        <div className="hero-poster-center">
+          <div className="hero-meta-row">
+            <span className="hero-meta-pill">
+              <span className="hero-live-dot" aria-hidden="true" />
+              {heroExtra.kickerLeft || 'DEPARTED · SAIGON (AGE 25)'}
+            </span>
+            <span className="hero-meta-dest">
+              {heroExtra.kickerRight || 'CANADA · ~10 YRS HOME'}
+            </span>
+          </div>
+
+          <div className="hero-vector-frame">
+            <span className="vector-node tl" aria-hidden="true" />
+            <span className="vector-node tr" aria-hidden="true" />
+            <span className="vector-node bl" aria-hidden="true" />
+            <span className="vector-node br" aria-hidden="true" />
+            <span className="hero-serif-stamp" aria-hidden="true">
+              10.82° N → 45.50° N
+            </span>
+            <span className="hero-dim-stamp" aria-hidden="true">
+              SGN · 2017 — YUL · 2026
+            </span>
+
+            <h1 className="hero-display-stack">
+              <span className="hero-display-line">
+                <span className="hero-display-word">
+                  {heroExtra.displayTop || 'Saigon'}
+                </span>
+                <span className="hero-display-italic">
+                  {heroExtra.displayTopAccent || 'at 25'}
+                </span>
+              </span>
+
+              <span className="hero-name-sticker">
+                <span className="sticker-flight-code">
+                  {heroExtra.stickerFlight || '✈ SGN → YUL · A 10-YEAR JOURNEY'}
+                </span>
+                <span className="sticker-name-main">
+                  {heroExtra.stickerName || 'BA CHANH TRUC LE'}
+                </span>
+                <span className="sticker-name-sub">
+                  {heroExtra.stickerRole || 'TYM PRODUCTION · CREATIVE PORTFOLIO'}
+                </span>
+              </span>
+
+              <span className="hero-display-line line-bottom">
+                <span className="hero-display-word">
+                  {heroExtra.displayBottom || 'Montréal'}
+                </span>
+                <span className="hero-display-italic">
+                  {heroExtra.displayBottomAccent || 'Canada'}
+                </span>
+              </span>
+            </h1>
+          </div>
+
+          <p className="hero-lead-caption">
+            {heroExtra.captionLine ||
+              'Left Saigon at 25 for Canada — nearly 10 years growing from Montréal printmaking and LXR luxury studio lead to TYM Production & AI systems.'}
+          </p>
+
+          <div className="hero-cta-row">
+            <button
+              type="button"
+              className="studio-btn-primary"
+              onClick={() => handleJump('section-Luxury')}
+            >
+              {heroExtra.ctaWork || 'Explore Selected Work ↓'}
+            </button>
+            <button
+              type="button"
+              className="studio-btn-ghost"
+              onClick={() => handleJump('section-Services')}
+            >
+              {heroExtra.ctaServices || 'Services & Rate Card →'}
+            </button>
+            {onOpenShowreel && (
+              <button type="button" className="studio-btn-ghost" onClick={onOpenShowreel}>
+                ▶ {t('hero.showreelCta')}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Full-Bleed Kinetic Marquee Powered by Official TYM 45° Growth Arrow */}
+      <div className="hero-marquee-bar" aria-hidden="true">
+        {[0, 1].map((loopIdx) => (
+          <div key={loopIdx} className="hero-marquee-track">
+            {marqueeItems.map((item, idx) => (
+              <span key={`${loopIdx}-${idx}`} className="marquee-item">
+                <span className="marquee-spark">↗</span>
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </header>
   );
 }

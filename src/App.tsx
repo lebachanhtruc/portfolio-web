@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import './quote.css'
 import CustomCursor from './components/CustomCursor'
 import HeroSection from './components/HeroSection'
 import AboutSection from './components/AboutSection'
 import ProjectGrids from './components/ProjectGrids'
+import ServicesSection from './components/ServicesSection'
 import InteractiveQuoteSection from './components/InteractiveQuoteSection'
 import Footer from './components/Footer'
 import LanguageSwitcher from './components/LanguageSwitcher'
@@ -91,6 +93,7 @@ function App() {
   );
 
   const [profileMode, setProfileMode] = useState<'agency' | 'cv'>(initialMode);
+  const [isShowreelOpen, setIsShowreelOpen] = useState(false);
   const [isQuoteExpanded, setIsQuoteExpanded] = useState<boolean>(() =>
     Boolean(
       isDedicatedClientQuote ||
@@ -153,11 +156,11 @@ function App() {
     if (profileMode !== 'agency') {
       setProfileMode('agency');
       window.setTimeout(() => {
-        void scrollToElementById(targetId);
+        void scrollToElementById(targetId, 16);
       }, 90);
       return;
     }
-    void scrollToElementById(targetId);
+    void scrollToElementById(targetId, 16);
   };
 
   return (
@@ -166,37 +169,58 @@ function App() {
         <CustomCursor />
         <main>
           {isDedicatedClientQuote && (
-            <InteractiveQuoteSection
-              isDedicatedClientMode={true}
-              isExpanded={true}
-              remoteQuoteState={remoteQuoteState}
-              onScrollToPortfolio={scrollToPortfolio}
-            />
+            <div className="surface-grid-dark quote-vault-wrapper">
+              <InteractiveQuoteSection
+                isDedicatedClientMode={true}
+                isExpanded={true}
+                remoteQuoteState={remoteQuoteState}
+                onScrollToPortfolio={scrollToPortfolio}
+              />
+            </div>
           )}
-          <HeroSection onNavigatePillar={navigateToPillar} />
+
+          <HeroSection
+            onNavigatePillar={navigateToPillar}
+            onOpenShowreel={() => setIsShowreelOpen(true)}
+            onOpenCvProfile={openCvProfile}
+            onOpenQuote={() => openInteractiveQuote('section-Pricing & Services', 16)}
+          />
+
           <AboutSection
             profileMode={profileMode}
             onProfileModeChange={setProfileMode}
             onOpenQuote={openInteractiveQuote}
+            isShowreelOpen={isShowreelOpen}
+            onCloseShowreel={() => setIsShowreelOpen(false)}
           />
+
           {profileMode === 'agency' && (
-            <ProjectGrids
-              onOpenCvProfile={openCvProfile}
-              onOpenQuote={openInteractiveQuote}
-            />
+            <>
+              <ProjectGrids
+                onOpenCvProfile={openCvProfile}
+                onOpenQuote={openInteractiveQuote}
+              />
+              <ServicesSection onOpenQuote={openInteractiveQuote} />
+            </>
           )}
+
           {!isDedicatedClientQuote && profileMode === 'agency' && (
-            <InteractiveQuoteSection
-              remoteQuoteState={remoteQuoteState}
-              isExpanded={isQuoteExpanded}
-              onToggleExpand={setIsQuoteExpanded}
-            />
+            <div className="surface-grid-dark quote-vault-wrapper">
+              <InteractiveQuoteSection
+                remoteQuoteState={remoteQuoteState}
+                isExpanded={isQuoteExpanded}
+                onToggleExpand={setIsQuoteExpanded}
+              />
+            </div>
           )}
+
           <Footer
             onOpenCvProfile={openCvProfile}
             onOpenQuote={() => openInteractiveQuote('section-Pricing & Services', 16)}
+            onOpenShowreel={() => setIsShowreelOpen(true)}
           />
         </main>
+
         <LanguageSwitcher
           showQuoteButton={profileMode === 'agency' || isDedicatedClientQuote}
           onOpenQuote={() => openInteractiveQuote('section-Pricing & Services', 16)}

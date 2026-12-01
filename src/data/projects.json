@@ -185,7 +185,10 @@
     "repoUrl": "https://github.com/lebachanhtruc/tym-screen",
     "pairs": [],
     "standalone": [
-      "/Media/ai-tvcs/tym-screen-player-preview.jpg",
+      "/Media/tym-screen-v2/tym-screen-v2-studio-obsidian.webp",
+      "/Media/tym-screen-v2/tym-screen-v2-daylight-mode.webp",
+      "/Media/tym-screen-v2/tym-screen-v2-playlists-ai-tvcs.webp",
+      "/Media/tym-screen-v2/tym-screen-v2-promo-ai-qr.webp",
       "/Media/ai-tvcs/tvc-first-last-frame-pipeline.jpg"
     ],
     "disableAnimation": true

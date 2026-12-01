@@ -3,14 +3,17 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Footer({
   onOpenCvProfile,
-  onOpenQuote
+  onOpenQuote,
+  onOpenShowreel
 }: {
   onOpenCvProfile?: () => void;
   onOpenQuote?: () => void;
+  onOpenShowreel?: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t, translations } = useLanguage();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const outro = (translations as any)?.outro || {};
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('lebachanhtruc@gmail.com');
@@ -25,11 +28,21 @@ export default function Footer({
   };
 
   return (
-    <footer className="footer-masterpiece footer-editorial">
-      <div className="container footer-editorial-inner">
-        <div className="footer-editorial-hero">
-          <span className="footer-editorial-eyebrow">{t('footer.eyebrow')}</span>
-          <h2 className="footer-editorial-headline">{t('footer.headline')}</h2>
+    <footer
+      id="contact-section"
+      className="footer-masterpiece surface-grid-dark no-print"
+    >
+      <div className="container">
+        <div className="footer-outro-center">
+          <div className="footer-monogram-badge" aria-hidden="true">
+            <img src="/favicon.svg" alt="" width={72} height={72} className="footer-logo-img" />
+          </div>
+          <span className="footer-editorial-eyebrow">
+            {outro.eyebrow || t('footer.eyebrow')}
+          </span>
+          <h2 className="footer-editorial-headline">
+            {outro.headline || t('footer.headline')}
+          </h2>
 
           <div className="footer-editorial-actions">
             <a
@@ -44,14 +57,26 @@ export default function Footer({
               onClick={handleCopyPhone}
               className="studio-btn-ghost"
             >
-              {copiedPhone ? t('about.copiedPhone') : t('about.sendSms')}
+              {copiedPhone ? t('about.copiedPhone') : `${t('about.sendSms')} · (438) 985-7846`}
             </a>
+            {onOpenShowreel && (
+              <button
+                type="button"
+                className="studio-btn-ghost"
+                onClick={onOpenShowreel}
+              >
+                {outro.reelBtn || '▶ Showreel 46s'}
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="footer-editorial-bar">
-          <p className="footer-editorial-copy">{t('footer.copy')}</p>
+        <div className="footer-contact-strip">
+          <p className="footer-editorial-copy">
+            {t('footer.copy')} · SGN → YUL
+          </p>
           <nav className="footer-editorial-links" aria-label="Footer navigation">
+            <a href="mailto:lebachanhtruc@gmail.com">lebachanhtruc@gmail.com</a>
             <a
               href="https://www.linkedin.com/in/lebachanhtruc/"
               target="_blank"
