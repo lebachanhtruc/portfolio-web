@@ -408,19 +408,15 @@ function ProjectGroup({
                 {showcaseData.igCta}
               </a>
             )}
-            <button
-              type="button"
-              className="website-showcase-quote-btn"
-              onClick={() => {
-                if (onOpenQuote) {
-                  onOpenQuote('quote-website-card', 32);
-                  return;
-                }
-                void scrollToElementById('quote-website-card', 32);
-              }}
-            >
-              {showcaseData.quoteCta}
-            </button>
+            {onOpenQuote && (
+              <button
+                type="button"
+                className="website-showcase-quote-btn"
+                onClick={() => onOpenQuote('quote-website-card', 32)}
+              >
+                {showcaseData.quoteCta}
+              </button>
+            )}
             {onOpenCvProfile && showcaseData.cvSystemsCta && (
               <button
                 type="button"
@@ -802,14 +798,18 @@ export default function ProjectGrids({
                 {t(`projects.tabs.${menuTab}`)}
               </button>
             ))}
-            <span className="folder-tab-divider" aria-hidden="true" />
-            <button
-              type="button"
-              className="folder-tab-btn quote-tab"
-              onClick={() => scrollToSection('Services')}
-            >
-              05 {t('projects.tabs.Pricing & Services')}
-            </button>
+            {onOpenQuote && (
+              <>
+                <span className="folder-tab-divider" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="folder-tab-btn quote-tab"
+                  onClick={() => scrollToSection('Services')}
+                >
+                  05 {t('projects.tabs.Pricing & Services')}
+                </button>
+              </>
+            )}
           </nav>
         </div>
 

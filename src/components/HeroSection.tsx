@@ -64,25 +64,29 @@ export default function HeroSection({
           >
             {heroExtra.navWork || 'Work'}
           </button>
-          <button
-            type="button"
-            className="hero-nav-btn"
-            onClick={() => handleJump('section-Services')}
-          >
-            {heroExtra.navServices || 'Services'}
-          </button>
+          {onOpenQuote && (
+            <button
+              type="button"
+              className="hero-nav-btn"
+              onClick={() => handleJump('section-Services')}
+            >
+              {heroExtra.navServices || 'Services'}
+            </button>
+          )}
           {onOpenCvProfile && (
             <button type="button" className="hero-nav-btn" onClick={onOpenCvProfile}>
               {heroExtra.navCv || 'CV'}
             </button>
           )}
-          <button
-            type="button"
-            className="hero-nav-btn"
-            onClick={() => (onOpenQuote ? onOpenQuote() : handleJump('section-Pricing & Services'))}
-          >
-            {heroExtra.navQuote || 'Rates'}
-          </button>
+          {onOpenQuote && (
+            <button
+              type="button"
+              className="hero-nav-btn"
+              onClick={() => onOpenQuote()}
+            >
+              {heroExtra.navQuote || 'Rates'}
+            </button>
+          )}
         </nav>
 
         <div className="hero-topbar-right">
@@ -265,13 +269,25 @@ export default function HeroSection({
             >
               {heroExtra.ctaWork || 'Explore Selected Work ↓'}
             </button>
-            <button
-              type="button"
-              className="studio-btn-ghost"
-              onClick={() => handleJump('section-Services')}
-            >
-              {heroExtra.ctaServices || 'Services & Rate Card →'}
-            </button>
+            {onOpenQuote ? (
+              <button
+                type="button"
+                className="studio-btn-ghost"
+                onClick={() => handleJump('section-Services')}
+              >
+                {heroExtra.ctaServices || 'Services & Rate Card →'}
+              </button>
+            ) : (
+              onOpenCvProfile && (
+                <button
+                  type="button"
+                  className="studio-btn-ghost"
+                  onClick={onOpenCvProfile}
+                >
+                  {t('about.modes.cv')} →
+                </button>
+              )
+            )}
             {onOpenShowreel && (
               <button type="button" className="studio-btn-ghost" onClick={onOpenShowreel}>
                 ▶ {t('hero.showreelCta')}

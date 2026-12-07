@@ -92,6 +92,18 @@ function App() {
       ['smenu', 'amenu', 'decal', 'tv', 'clip', 'uclip', 'web'].some((k) => searchParams.has(k))
   );
 
+  const decodedInitialHash = decodeURIComponent(initialHash || '');
+  const isServicesQuoteMode = Boolean(
+    isDedicatedClientQuote ||
+      isAdminEntry ||
+      hasQuoteEstimateParams ||
+      modeParam === 'services' ||
+      modeParam === 'quote' ||
+      decodedInitialHash === '#section-Pricing & Services' ||
+      decodedInitialHash === '#section-Services' ||
+      initialHash === '#quote-website-card'
+  );
+
   const [profileMode, setProfileMode] = useState<'agency' | 'cv'>(initialMode);
   const [isShowreelOpen, setIsShowreelOpen] = useState(false);
   const [isQuoteExpanded, setIsQuoteExpanded] = useState<boolean>(() =>
@@ -99,7 +111,8 @@ function App() {
       isDedicatedClientQuote ||
         isAdminEntry ||
         hasQuoteEstimateParams ||
-        decodeURIComponent(initialHash || '') === '#section-Pricing & Services' ||
+        modeParam === 'quote' ||
+        decodedInitialHash === '#section-Pricing & Services' ||
         initialHash === '#quote-website-card'
     )
   );
@@ -129,7 +142,14 @@ function App() {
       }, 60);
       return () => window.clearTimeout(timer);
     }
-  }, [isAdminEntry, isDedicatedClientQuote]);
+    if ((modeParam === 'quote' || modeParam === 'services') && !isDedicatedClientQuote) {
+      const targetId = modeParam === 'quote' ? 'section-Pricing & Services' : 'section-Services';
+      const timer = window.setTimeout(() => {
+        void scrollToElementById(targetId, 0, true);
+      }, 80);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isAdminEntry, isDedicatedClientQuote, modeParam]);
 
   const scrollToPortfolio = () => {
     void scrollToElementById('section-Luxury');
@@ -183,13 +203,17 @@ function App() {
             onNavigatePillar={navigateToPillar}
             onOpenShowreel={() => setIsShowreelOpen(true)}
             onOpenCvProfile={openCvProfile}
-            onOpenQuote={() => openInteractiveQuote('section-Pricing & Services', 16)}
+            onOpenQuote={
+              isServicesQuoteMode
+                ? () => openInteractiveQuote('section-Pricing & Services', 16)
+                : undefined
+            }
           />
 
           <AboutSection
             profileMode={profileMode}
             onProfileModeChange={setProfileMode}
-            onOpenQuote={openInteractiveQuote}
+            onOpenQuote={isServicesQuoteMode ? openInteractiveQuote : undefined}
             isShowreelOpen={isShowreelOpen}
             onCloseShowreel={() => setIsShowreelOpen(false)}
           />
@@ -198,13 +222,13 @@ function App() {
             <>
               <ProjectGrids
                 onOpenCvProfile={openCvProfile}
-                onOpenQuote={openInteractiveQuote}
+                onOpenQuote={isServicesQuoteMode ? openInteractiveQuote : undefined}
               />
-              <ServicesSection onOpenQuote={openInteractiveQuote} />
+              {isServicesQuoteMode && <ServicesSection onOpenQuote={openInteractiveQuote} />}
             </>
           )}
 
-          {!isDedicatedClientQuote && profileMode === 'agency' && (
+          {isServicesQuoteMode && !isDedicatedClientQuote && profileMode === 'agency' && (
             <div className="surface-grid-dark quote-vault-wrapper">
               <InteractiveQuoteSection
                 remoteQuoteState={remoteQuoteState}
@@ -216,14 +240,22 @@ function App() {
 
           <Footer
             onOpenCvProfile={openCvProfile}
-            onOpenQuote={() => openInteractiveQuote('section-Pricing & Services', 16)}
+            onOpenQuote={
+              isServicesQuoteMode
+                ? () => openInteractiveQuote('section-Pricing & Services', 16)
+                : undefined
+            }
             onOpenShowreel={() => setIsShowreelOpen(true)}
           />
         </main>
 
         <LanguageSwitcher
-          showQuoteButton={profileMode === 'agency' || isDedicatedClientQuote}
-          onOpenQuote={() => openInteractiveQuote('section-Pricing & Services', 16)}
+          showQuoteButton={isServicesQuoteMode && (profileMode === 'agency' || isDedicatedClientQuote)}
+          onOpenQuote={
+            isServicesQuoteMode
+              ? () => openInteractiveQuote('section-Pricing & Services', 16)
+              : undefined
+          }
           backToTopTargetId={profileMode === 'agency' ? 'portfolio-nav-dock' : 'about-studio'}
         />
       </div>

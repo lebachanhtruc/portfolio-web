@@ -290,23 +290,15 @@ export default function AboutSection({
                     >
                       {t('about.modes.ctaSwitchAgency')}
                     </button>
-                    <button
-                      type="button"
-                      className="studio-btn-primary"
-                      onClick={() => {
-                        if (onOpenQuote) {
-                          onOpenQuote('section-Pricing & Services', 16);
-                          return;
-                        }
-                        onProfileModeChange('agency');
-                        window.setTimeout(
-                          () => void scrollToElementById('section-Pricing & Services', 16),
-                          80
-                        );
-                      }}
-                    >
-                      {t('about.modes.ctaViewQuote')}
-                    </button>
+                    {onOpenQuote && (
+                      <button
+                        type="button"
+                        className="studio-btn-primary"
+                        onClick={() => onOpenQuote('section-Pricing & Services', 16)}
+                      >
+                        {t('about.modes.ctaViewQuote')}
+                      </button>
+                    )}
                     <a
                       href={LINKEDIN_URL}
                       target="_blank"
