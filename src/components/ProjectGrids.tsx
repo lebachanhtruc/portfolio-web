@@ -98,6 +98,7 @@ const getPosterPath = (videoPath: string): string | undefined => {
   if (filename.startsWith('House Grill Rice Pork')) return '/Media/posters/House Grill Rice Pork 720p.jpg';
   if (filename.startsWith('House Grill Vermicelli Chicken')) return '/Media/posters/House Grill Vermicelli Chicken 720p.jpg';
   if (filename.startsWith('Pho_Soupe_720p')) return '/Media/posters/Pho_Soupe_720p.jpg';
+  if (filename.startsWith('lxr-mothers-day-contact-sheet')) return '/Media/posters/lxr-mothers-day-contact-sheet.jpg';
   if (filename.includes('Mother day')) return '/Media/posters/lxr-bts.jpg';
   if (filename.startsWith('IMG_4950')) return '/Media/posters/IMG_4950_web.jpg';
   if (filename.startsWith('IMG_4955')) return '/Media/posters/IMG_4955_web.jpg';

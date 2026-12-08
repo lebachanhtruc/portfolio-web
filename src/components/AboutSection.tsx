@@ -181,13 +181,23 @@ export default function AboutSection({
                 )}
 
                 <div className="story-actions">
-                  <button
-                    type="button"
-                    className="studio-btn-primary"
-                    onClick={() => void scrollToElementById('section-Services', 16)}
-                  >
-                    {story.storyCtaServices || 'Explore Services & Rates ↓'}
-                  </button>
+                  {onOpenQuote ? (
+                    <button
+                      type="button"
+                      className="studio-btn-primary"
+                      onClick={() => void scrollToElementById('section-Services', 16)}
+                    >
+                      {story.storyCtaServices || 'Explore Services & Rates ↓'}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="studio-btn-primary"
+                      onClick={() => void scrollToElementById('section-Luxury', 16)}
+                    >
+                      {t('hero.ctaWork') || 'Explore Selected Work ↓'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="studio-btn-cream-outline"
@@ -206,16 +216,16 @@ export default function AboutSection({
                 >
                   <div className="diecut-photo-inner">
                     <img
-                      src="/Media/posters/studio-bts-food-closeup.jpg"
-                      alt="Ba Chanh Truc Le — Montréal studio behind the scenes"
-                      width={960}
-                      height={1200}
+                      src="/Media/posters/studio-bts-lxr-montreal.jpg"
+                      alt="LXRandCo Montréal luxury fashion studio shoot — Dior & Prada editorial by Ba Chanh Truc Le"
+                      width={1080}
+                      height={810}
                       loading="lazy"
                       decoding="async"
                       className="diecut-photo-img"
                     />
                     <span className="diecut-photo-badge">
-                      {story.photoStickerCaption || 'ON-SET · MONTRÉAL STUDIO'}
+                      {story.photoStickerCaption || 'ON-SET · LXR MONTRÉAL STUDIO'}
                     </span>
                   </div>
                 </figure>
@@ -247,7 +257,7 @@ export default function AboutSection({
                   <div className="boarding-pass-footer">
                     <span>{bp.coords || '10.8231° N → 45.5017° N'}</span>
                     <span className="boarding-pass-stamp">
-                      {bp.stamp || 'TYM PRODUCTION · FOUNDER'}
+                      {bp.stamp || 'CREATIVE & AI VISUAL LEAD'}
                     </span>
                   </div>
                 </div>
