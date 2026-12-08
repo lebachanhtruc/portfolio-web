@@ -81,14 +81,14 @@
       "ctaSwitchAgency": "← Retour au Studio & Projets",
       "ctaExpandStudio": "Découvrir le Studio & BTS ↓",
       "ctaCollapseStudio": "Masquer le Studio ↑",
-      "teaserSummary": "Photo Lead LXR · 4 TVC IA 9:16 Livrés · TYM Screen v2.0 (TV v1.9.0) · +12 % YoY (2,3 M$+) · FR / EN / VI",
+      "teaserSummary": "Photo Lead LXR (150–200 SKUs/sem.) · 4 TVC IA 9:16 Livrés · TYM Screen v2.0 (TV v1.9.0) · +12 % YoY (~2,3 M$) · FR / EN / VI",
       "agencyHeadline": "Un savoir-faire visuel pensé pour la croissance commerciale",
       "agencyLead": "De la direction photo luxe en Amérique du Nord chez LXR aux marques culinaires de Montréal — combinant photographie studio, vidéo commerciale IA Google Flow / VEO, sites web CRO multilingues, affichage TV cloud (TYM Screen) et prépresse CMJN sous un même toit.",
       "btsCaption": "EN STUDIO · MONTRÉAL",
       "proofStats": [
         {
-          "value": "LXR",
-          "label": "Photography Lead Am. du Nord"
+          "value": "150–200",
+          "label": "SKUs/sem. · Photo Lead LXR"
         },
         {
           "value": "4 TVC",
@@ -96,11 +96,11 @@
         },
         {
           "value": "+12%",
-          "label": "Commandes YoY (2,3 M$+)"
+          "label": "Commandes YoY (~2,3 M$)"
         },
         {
           "value": "4,9★",
-          "label": "Google SEO (119) · TYM Screen"
+          "label": "Google SEO (127) · TYM Screen"
         }
       ],
       "scopeTags": [
@@ -143,7 +143,7 @@
     },
     "builder": {
       "headline": "Marketing, Opérations Créatives & Systèmes IA — Ancrés dans le P&L",
-      "lead": "Diplômé en Marketing (B.A.), Infographiste formé à Montréal (DEP) et ex-Photography Lead chez LXRandCo, combinant la gestion d'opérations multi-sites (2,3 M$+, +12 % YoY) avec l'analytique de conversion (GA4, Clarity, tests A/B, Loi 25) et le développement IA (Google AI Studio & Google Antigravity · PSPO I).",
+      "lead": "Diplômé en Marketing (B.A.), Infographiste formé à Montréal (DEP) et ex-Photography Lead chez LXRandCo (150–200 SKUs/sem., 2 MTL + 2 É.-U. + alignement Japon), combinant 3,5 ans de production imprimée, signalétique, menus & photo (~2,3 M$/an, +12 % YoY) avec GA4/Clarity CRO, Design Systems Figma et workflows IA commerciaux (Midjourney, Google Flow / VEO, Google AI Studio & Google Antigravity · PSPO I).",
       "approachLabel": "Méthode IA Honnête (Sans Prétention)",
       "approachText": "Pas un développeur traditionnel codant à la main de mémoire : je pilote la stratégie commerciale, la direction visuelle, la télémétrie CRO et les règles métier—en dirigeant Google AI Studio & Google Antigravity sous discipline Backlog/DoD, en séparant le LLM de mathjs et en déboguant chaque sortie.",
       "metrics": [
@@ -166,15 +166,15 @@
       "growthSpotlight": {
         "badge": "LABO CROISSANCE, DESIGN SYSTEM FIGMA & CRO",
         "title": "Pâtisserie Dzung — Écosystème Local 0→1, Figma & Google 4,9★",
-        "period": "2025 – Présent",
-        "summary": "Entonnoir digital local bâti de zéro : Fiche Google Business 4,9★ (119 avis, 93,3 % 5★) avec Menu Natif 15 plats & SEO Local, Instagram Business (@patisseriedzung), Design System Figma tokenisé (49 variables, 9 familles Auto-Layout), et site vitrine 4 langues (FR/EN/VI/ZH) avec QR emballage (/goi-bo), CRO & Loi 25.",
+        "period": "01/2026 – Présent",
+        "summary": "Entonnoir digital local bâti de zéro à contrat : Fiche Google Business 4,9★ (127 avis) avec Menu Natif 15 plats & SEO Local, Instagram Business (@patisseriedzung), Design System Figma tokenisé (49 variables, 9 familles Auto-Layout), et site vitrine 4 langues (FR/EN/VI/ZH) avec routes catalogue SEO statiques (/menu, /desserts), QR emballage (/goi-bo), CRO & Loi 25.",
         "ctaLive": "Visiter patisseriedzung.ca ↗",
         "ctaFigma": "Design System Figma ↗",
-        "ctaMaps": "Google Maps 4,9★ (119) ↗",
+        "ctaMaps": "Google Maps 4,9★ (127) ↗",
         "ctaIg": "Instagram @patisseriedzung ↗",
         "ctaQr": "Voir la page QR O2O (/goi-bo) ↗",
         "ctaRepo": "Code source GitHub ↗",
-        "demoHint": "Instrumentation en direct : vérifiez la fiche Google 4,9★ (119 avis), acceptez la bannière Loi 25 pour GA4 Consent Mode v2 & Clarity, ou ajoutez ?ab=A / ?ab=B pour le test A/B Hero CTA.",
+        "demoHint": "Instrumentation en direct : vérifiez la fiche Google 4,9★ (127 avis), acceptez la bannière Loi 25 pour GA4 Consent Mode v2 & Clarity, ou ajoutez ?ab=A / ?ab=B pour le test A/B Hero CTA.",
         "cards": [
           {
             "tag": "GA4 & Clarity",
@@ -188,8 +188,8 @@
           },
           {
             "tag": "SEO Local & O2O",
-            "title": "Google 4,9★ (119 Avis), IG Business & UTM",
-            "desc": "Fiche Google montée à 4,9★ (119 avis), Menu Natif GBP 15 plats remplaçant la majoration 15 % tierce, Instagram Business optimisé, QR emballage (/goi-bo), GSC & 5 UTM courts (/maps, /ig, /fb, /qr)."
+            "title": "Google 4,9★ (127 Avis), IG Business & UTM",
+            "desc": "Fiche Google montée à 4,9★ (127 avis), Menu Natif GBP 15 plats & routes SEO statiques (/menu, /desserts), Instagram Business optimisé, QR emballage (/goi-bo), GSC & 5 UTM courts (/maps, /ig, /fb, /qr)."
           },
           {
             "tag": "Loi 25",
@@ -230,10 +230,10 @@
         ]
       },
       "spotlight": {
-        "badge": "SAAS OPÉRATIONS IA (0 → 1)",
+        "badge": "TYM PRODUCTION · OUTIL IA INTERNE (02/2026)",
         "title": "Lime Payroll Enterprise",
-        "period": "02/2026 – Présent",
-        "summary": "SaaS interne multi-locataires de gestion de paie et réconciliation POS livré pour 20+ employés via Google AI Studio & Google Antigravity.",
+        "period": "02/2026 · Développé via TYM Production",
+        "summary": "Outil interne multi-locataires de gestion de paie et réconciliation POS développé de façon indépendante sous TYM Production (02/2026) via Google AI Studio & Google Antigravity, réduisant la paie de 85 % (4h+ → 30 min) pour 20+ employés.",
         "ctaDemo": "Tester la Démo Live ↗",
         "ctaNotion": "Études de Cas & Incident K-Series ↗",
         "ctaLoom": "Vidéo Démo (Loom) ↗",
@@ -279,8 +279,8 @@
           "title": "Opérations Créatives, Leadership & Gouvernance",
           "badge": "Opérations · PSPO I",
           "items": [
-            "Direction Photo Amérique du Nord & Pigistes US à distance (LXR)",
-            "Opérations Multi-Sites F&B (2,3 M$+ · 20 500+ Commandes)",
+            "Direction Photo Am. du Nord — 2 MTL + 2 É.-U. + Lead Japon (LXR, 150–200 SKUs/sem.)",
+            "Print, Signalétique, Menus, TV & Ops Multi-Sites (~2,3 M$ · 20 500+ Commandes)",
             "Pilotage Google AI Studio & Google Antigravity",
             "Product Backlog, Critères d'Acceptation & DoD (PSPO I — 91,3 %)",
             "APIs POS & Livraison (Lightspeed MEV-WEB, UberEats, ALCE)",
@@ -333,6 +333,7 @@
     "education": "ÉDUCATION & CERTIFS",
     "tools": "OUTILS",
     "present": "Présent",
+    "internDuration": "2019 (~3 mois)",
     "languages": "Langues",
     "proficiencies": {
       "vi": "Vietnamien (Langue maternelle)",
@@ -341,24 +342,28 @@
     },
     "timeline": {
       "t1": {
-        "role": "Product Builder & Opérations IA (SaaS Interne)",
-        "desc": "Pilotage Google AI Studio & Google Antigravity sur React 19, TypeScript, Express & Supabase PostgreSQL sous rigueur Backlog/DoD (PSPO I) ; séparation intention Gemini JSON et calculs mathjs avec alertes >9h réduisant le temps de paie de 85 %."
+        "role": "Designer Multimédia & Visuel IA Senior (Temps partiel 2019–2025 · Temps plein 01/2026–Présent · Indépendant / Contrat)",
+        "desc": "Livraison de 4 TVC 20s 9:16 IA multilingues via paires First-Frame → Last-Frame verrouillées (1440×2560) sous Midjourney & Google AI Studio, animées avec Google Flow / VEO et finalisées dans Photoshop & Premiere Pro. Écosystème 0→1 Pâtisserie Dzung (01/2026–Présent : Design System Figma 49 vars, site 4 langues avec routes SEO /menu & /desserts, QR O2O, test A/B 50/50, GA4/Clarity/Looker Studio, Loi 25, Google 4,9★ / 127 avis), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + showreel 46s, et création indépendante de Lime Payroll Enterprise (02/2026) via Google AI Studio & Google Antigravity (-85 % temps de paie, 4h+ → 30 min, 20+ employés). Mandats sélectifs à temps partiel (2019–2025), incluant la conception d’affichage TV vitrine pour Somii Sushi Bar."
       },
       "t2": {
-        "role": "Designer Multimédia & Visuel IA Senior (Indépendant / Contrat)",
-        "desc": "Production de 4 TVC 20s 9:16 IA bilingues via pipelines First-Frame → Last-Frame Google Flow / VEO + Photoshop & Premiere Pro ; lancement de TYM Screen v2.0 (TV v1.9.0) (Next.js + R2 + Supabase + lecteur TV Kotlin), lebachanhtruc.ca (showreel 46s + devis Blob) et écosystème 0→1 Pâtisserie Dzung (Google 4,9★ / 119 avis, IG Business, Design System Figma 49 vars, site 4 langues, GA4/Clarity/Looker Studio, test A/B 50/50 & Loi 25)."
+        "role": "Responsable Opérations — Design Visuel Interne, Production Print & Croissance Digitale",
+        "desc": "Pilotage de 4 volets visuels sur les deux bannières (~2,3 M$/an, 20 500+ commandes) : (1) stylisme, photo culinaire & refonte visuelle complète des menus (Lightroom/Photoshop), générant +12 % YoY de commandes UberEats (~50 % du revenu) ; (2) gestion imprimée de bout en bout avec imprimeurs externes (menus salle, pour emporter, extérieurs, affiches vitrine grand format & bannières — fonds perdus, couleurs, épreuves) ; (3) création de décalques vitrine (Illustrator/Photoshop) avec pose sur place ; (4) diaporamas/menus TV en salle et mises à jour visuelles/menus sur les sites web existants des restaurants. Formation de 20+ employés (SOP/QA photo), intégration UberEats/ALCE vers Lightspeed K-Series, résolution MEV-WEB Revenu Québec au coût fournisseur (~187h & 3 150 $+/an économisés)."
       },
       "t3": {
-        "role": "Responsable Opérations — Croissance Digitale & Systèmes POS",
-        "desc": "Gestion de ~2,3 M$+ de revenus (20 500+ commandes) & performance UberEats (+12 % YoY via ROI pub & photo menu) ; intégration API UberEats/ALCE vers Lightspeed K-Series, résolution MEV-WEB Epson, refonte KDS et économie ~187h & 3 150 $+/an."
+        "role": "Photography Lead – Amérique du Nord (01/2022–06/2022) & Photographe (10/2020–01/2022)",
+        "desc": "Rattaché directement à la COO au siège de Montréal ; prise de vue et retouche de 150–200 sacs de luxe et accessoires en cuir pré-aimés authentifiés par semaine (Louis Vuitton, Chanel, Hermès, Dior, Céline, Gucci) pour le catalogue interne lxrco.com et les campagnes saisonnières de la marque. Hausse de mérite +33 % en 6 mois et promotion Lead Amérique du Nord en 14 mois : gestion de 2 équipiers internes à Montréal et coordination à distance de 2 photographes contractuels aux É.-U. (4 subordonnés directs). Collaboration régulière avec le Lead Photographer de la filiale japonaise pour harmoniser cadrages, éclairage studio et fidélité couleur ; réalisation et tournage du film BTS Fête des Mères."
       },
       "t4": {
-        "role": "Photography Lead – Amérique du Nord (01/2022–06/2022) & Photographe (10/2020–01/2022)",
-        "desc": "Rattaché directement à la COO et promu Lead Amérique du Nord en 14 mois (hausse de mérite +33 % en 6 mois). Production studio et campagnes pour sacs de luxe pré-aimés authentifiés (Dior, Céline, Gucci, Louis Vuitton, Hermès, Chanel) sur lxrco.com et détaillants nord-américains ; coordination à distance de photographes contractuels aux É.-U., film BTS Fête des Mères & QC."
+        "role": "Stagiaire Infographie & Prépresse (Stage Pratique DEP)",
+        "desc": "Préparation de fichiers commerciaux prêts pour presse : séparations CMJN et tons directs Pantone, fonds perdus, traits de coupe, contrôle en amont/résolution et impositions 12\"×18\" sous Adobe InDesign, Illustrator & Photoshop. Retouche des fichiers clients et coordination directe avec les pressiers."
       },
       "t5": {
-        "role": "Infographiste · Superviseur des Ventes · Spécialiste Marketing",
-        "desc": "Production imprimée et emballage à Montréal (Imprimerie St Amand & Fils Ltée, De Feuilles en Feuilles), supervision commerciale B2B (SaKos LLC) et campagnes marketing de marque (ARCHCAFÉ)."
+        "role": "Stagiaire Infographie & Production Imprimée (Stage Pratique DEP)",
+        "desc": "Production d’emballages de détail bilingues FR/EN, étiquettes produits, vérification des lignes de découpe et imprimés marketing conformes aux exigences québécoises. Mise en page éditoriale multipage sous Adobe InDesign (jusqu’à 21 pages) avec ressources Illustrator & Photoshop."
+      },
+      "t6": {
+        "role": "Superviseur des Ventes (SaKos, 07/2016–03/2017) & Spécialiste Marketing (ARCHCAFÉ, 08/2015–04/2016)",
+        "desc": "Hô Chi Minh-Ville, Vietnam (avant la relocalisation à Montréal en 2017). Supervision des ventes B2B terrain, comptes détaillants et présentoirs en magasin chez SaKos LLC (bagages & sacs) ; campagnes de notoriété, PLV et lancements en magasin chez ARCHCAFÉ."
       }
     }
   },
@@ -403,7 +408,7 @@
       "ariaLabel": "Curseur de comparaison avant et après",
       "impactAiTvcs": "4 TVC 20s 9:16 IA Bilingues Livrés · First-Frame → Last-Frame Verrouillés (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · En Direct sur TYM Screen",
       "impactCulinary": "Refonte Visuelle Menu → +12 % Commandes Digitales YoY (~2,3 M$/an d'opérations)",
-      "impactLuxury": "Rattaché à la COO · Promu Photography Lead – Amérique du Nord en 14 mois · QC US",
+      "impactLuxury": "150–200 SKUs/sem. (lxrco.com) · Promu Photo Lead en 14 mois · 2 MTL + 2 É.-U. + Lead Japon",
       "impactCampaign": "Shooting sur Place + Éclairage IA Générative · Prêt pour Campagne",
       "impactPrint": "Prépresse CMJN · Fonds Perdus & Découpes · Écrans 4K/55\" · DEP Imprimerie",
       "impactPrintShop": "Production Imprimerie Montréal · Emballage FR/EN, Cahier 21p InDesign, Imposition 12\"×18\" & Films Pantone 101 C",
@@ -428,10 +433,10 @@
       "Cinematic Motion": "Mouvement Cinématographique"
     },
     "websiteShowcase": {
-      "subtitle": "Bâti de 0→1 pour Pâtisserie Dzung : Design System UX/UI Figma (49 variables, 9 familles Auto-Layout), fiche Google 4,9★ (119 avis), site vitrine 4 langues, QR O2O, tests A/B GA4 + Clarity & conformité Loi 25.",
+      "subtitle": "Bâti de 0→1 pour Pâtisserie Dzung : Design System UX/UI Figma (49 variables, 9 familles Auto-Layout), fiche Google 4,9★ (127 avis), site vitrine 4 langues (SEO /menu, /desserts), QR O2O, tests A/B GA4 + Clarity & conformité Loi 25.",
       "tags": [
         "Design System Figma (49 Vars)",
-        "Google 4,9★ (119 Avis)",
+        "Google 4,9★ (127 Avis)",
         "SEO Local & IG Business",
         "4 Langues & QR O2O",
         "GA4 + Clarity CRO",
@@ -439,7 +444,7 @@
       ],
       "liveCta": "Visiter patisseriedzung.ca ↗",
       "figmaCta": "Design System Figma ↗",
-      "mapsCta": "Google Maps 4,9★ (119) ↗",
+      "mapsCta": "Google Maps 4,9★ (127) ↗",
       "igCta": "Instagram @patisseriedzung ↗",
       "quoteCta": "Devis Site Web ↓",
       "cvSystemsCta": "Voir le SaaS Paie IA (CV) →",
@@ -600,7 +605,7 @@
       {
         "year": "2020–2022",
         "title": "Photo Lead Am. du Nord",
-        "sub": "LXRandCo · Dior, LV, Gucci, Hermès"
+        "sub": "LXR · 150–200 SKUs/sem. (2 MTL + 2 É.-U.)"
       },
       {
         "year": "2022–2026",

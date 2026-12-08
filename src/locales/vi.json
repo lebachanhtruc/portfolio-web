@@ -81,14 +81,14 @@
       "ctaSwitchAgency": "← Quay Lại Studio & Dự Án",
       "ctaExpandStudio": "Mở Chi Tiết Studio & BTS ↓",
       "ctaCollapseStudio": "Thu Gọn Studio ↑",
-      "teaserSummary": "LXR Photo Lead · 4 TVC AI 9:16 Đã Phát Sóng · TYM Screen v2.0 (TV v1.9.0) · +12% YoY ($2.3M+) · VI / EN / FR",
+      "teaserSummary": "LXR Photo Lead (150–200 SKUs/tuần) · 4 TVC AI 9:16 · TYM Screen v2.0 (TV v1.9.0) · +12% YoY (~$2.3M) · VI / EN / FR",
       "agencyHeadline": "Chất lượng thị giác tạo ra tăng trưởng kinh doanh thật",
       "agencyLead": "Từ chỉ đạo nhiếp ảnh hàng hiệu Bắc Mỹ tại LXR đến các thương hiệu F&B tại Montréal — kết hợp chụp studio, TVC AI thương mại Google Flow / VEO, website CRO đa ngôn ngữ, hệ thống TV mặt tiền cloud (TYM Screen) và chế bản in CMYK trong cùng một quy trình.",
       "btsCaption": "HẬU TRƯỜNG · STUDIO MONTRÉAL",
       "proofStats": [
         {
-          "value": "LXR",
-          "label": "Photography Lead Bắc Mỹ"
+          "value": "150–200",
+          "label": "SKUs/tuần · LXR Photo Lead"
         },
         {
           "value": "4 TVC",
@@ -96,11 +96,11 @@
         },
         {
           "value": "+12%",
-          "label": "Đơn Số YoY ($2.3M+)"
+          "label": "Đơn Số YoY (~$2.3M)"
         },
         {
           "value": "4.9★",
-          "label": "Google SEO (119) · TYM Screen"
+          "label": "Google SEO (127) · TYM Screen"
         }
       ],
       "scopeTags": [
@@ -143,7 +143,7 @@
     },
     "builder": {
       "headline": "Marketing, Creative Operations & Hệ Thống AI — Xuất Thân Từ P&L Thực Chiến",
-      "lead": "Cử nhân Marketing, tốt nghiệp DEP Thiết Kế Đồ Họa & In Ấn tại Montréal và cựu Photography Lead tại LXRandCo, kết hợp năng lực điều hành đa chi nhánh ($2.3M+, +12% YoY) với hệ đo lường tăng trưởng thực tế (GA4, Clarity, A/B Testing, Luật 25) và xây dựng hệ thống AI (Google AI Studio & Google Antigravity · PSPO I).",
+      "lead": "Cử nhân Marketing, tốt nghiệp DEP Thiết Kế Đồ Họa & In Ấn tại Montréal và cựu Photography Lead tại LXRandCo (150–200 SKUs/tuần, 2 MTL + 2 Mỹ + phối hợp Lead Nhật), kết hợp 3.5 năm làm in ấn, decal, menu & chụp món (~$2.3M/năm, +12% YoY) với GA4/Clarity CRO, Figma Design System và quy trình AI thương mại (Midjourney, Google Flow / VEO, Google AI Studio & Google Antigravity · PSPO I).",
       "approachLabel": "Cách Tôi Vận Hành & Build Cùng AI (Trung Thực 100%)",
       "approachText": "Không nhận vơ tự gõ code thuần từ trí nhớ: Tôi làm chủ chiến lược thương mại, định hướng hình ảnh, phễu đo lường CRO và logic nghiệp vụ — điều phối Google AI Studio & Google Antigravity theo chuẩn Backlog/DoD, tách bạch LLM với mathjs và trực tiếp debug khi đầu ra AI sai.",
       "metrics": [
@@ -166,15 +166,15 @@
       "growthSpotlight": {
         "badge": "TĂNG TRƯỞNG LOCAL SEO, FIGMA DESIGN SYSTEM & CRO",
         "title": "Pâtisserie Dzung — Hệ Sinh Thái 0→1, Figma System & Google 4.9★",
-        "period": "2025 – Hiện tại",
-        "summary": "Xây dựng toàn bộ phễu tăng trưởng địa phương từ 0: Google Business Profile đạt 4.9★ (119 đánh giá, 93.3% 5★) kèm Native Menu 15 món & Local SEO, Instagram Business (@patisseriedzung), Figma UX/UI Design System chuẩn hóa (49 biến token, 9 họ Auto-Layout), và web 4 ngôn ngữ (FR/EN/VI/ZH) có QR bao bì (/goi-bo), CRO & Luật 25 Québec.",
+        "period": "01/2026 – Hiện tại",
+        "summary": "Xây dựng toàn bộ phễu tăng trưởng địa phương từ 0 theo hợp đồng: Google Business Profile đạt 4.9★ (127 đánh giá) kèm Native Menu 15 món & Local SEO, Instagram Business (@patisseriedzung), Figma UX/UI Design System chuẩn hóa (49 biến token, 9 họ Auto-Layout), và web 4 ngôn ngữ (FR/EN/VI/ZH) có trang SEO tĩnh (/menu, /desserts), QR bao bì (/goi-bo), CRO & Luật 25 Québec.",
         "ctaLive": "Xem web thực tế: patisseriedzung.ca ↗",
         "ctaFigma": "Figma Design System ↗",
-        "ctaMaps": "Google Maps 4.9★ (119) ↗",
+        "ctaMaps": "Google Maps 4.9★ (127) ↗",
         "ctaIg": "Instagram @patisseriedzung ↗",
         "ctaQr": "Xem trang QR bao bì (/goi-bo) ↗",
         "ctaRepo": "Mã nguồn GitHub ↗",
-        "demoHint": "Đo lường chạy thật: xem trực tiếp hồ sơ Google 4.9★ (119 đánh giá), đồng ý thanh Luật 25 để kích hoạt GA4 Consent Mode v2 & Clarity, hoặc thêm ?ab=A / ?ab=B để xem 2 phiên bản A/B Test.",
+        "demoHint": "Đo lường chạy thật: xem trực tiếp hồ sơ Google 4.9★ (127 đánh giá), đồng ý thanh Luật 25 để kích hoạt GA4 Consent Mode v2 & Clarity, hoặc thêm ?ab=A / ?ab=B để xem 2 phiên bản A/B Test.",
         "cards": [
           {
             "tag": "GA4 & Clarity",
@@ -188,8 +188,8 @@
           },
           {
             "tag": "Local SEO & O2O",
-            "title": "Google 4.9★ (119 Reviews), IG Business & UTM",
-            "desc": "Xây Google Maps từ 0 lên 4.9★ (119 đánh giá), dựng Native GBP Menu 15 món gỡ chênh giá 15% từ app giao đồ ăn, tối ưu IG Business, QR bao bì (/goi-bo), GSC & 5 link UTM (/maps, /ig, /fb, /qr)."
+            "title": "Google 4.9★ (127 Reviews), IG Business & UTM",
+            "desc": "Xây Google Maps từ 0 lên 4.9★ (127 đánh giá), dựng Native GBP Menu 15 món & trang SEO tĩnh (/menu, /desserts), tối ưu IG Business, QR bao bì (/goi-bo), GSC & 5 link UTM (/maps, /ig, /fb, /qr)."
           },
           {
             "tag": "Luật 25 Québec",
@@ -230,10 +230,10 @@
         ]
       },
       "spotlight": {
-        "badge": "SAAS VẬN HÀNH AI (0 → 1)",
+        "badge": "TYM PRODUCTION · CÔNG CỤ AI NỘI BỘ (02/2026)",
         "title": "Lime Payroll Enterprise",
-        "period": "02/2026 – Hiện tại",
-        "summary": "Hệ thống SaaS nội bộ đa chi nhánh quản lý bảng lương & đối soát POS cho hơn 20 nhân viên xoay ca, kiến trúc & phát hành qua Google AI Studio và Antigravity.",
+        "period": "02/2026 · Thực hiện qua TYM Production",
+        "summary": "Công cụ quản lý bảng lương & đối soát POS đa chi nhánh tự xây độc lập thuộc TYM Production (02/2026) qua Google AI Studio & Google Antigravity, giảm 85% thời gian làm lương (4h+ → 30 phút) cho 20+ nhân viên.",
         "ctaDemo": "Mở Live Demo Sandbox ↗",
         "ctaNotion": "Case Study & K-Series Log ↗",
         "ctaLoom": "Xem Video Walkthrough ↗",
@@ -279,8 +279,8 @@
           "title": "Vận Hành Sáng Tạo, Lãnh Đạo & Kỷ Luật Giao Hàng",
           "badge": "Operations · PSPO I",
           "items": [
-            "Chỉ Đạo Nhiếp Ảnh Bắc Mỹ & Điều Phối Contractor Mỹ (LXR)",
-            "Quản Lý Vận Hành Đa Chi Nhánh ($2.3M+ · 20,500+ Đơn)",
+            "Chỉ Đạo Nhiếp Ảnh Bắc Mỹ — 2 MTL + 2 Mỹ + Lead Nhật (LXR, 150–200 SKUs/tuần)",
+            "In Ấn, Decal, Menu, TV & Vận Hành Đa Chi Nhánh (~$2.3M · 20,500+ Đơn)",
             "Điều Phối Google AI Studio & Google Antigravity",
             "Product Backlog, Acceptance Criteria & DoD (PSPO I — 91.3%)",
             "Tích Hợp API POS & Giao Hàng (Lightspeed MEV-WEB, UberEats)",
@@ -333,6 +333,7 @@
     "education": "HỌC VẤN & CHỨNG CHỈ",
     "tools": "CÔNG CỤ",
     "present": "Hiện tại",
+    "internDuration": "2019 (~3 tháng)",
     "languages": "Ngôn Ngữ",
     "proficiencies": {
       "vi": "Tiếng Việt (Bản ngữ)",
@@ -341,24 +342,28 @@
     },
     "timeline": {
       "t1": {
-        "role": "AI Operations Builder & Product Owner (SaaS Nội Bộ)",
-        "desc": "Điều phối Google AI Studio & Google Antigravity trên React 19, TypeScript, Express & Supabase PostgreSQL theo kỷ luật Backlog/DoD (PSPO I); tách bạch Gemini JSON với mathjs AST và cảnh báo ca >9h giúp giảm 85% thời gian làm lương."
+        "role": "Senior Multimedia & AI Visual Designer (Bán thời gian 2019–2025 · Toàn thời gian 01/2026–Hiện tại · Độc Lập / Hợp Đồng)",
+        "desc": "Sản xuất 4 TVC thương mại AI 20s 9:16 đa ngôn ngữ theo cặp ảnh khóa góc First-Frame → Last-Frame (1440×2560) bằng Midjourney & Google AI Studio, tạo chuyển động qua Google Flow / VEO và hậu kỳ bằng Photoshop & Premiere Pro. Xây hệ sinh thái 0→1 Pâtisserie Dzung (01/2026–Hiện tại: Figma 49 vars, web 4 ngôn ngữ kèm trang SEO tĩnh /menu & /desserts, QR O2O, A/B Test 50/50, GA4/Clarity/Looker Studio, Luật 25, Google 4.9★ / 127 đánh giá), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + showreel 46s, và tự phát triển độc lập Lime Payroll Enterprise (02/2026) qua Google AI Studio & Google Antigravity (giảm 85% thời gian làm lương, 4h+ → 30 phút, cho 20+ nhân viên). Thực hiện các dự án freelance chọn lọc giai đoạn bán thời gian (2019–2025), gồm thiết kế màn hình TV cửa kính cho Somii Sushi Bar."
       },
       "t2": {
-        "role": "Senior Multimedia & AI Visual Designer (Độc Lập / Hợp Đồng)",
-        "desc": "Sản xuất 4 TVC thương mại AI 20s 9:16 song ngữ theo pipeline khóa First-Frame → Last-Frame bằng Google Flow / VEO + Photoshop & Premiere Pro; xây dựng nền tảng TV cửa kính TYM Screen v2.0 (TV v1.9.0) (Next.js + Cloudflare R2 + Supabase + app Kotlin Android/Fire TV), lebachanhtruc.ca (showreel 46s + báo giá) và hệ sinh thái 0→1 Pâtisserie Dzung (Google 4.9★ / 119 đánh giá, IG Business, Figma 49 vars, web 4 ngôn ngữ, GA4/Clarity/Looker Studio, A/B Test 50/50 & Luật 25)."
+        "role": "Quản Lý Vận Hành — Thiết Kế Hình Ảnh Nội Bộ, In Ấn & Tăng Trưởng Số",
+        "desc": "Trực tiếp phụ trách 4 mảng hình ảnh cho cả 2 thương hiệu (~$2.3M/năm, 20,500+ đơn hàng): (1) styling, chụp ảnh món & làm mới toàn bộ menu trong Lightroom/Photoshop, giúp tăng +12% YoY đơn đặt qua UberEats (~50% doanh thu); (2) quản lý in ấn trọn gói với nhà in ngoài gồm menu tại quán, menu mang về, menu cửa vào, poster cửa kính khổ lớn & banner (bleed/màu, duyệt proof); (3) thiết kế decal kính mặt tiền bằng Illustrator/Photoshop và trực tiếp dán thi công; (4) làm slideshow/màn hình menu TV trong quán cùng cập nhật hình ảnh, chỉnh sửa menu trên website có sẵn của nhà hàng. Đồng thời đào tạo 20+ nhân viên bằng checklist QA có ảnh, tích hợp UberEats/ALCE vào Lightspeed K-Series, xử lý sự cố MEV-WEB Revenu Québec theo chi phí gốc (~187h & $3,150+/năm tiết kiệm)."
       },
       "t3": {
-        "role": "Quản Lý Vận Hành — Tăng Trưởng Số & Tích Hợp POS",
-        "desc": "Điều hành doanh thu ~$2.3M+ (20,500+ đơn hàng) & kênh UberEats (+12% đơn đặt trước YoY nhờ tối ưu ROI & ảnh menu); tích hợp API UberEats/ALCE vào Lightspeed K-Series, xử lý lỗi MEV-WEB Epson, tái cấu trúc KDS và tiết kiệm ~187h & $3,150+/năm."
+        "role": "Photography Lead – Bắc Mỹ (01/2022–06/2022) & Photographer (10/2020–01/2022)",
+        "desc": "Báo cáo trực tiếp Giám đốc Vận hành (COO) tại trụ sở Montréal; chụp & retouch 150–200 túi xách và phụ kiện da hàng hiệu pre-owned chính hãng mỗi tuần (Louis Vuitton, Chanel, Hermès, Dior, Céline, Gucci) cho catalog nội bộ lxrco.com và các chiến dịch theo mùa. Được tăng lương +33% sau 6 tháng & thăng chức nội bộ lên Lead Bắc Mỹ sau 14 tháng: quản lý 2 nhân sự in-house tại Montréal HQ và điều phối từ xa 2 nhiếp ảnh gia contractor tại Mỹ (4 nhân sự trực tiếp). Phối hợp thường xuyên với Lead Photographer chi nhánh Nhật Bản để thống nhất góc chụp, ánh sáng studio và độ chuẩn màu; chỉ đạo & quay phim BTS chiến dịch Mother's Day."
       },
       "t4": {
-        "role": "Photography Lead – Bắc Mỹ (01/2022–06/2022) & Photographer (10/2020–01/2022)",
-        "desc": "Báo cáo trực tiếp Giám đốc Vận hành (COO) và được thăng chức nội bộ lên Lead Bắc Mỹ chỉ sau 14 tháng (tăng lương +33% sau 6 tháng). Sản xuất catalog & chiến dịch cho túi xách hàng hiệu pre-owned chính hãng (Dior, Céline, Gucci, Louis Vuitton, Hermès, Chanel) trên lxrco.com và chuỗi bán lẻ Bắc Mỹ; điều phối từ xa nhiếp ảnh gia contractor tại Mỹ, quay BTS Ngày của Mẹ & kiểm soát chất lượng."
+        "role": "Thực Tập Sinh Thiết Kế Đồ Họa & Chế Bản (Thực Tập DEP)",
+        "desc": "Chuẩn bị file in thương mại chuẩn máy in gồm tách màu CMYK & màu pha Pantone, bleed, crop marks, kiểm tra độ phân giải/preflight và bình bản 12\"×18\" trên Adobe InDesign, Illustrator & Photoshop. Retouch file khách gửi và phối hợp trực tiếp với thợ đứng máy in."
       },
       "t5": {
-        "role": "Thiết Kế Đồ Họa · Trưởng Nhóm Kinh Doanh · Chuyên Viên Marketing",
-        "desc": "Thiết kế ấn phẩm in ấn & bao bì thương mại tại Montréal (Imprimerie St Amand & Fils Ltée, De Feuilles en Feuilles), giám sát đội ngũ kinh doanh B2B (SaKos LLC) và chạy chiến dịch marketing thương hiệu (ARCHCAFÉ)."
+        "role": "Thực Tập Sinh Thiết Kế Đồ Họa & Sản Xuất In Ấn (Thực Tập DEP)",
+        "desc": "Hỗ trợ thiết kế bao bì bán lẻ song ngữ FR/EN, nhãn sản phẩm, kiểm tra khuôn bế (die-line) và ấn phẩm marketing đạt chuẩn ghi nhãn Québec. Dàn trang ấn phẩm nhiều trang trên Adobe InDesign (đến 21 trang) kết hợp tài nguyên Illustrator & Photoshop."
+      },
+      "t6": {
+        "role": "Giám Sát Bán Hàng (SaKos, 07/2016–03/2017) & Chuyên Viên Marketing (ARCHCAFÉ, 08/2015–04/2016)",
+        "desc": "TP.HCM, Việt Nam (trước khi chuyển sang Montréal năm 2017). Giám sát kinh doanh B2B khu vực, đại lý bán lẻ và trưng bày POSM tại SaKos LLC (vali & túi xách); triển khai chiến dịch nhận diện, vật phẩm POS và kích hoạt ra mắt sản phẩm tại ARCHCAFÉ."
       }
     }
   },
@@ -403,7 +408,7 @@
       "ariaLabel": "Thanh kéo so sánh ảnh gốc và ảnh AI",
       "impactAiTvcs": "4 TVC 20s 9:16 AI Song Ngữ Đã Phát Sóng · Khóa First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Chạy Live Trên TYM Screen",
       "impactCulinary": "Nâng Cấp Hình Ảnh Menu → +12% Đơn Đặt Hàng Số YoY (Quy mô ~$2.3M/năm)",
-      "impactLuxury": "Báo Cáo Trực Tiếp COO · Thăng Chức Photography Lead Bắc Mỹ Sau 14 Tháng · QC Mỹ",
+      "impactLuxury": "150–200 SKUs/tuần (lxrco.com) · Lên Photo Lead sau 14 tháng · 2 MTL + 2 Mỹ + Lead Nhật",
       "impactCampaign": "Chụp Thực Tế + Ánh Sáng AI Tạo Sinh · Hình Ảnh Chuẩn Chiến Dịch",
       "impactPrint": "Chế Bản In CMYK · Bleed & Khuôn Bế · Màn Hình 4K/55\" · Chứng Chỉ DEP In Ấn",
       "impactPrintShop": "Sản Xuất In Ấn Montréal · Bao Bì FR/EN, Sổ Tay 21 Trang InDesign, Bình Bản 12\"×18\" & Tách Phim Pantone 101 C",
@@ -428,10 +433,10 @@
       "Cinematic Motion": "Chuyển Động Điện Ảnh"
     },
     "websiteShowcase": {
-      "subtitle": "Xây từ 0→1 cho Pâtisserie Dzung: Figma UX/UI Design System (49 biến, 9 họ Auto-Layout), Google Business 4.9★ (119 đánh giá), web 4 ngôn ngữ, QR bao bì O2O, A/B Test GA4 + Clarity & chuẩn Luật 25 Québec.",
+      "subtitle": "Xây từ 0→1 cho Pâtisserie Dzung: Figma UX/UI Design System (49 biến, 9 họ Auto-Layout), Google Business 4.9★ (127 đánh giá), web 4 ngôn ngữ (SEO /menu, /desserts), QR bao bì O2O, A/B Test GA4 + Clarity & chuẩn Luật 25 Québec.",
       "tags": [
         "Figma Design System (49 Vars)",
-        "Google 4.9★ (119 Reviews)",
+        "Google 4.9★ (127 Reviews)",
         "Local SEO & IG Business",
         "4 Ngôn Ngữ & QR O2O",
         "GA4 + Clarity CRO",
@@ -439,7 +444,7 @@
       ],
       "liveCta": "Xem patisseriedzung.ca ↗",
       "figmaCta": "Figma Design System ↗",
-      "mapsCta": "Google Maps 4.9★ (119) ↗",
+      "mapsCta": "Google Maps 4.9★ (127) ↗",
       "igCta": "Instagram @patisseriedzung ↗",
       "quoteCta": "Báo Giá Gói Website ↓",
       "cvSystemsCta": "Xem SaaS Lương AI (CV) →",
@@ -600,7 +605,7 @@
       {
         "year": "2020–2022",
         "title": "Photography Lead Bắc Mỹ",
-        "sub": "LXRandCo · Dior, LV, Gucci, Hermès"
+        "sub": "LXR · 150–200 SKUs/tuần (2 MTL + 2 Mỹ)"
       },
       {
         "year": "2022–2026",

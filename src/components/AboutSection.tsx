@@ -569,11 +569,12 @@ export default function AboutSection({
                   <h3 className="section-title">{t('about.experience')}</h3>
                   <div className="timeline">
                     {[
-                      { start: '02/2026', end: t('about.present'), org: 'Lime Payroll Enterprise', key: 't1' },
-                      { start: '12/2019', end: t('about.present'), org: 'TYM Production', key: 't2' },
-                      { start: '06/2022', end: '01/2026', org: 'Lime Griffintown & Shushu Group', key: 't3' },
-                      { start: '10/2020', end: '06/2022', org: 'LXR (LXRandCo)', key: 't4' },
-                      { start: '08/2015', end: '08/2019', org: 'Montréal Print · SaKos LLC · ARCHCAFÉ', key: 't5' }
+                      { start: '12/2019', end: t('about.present'), org: 'TYM Production', key: 't1' },
+                      { start: '06/2022', end: '01/2026', org: 'Lime Griffintown & Shushu Group', key: 't2' },
+                      { start: '10/2020', end: '06/2022', org: 'LXR (LXRandCo, Inc.)', key: 't3' },
+                      { start: '2018', end: t('about.internDuration'), org: 'Imprimerie St Amand & Fils Ltée', key: 't4' },
+                      { start: '2018', end: t('about.internDuration'), org: 'De Feuilles en Feuilles', key: 't5' },
+                      { start: '08/2015', end: '03/2017', org: 'SaKos LLC · ARCHCAFÉ', key: 't6' }
                     ].map((entry) => (
                       <div key={entry.key} className="timeline-item">
                         <div className="timeline-node" aria-hidden="true" />
