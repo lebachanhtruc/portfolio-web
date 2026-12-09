@@ -27,7 +27,7 @@
       {
         "eyebrow": "02 / WEB & NỀN TẢNG",
         "title": "Web & CRO.",
-        "desc": "Pâtisserie Dzung 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity) + nền tảng TV mặt tiền TYM Screen.",
+        "desc": "Pâtisserie Dzung 0→1 (Google 4.9★, spec Figma 49 vars hỗ trợ AI, GA4/Clarity) + nền tảng TV mặt tiền TYM Screen.",
         "cta": "Xem Hệ Thống Live →"
       },
       {
@@ -107,7 +107,7 @@
         "Studio Luxury & Ẩm Thực",
         "TVC AI Google Flow / VEO",
         "TYM Screen TV Dọc 9:16",
-        "Figma Design System & CRO",
+        "Figma (Spec Hỗ Trợ AI) & CRO",
         "Chế Bản CMYK & Pantone"
       ],
       "pillars": [
@@ -138,14 +138,14 @@
     "bioTitle": "Tổng Quan Product Builder",
     "bio": {
       "p1": "Xuất thân từ Quản lý vận hành đa chi nhánh ($2.3M+ doanh thu/năm, 20,500+ đơn hàng) chuyển hướng thành Product Builder tập trung xử lý triệt để các điểm nghẽn hành chính — bảng lương.",
-      "p2": "Thay vì chờ đội ngũ kỹ thuật hay viết yêu cầu suông trên giấy, tôi bám sát quy trình thực tế tại quầy, điều phối luồng làm việc AI coding (Google AI Studio & Google Antigravity) theo chuẩn Backlog và Definition of Done (PSPO I — 91.3%) để ship phần mềm chạy thật.",
-      "p3": "Minh bạch về năng lực: tôi không phải lập trình viên viết cú pháp tay từ trí nhớ—thế mạnh của tôi là nắm chắc logic vận hành, ranh giới bảo mật/tài chính và trực tiếp phát hiện, sửa lỗi khi đầu ra AI sai."
+      "p2": "Không viết code tay — tôi bám sát quy trình thực tế tại quầy, điều phối luồng AI-Directed Web Prototyping (Google AI Studio & Google Antigravity) theo chuẩn Backlog và Definition of Done (PSPO I — 91.3%) và trực tiếp QA nghiệm thu.",
+      "p3": "Minh bạch về năng lực: tôi là non-coder (không tự viết code tay) — vai trò thật của tôi là định hướng sáng tạo, viết spec, logic vận hành, ranh giới an toàn và kiểm thử hình ảnh / nghiệm thu."
     },
     "builder": {
       "headline": "Marketing, Creative Operations & Hệ Thống AI — Xuất Thân Từ P&L Thực Chiến",
-      "lead": "Cử nhân Marketing, tốt nghiệp DEP Thiết Kế Đồ Họa & In Ấn tại Montréal và cựu Photography Lead tại LXRandCo (150–200 SKUs/tuần, 2 MTL + 2 Mỹ + phối hợp Lead Nhật), kết hợp 3.5 năm làm in ấn, decal, menu & chụp món (~$2.3M/năm, +12% YoY) với GA4/Clarity CRO, Figma Design System và quy trình AI thương mại (Midjourney, Google Flow / VEO, Google AI Studio & Google Antigravity · PSPO I).",
+      "lead": "Cử nhân Marketing, tốt nghiệp DEP Thiết Kế Đồ Họa & In Ấn tại Montréal và cựu Photography Lead tại LXRandCo (150–200 SKUs/tuần, 2 MTL + 2 Mỹ + phối hợp Lead Nhật), kết hợp tay nghề trực tiếp Adobe Lightroom, Illustrator & InDesign (cùng Photoshop & Premiere Pro) qua 3.5 năm làm in ấn, decal, menu & chụp món (~$2.3M/năm, +12% YoY) với GA4/Clarity CRO, Figma (AI-Assisted 49-Var Spec) và AI-Directed Web Prototyping & Visual QA (non-coder · PSPO I).",
       "approachLabel": "Cách Tôi Vận Hành & Build Cùng AI (Trung Thực 100%)",
-      "approachText": "Không nhận vơ tự gõ code thuần từ trí nhớ: Tôi làm chủ chiến lược thương mại, định hướng hình ảnh, phễu đo lường CRO và logic nghiệp vụ — điều phối Google AI Studio & Google Antigravity theo chuẩn Backlog/DoD, tách bạch LLM với mathjs và trực tiếp debug khi đầu ra AI sai.",
+      "approachText": "Non-coder (không tự viết code tay): Tôi làm chủ định hướng sáng tạo, spec giao diện, phễu đo lường CRO, logic nghiệp vụ và visual/acceptance QA — điều phối Google AI Studio & Google Antigravity theo chuẩn Backlog/DoD (PSPO I), tách bạch LLM khỏi phép tính cố định và kiểm tra nghiệm thu trực tiếp trên sản phẩm chạy thật.",
       "metrics": [
         {
           "value": "+12%",
@@ -164,12 +164,12 @@
         }
       ],
       "growthSpotlight": {
-        "badge": "TĂNG TRƯỞNG LOCAL SEO, FIGMA DESIGN SYSTEM & CRO",
-        "title": "Pâtisserie Dzung — Hệ Sinh Thái 0→1, Figma System & Google 4.9★",
+        "badge": "TĂNG TRƯỞNG LOCAL SEO, SPEC FIGMA HỖ TRỢ AI & CRO",
+        "title": "Pâtisserie Dzung — Hệ Sinh Thái 0→1, Spec Figma & Google 4.9★",
         "period": "01/2026 – Hiện tại",
-        "summary": "Xây dựng toàn bộ phễu tăng trưởng địa phương từ 0 theo hợp đồng: Google Business Profile đạt 4.9★ (127 đánh giá) kèm Native Menu 15 món & Local SEO, Instagram Business (@patisseriedzung), Figma UX/UI Design System chuẩn hóa (49 biến token, 9 họ Auto-Layout), và web 4 ngôn ngữ (FR/EN/VI/ZH) có trang SEO tĩnh (/menu, /desserts), QR bao bì (/goi-bo), CRO & Luật 25 Québec.",
+        "summary": "Định hướng nhận diện, viết spec giao diện & QA nghiệm thu từ 0 theo hợp đồng (non-coder): Google Business Profile 4.9★ (127 đánh giá) kèm Native Menu 15 món & Local SEO, Instagram Business (@patisseriedzung), Figma (AI-Assisted 49-Var Spec, 9 họ Auto-Layout), và web 4 ngôn ngữ dựng qua AI (FR/EN/VI/ZH) có trang SEO tĩnh (/menu, /desserts), QR bao bì (/goi-bo), CRO & Luật 25 Québec.",
         "ctaLive": "Xem web thực tế: patisseriedzung.ca ↗",
-        "ctaFigma": "Figma Design System ↗",
+        "ctaFigma": "Spec Figma (49 Vars) ↗",
         "ctaMaps": "Google Maps 4.9★ (127) ↗",
         "ctaIg": "Instagram @patisseriedzung ↗",
         "ctaQr": "Xem trang QR bao bì (/goi-bo) ↗",
@@ -202,10 +202,10 @@
         "badge": "NỀN TẢNG TRÌNH CHIẾU TV THƯƠNG MẠI · v2.0 (APK v1.9.0)",
         "title": "TYM Screen v2.0 — Dual-Portal SaaS & App Android TV v1.9.0",
         "period": "11/2026 – Hiện tại",
-        "summary": "Nền tảng SaaS trình chiếu màn hình TV đa ngành chi phí hạ tầng $0/tháng: tách bạch cổng /studio cho chủ quán không rành kỹ thuật & /admin cho Agency (RBAC + Billing + Audit Log), chế độ Obsidian/Daylight, AI viết khuyến mãi song ngữ kèm QR ROI, trang thương mại chuẩn Luật 25 và app Android/Fire TV Kotlin Media3 v1.9.0 ký số vĩnh viễn.",
+        "summary": "Định hướng spec sáng tạo, UX 2 cổng & visual QA cho nền tảng trình chiếu TV hỗ trợ AI (chi phí cloud nền $0/tháng, qua Google AI Studio & Antigravity — non-coder): tách bạch cổng /studio cho chủ quán & /admin (RBAC), chế độ Obsidian/Daylight, AI viết khuyến mãi song ngữ kèm QR ROI, Luật 25 và trình phát Android/Fire TV v1.9.0.",
         "ctaLive": "Mở TYM Screen v2.0 ↗",
         "ctaRepo": "Mã nguồn GitHub ↗",
-        "demoHint": "Chạy thật ngoài tiệm: Next.js 15 + Cloudflare R2 + Supabase Multi-Tenant RLS + Gemini AI Copilot & Vision QA + APK Kotlin v1.9.0 (OTA từ xa, vùng an toàn Overscan 5% & cảnh báo mất mạng 10 phút).",
+        "demoHint": "Chạy thật ngoài tiệm (spec & QA qua AI): lưu trữ cloud + phân quyền đa chi nhánh + Gemini AI Copilot & Vision QA + APK Android/Fire TV v1.9.0 (OTA từ xa, vùng an toàn Overscan 5% & cảnh báo mất mạng 10 phút).",
         "cards": [
           {
             "tag": "v2.0 Dual Portal",
@@ -219,7 +219,7 @@
           },
           {
             "tag": "Android TV v1.9.0",
-            "title": "Kotlin Media3 Ký Số Vĩnh Viễn, Xoay 90° & OTA Từ Xa",
+            "title": "Trình Phát Android/Fire TV Ký Số, Xoay 90° & OTA Từ Xa",
             "desc": "Ứng dụng gốc Fire TV/Android TV ký số vĩnh viễn v1.9.0: thẻ Flash/QR viền Gold chuẩn Overscan 5%, xoay TextureView 90°, tự chuyển cảnh mượt, watchdog 4h sáng & đẩy cập nhật OTA 1 chạm."
           },
           {
@@ -232,8 +232,8 @@
       "spotlight": {
         "badge": "TYM PRODUCTION · CÔNG CỤ AI NỘI BỘ (02/2026)",
         "title": "Lime Payroll Enterprise",
-        "period": "02/2026 · Thực hiện qua TYM Production",
-        "summary": "Công cụ quản lý bảng lương & đối soát POS đa chi nhánh tự xây độc lập thuộc TYM Production (02/2026) qua Google AI Studio & Google Antigravity, giảm 85% thời gian làm lương (4h+ → 30 phút) cho 20+ nhân viên.",
+        "period": "02/2026 · Điều phối qua TYM Production",
+        "summary": "Định hướng spec, quy tắc lương & QA nghiệm thu cho công cụ đối soát POS / bảng lương đa chi nhánh thuộc TYM Production (02/2026) qua Google AI Studio & Google Antigravity (non-coder), giảm 85% thời gian làm lương (4h+ → 30 phút) cho 20+ nhân viên.",
         "ctaDemo": "Mở Live Demo Sandbox ↗",
         "ctaNotion": "Case Study & K-Series Log ↗",
         "ctaLoom": "Xem Video Walkthrough ↗",
@@ -242,7 +242,7 @@
           {
             "tag": "Chống Ảo Giác AI",
             "title": "Tách Rời LLM Khỏi Phép Tính Tài Chính",
-            "desc": "Gemini chỉ chuyển yêu cầu tiếng Anh thành JSON có cấu trúc; phép tính chạy hoàn toàn qua mathjs AST kèm ngưỡng chặn an toàn và cơ chế fallback thủ công."
+            "desc": "Gemini chỉ chuyển yêu cầu tiếng Anh thành JSON có cấu trúc; phép tính chạy hoàn toàn qua logic tính toán cố định (tách khỏi LLM) kèm ngưỡng chặn an toàn và cơ chế fallback thủ công."
           },
           {
             "tag": "Đối Soát POS",
@@ -252,7 +252,7 @@
           {
             "tag": "Bảo Mật Đa Tenant",
             "title": "11 Quy Tắc Lương, RBAC & Supabase RLS",
-            "desc": "Mô hình hóa chia tip FOH/BOH, giờ tối thiểu, nợ chuyển kỳ, phân bổ chi phí liên chi nhánh; phân quyền 4 cấp, RLS theo company_id và test Puppeteer E2E."
+            "desc": "Mô hình hóa chia tip FOH/BOH, giờ tối thiểu, nợ chuyển kỳ, phân bổ chi phí liên chi nhánh; phân quyền 4 cấp, cô lập dữ liệu theo chi nhánh và kiểm thử nghiệm thu tự động."
           },
           {
             "tag": "Zero Tech Debt",
@@ -272,7 +272,7 @@
             "A/B Testing 50/50 & Link UTM Rút Gọn Chính Chủ",
             "Google Search Console, Schema SEO & Luật 25",
             "Tối Ưu ROI Quảng Cáo (+12% YoY) & QR O2O",
-            "Figma (Variables, Auto-Layout, Design Systems) & Adobe Suite (Ps, Ai, Id, Lr, Pr)"
+            "Adobe Suite (làm tay): Lr, Ai, Id (mạnh nhất) · Ps, Pr (tốt) · Ae (cơ bản)"
           ]
         },
         {
@@ -288,15 +288,15 @@
           ]
         },
         {
-          "title": "Hệ Sinh Thái Web, Signage & Video AI",
-          "badge": "AI-Directed",
+          "title": "Hình Ảnh AI, Prototyping Web & Spec UI",
+          "badge": "AI-Directed · Non-Coder",
           "items": [
             "Midjourney, Google AI Studio & Google Flow / VEO (TVC First→Last Frame)",
-            "Next.js 15, React 19, TypeScript, Vite & Tailwind CSS v4",
-            "Cloudflare R2, Supabase PostgreSQL (RLS) & Vercel Functions",
-            "Google GenAI SDK (Gemini Structured JSON & Vision QA)",
-            "App Gốc Kotlin Android/Fire TV Media3 (TYM Screen v2.0 (TV v1.9.0))",
-            "Kiểm Thử Puppeteer E2E, Vitest, mathjs AST & CSV/XLSX"
+            "AI-Directed Web Prototyping & Visual QA (Google AI Studio / Antigravity — non-coder)",
+            "Figma (Cơ bản / AI-Assisted 49-Var & Auto-Layout Spec)",
+            "Cập Nhật Nội Dung, Thay Ảnh & Sửa Menu Trên Website Có Sẵn",
+            "Định Hướng Màn Hình TV Dọc 9:16, Vùng An Toàn Overscan 5% & QR ROI",
+            "Kiểm Thử Visual & Nghiệm Thu, Ranh Giới JSON & Đối Soát CSV/XLSX"
           ]
         }
       ],
@@ -343,7 +343,7 @@
     "timeline": {
       "t1": {
         "role": "Senior Multimedia & AI Visual Designer (Bán thời gian 2019–2025 · Toàn thời gian 01/2026–Hiện tại · Độc Lập / Hợp Đồng)",
-        "desc": "Sản xuất 4 TVC thương mại AI 20s 9:16 đa ngôn ngữ theo cặp ảnh khóa góc First-Frame → Last-Frame (1440×2560) bằng Midjourney & Google AI Studio, tạo chuyển động qua Google Flow / VEO và hậu kỳ bằng Photoshop & Premiere Pro. Xây hệ sinh thái 0→1 Pâtisserie Dzung (01/2026–Hiện tại: Figma 49 vars, web 4 ngôn ngữ kèm trang SEO tĩnh /menu & /desserts, QR O2O, A/B Test 50/50, GA4/Clarity/Looker Studio, Luật 25, Google 4.9★ / 127 đánh giá), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + showreel 46s, và tự phát triển độc lập Lime Payroll Enterprise (02/2026) qua Google AI Studio & Google Antigravity (giảm 85% thời gian làm lương, 4h+ → 30 phút, cho 20+ nhân viên). Thực hiện các dự án freelance chọn lọc giai đoạn bán thời gian (2019–2025), gồm thiết kế màn hình TV cửa kính cho Somii Sushi Bar."
+        "desc": "Sản xuất 4 TVC thương mại AI 20s 9:16 đa ngôn ngữ theo cặp ảnh khóa góc First-Frame → Last-Frame (1440×2560) bằng Midjourney & Google AI Studio, tạo chuyển động qua Google Flow / VEO và hậu kỳ bằng Photoshop & Premiere Pro. Định hướng nhận diện, spec giao diện & QA nghiệm thu cho Pâtisserie Dzung 0→1 (01/2026–Hiện tại: Figma AI-Assisted 49-Var Spec, web 4 ngôn ngữ qua AI kèm trang SEO tĩnh /menu & /desserts, QR O2O, A/B Test 50/50, GA4/Clarity/Looker Studio, Luật 25, Google 4.9★ / 127 đánh giá), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + showreel 46s, và Lime Payroll Enterprise (02/2026, qua Google AI Studio & Google Antigravity — giữ vai trò spec & QA nghiệm thu, non-coder, giảm 85% thời gian làm lương, 4h+ → 30 phút, cho 20+ nhân viên). Thực hiện các dự án freelance chọn lọc giai đoạn bán thời gian (2019–2025), gồm thiết kế màn hình TV cửa kính cho Somii Sushi Bar."
       },
       "t2": {
         "role": "Quản Lý Vận Hành — Thiết Kế Hình Ảnh Nội Bộ, In Ấn & Tăng Trưởng Số",
@@ -387,7 +387,7 @@
       "Web": {
         "index": "02",
         "title": "Website, App Trình Chiếu TV & Hệ Thống Số",
-        "subtitle": "Hệ sinh thái web tăng trưởng 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity CRO, Luật 25) + nền tảng trình chiếu TV thương mại TYM Screen v2.0 & Android TV v1.9.0."
+        "subtitle": "AI-Directed Web Prototyping & Visual QA đa ngôn ngữ 0→1 (non-coder · Google 4.9★, Figma AI-Assisted 49-Var Spec, GA4/Clarity CRO, Luật 25) + nền tảng trình chiếu TV TYM Screen v2.0."
       },
       "Culinary": {
         "index": "03",
@@ -433,9 +433,9 @@
       "Cinematic Motion": "Chuyển Động Điện Ảnh"
     },
     "websiteShowcase": {
-      "subtitle": "Xây từ 0→1 cho Pâtisserie Dzung: Figma UX/UI Design System (49 biến, 9 họ Auto-Layout), Google Business 4.9★ (127 đánh giá), web 4 ngôn ngữ (SEO /menu, /desserts), QR bao bì O2O, A/B Test GA4 + Clarity & chuẩn Luật 25 Québec.",
+      "subtitle": "Định hướng 0→1 cho Pâtisserie Dzung (spec sáng tạo & visual QA, non-coder): Figma (AI-Assisted 49-Var Spec, 9 họ Auto-Layout), Google Business 4.9★ (127 đánh giá), web 4 ngôn ngữ qua AI (SEO /menu, /desserts), QR bao bì O2O, A/B Test GA4 + Clarity & chuẩn Luật 25 Québec.",
       "tags": [
-        "Figma Design System (49 Vars)",
+        "Figma (AI-Assisted 49-Var Spec)",
         "Google 4.9★ (127 Reviews)",
         "Local SEO & IG Business",
         "4 Ngôn Ngữ & QR O2O",
@@ -443,7 +443,7 @@
         "A/B Test 50/50 & Luật 25"
       ],
       "liveCta": "Xem patisseriedzung.ca ↗",
-      "figmaCta": "Figma Design System ↗",
+      "figmaCta": "Spec Figma (49 Vars) ↗",
       "mapsCta": "Google Maps 4.9★ (127) ↗",
       "igCta": "Instagram @patisseriedzung ↗",
       "quoteCta": "Báo Giá Gói Website ↓",
@@ -451,12 +451,12 @@
       "cardCategory": "Website & UX/UI Trọn Gói"
     },
     "tymScreenShowcase": {
-      "subtitle": "Nền tảng SaaS trình chiếu TV thương mại v2.0 tách biệt cổng /studio (Chủ tiệm không rành kỹ thuật) & /admin (Agency RBAC): giao diện Obsidian & Daylight, đăng video 1 bước, AI viết khuyến mãi song ngữ FR/VI + xem trước mặt TV + theo dõi lượt quét QR ROI, Tooltip VI/FR/EN, Luật 25 & app Android/Fire TV Kotlin v1.9.0.",
+      "subtitle": "Nền tảng trình chiếu TV hỗ trợ AI v2.0 (spec sáng tạo & visual QA, non-coder) tách biệt cổng /studio (Chủ tiệm không rành kỹ thuật) & /admin (RBAC): giao diện Obsidian & Daylight, đăng video 1 bước, AI viết khuyến mãi song ngữ FR/VI + xem trước mặt TV + theo dõi lượt quét QR ROI, Tooltip VI/FR/EN, Luật 25 & trình phát Android/Fire TV v1.9.0.",
       "tags": [
         "TYM Screen v2.0 · /studio & /admin",
         "Obsidian + Daylight Zero-Tech UX",
         "AI Promo FR/VI + Xem Trước TV & QR ROI",
-        "App Kotlin Fire TV v1.9.0 · Xoay 90°",
+        "Android/Fire TV v1.9.0 · Xoay 90°",
         "Cache Offline SHA-256 · Lịch 24h",
         "Tooltip VI/FR/EN · Cảnh Báo 10 Phút"
       ],
@@ -533,7 +533,7 @@
         "menu-tinh-demo": "Menu Mặt Ngoài & Bảng Giá",
         "menu-tinh-trong": "Menu Mặt Trong Chi Tiết",
         "decal-kinh-demo": "Thi Công Decal Kính Mặt Tiền",
-        "patisserie-dzung-figma-uxui": "Figma UX/UI Design System (49 Biến, 9 Họ Component) & O2O QR",
+        "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Họ Component) & O2O QR",
         "patisserie-dzung-home": "Trang Chủ Hero Video & Đa Ngôn Ngữ",
         "patisserie-dzung-menu": "Thực Đơn 44+ Món & Bộ Lọc Dị Ứng",
         "patisserie-dzung-catering": "Trang Đặt Tiệc Catering & Liên Hệ",
@@ -620,7 +620,7 @@
   "services": {
     "eyebrow": "05 / DỊCH VỤ CUNG CẤP · TYM PRODUCTION",
     "headline": "Thiết kế để thương hiệu nổi bật. Kỹ thuật để ra đơn thật.",
-    "lead": "Trực tiếp từ ý tưởng, quay chụp, UX/UI Figma đến lập trình, đo lường GA4/Clarity và chế bản in ấn — không qua tầng trung gian. Bạn có thể chọn gói trọn bộ hoặc ghép lẻ theo ngân sách.",
+    "lead": "Trực tiếp từ ý tưởng, quay chụp, prototyping web & spec Figma hỗ trợ AI (kèm visual QA đầy đủ), đo lường GA4/Clarity và chế bản in ấn — không qua tầng trung gian. Bạn có thể chọn gói trọn bộ hoặc ghép lẻ theo ngân sách.",
     "cards": [
       {
         "index": "01",
@@ -634,8 +634,8 @@
           "Chuẩn Luật 25 Québec"
         ],
         "tools": [
+          "AI UI",
           "Fg",
-          "Next",
           "GA4",
           "CRO"
         ]

@@ -27,7 +27,7 @@
       {
         "eyebrow": "02 / WEB & PLATEFORMES",
         "title": "Web & CRO.",
-        "desc": "Pâtisserie Dzung 0→1 (Google 4,9★, Figma 49 vars, GA4/Clarity) + plateforme TV vitrine TYM Screen.",
+        "desc": "Pâtisserie Dzung 0→1 (Google 4,9★, spec Figma 49 vars assistée IA, GA4/Clarity) + plateforme TV vitrine TYM Screen.",
         "cta": "Voir les Systèmes Live →"
       },
       {
@@ -107,7 +107,7 @@
         "Studio Luxe & Culinaire",
         "TVC IA Google Flow / VEO",
         "TYM Screen TV Vitrine 9:16",
-        "Design System Figma & CRO",
+        "Figma (Spec Assistée IA) & CRO",
         "Prépresse CMJN & Pantone"
       ],
       "pillars": [
@@ -138,14 +138,14 @@
     "bioTitle": "Profil Product Builder",
     "bio": {
       "p1": "Ancien responsable des opérations multi-sites (2,3 M$+ de revenus annuels, 20 500+ commandes) devenu Product Builder, axé sur la suppression des goulots administratifs.",
-      "p2": "Au lieu d'attendre les files de développement, j'analyse les flux terrain, je dirige des flux de codage IA (Google AI Studio & Google Antigravity) selon la discipline Backlog et Definition of Done (PSPO I — 91,3 %) et je livre des outils internes fiables.",
-      "p3": "Transparence totale : je ne prétends pas écrire toute la syntaxe de mémoire—ma force réside dans la maîtrise des règles métier, de la sécurité des données et du débogage lorsque l'IA se trompe."
+      "p2": "Sans coder à la main, j'analyse les flux terrain, je pilote le prototypage assisté par IA (Google AI Studio & Google Antigravity) selon la discipline Backlog et Definition of Done (PSPO I — 91,3 %) et je valide chaque outil interne.",
+      "p3": "Transparence totale : je ne suis pas programmeur (zéro code manuel) — mon rôle couvre la direction créative, les specs visuelles, les règles métier et le QA visuel/d'acceptation."
     },
     "builder": {
       "headline": "Marketing, Opérations Créatives & Systèmes IA — Ancrés dans le P&L",
-      "lead": "Diplômé en Marketing (B.A.), Infographiste formé à Montréal (DEP) et ex-Photography Lead chez LXRandCo (150–200 SKUs/sem., 2 MTL + 2 É.-U. + alignement Japon), combinant 3,5 ans de production imprimée, signalétique, menus & photo (~2,3 M$/an, +12 % YoY) avec GA4/Clarity CRO, Design Systems Figma et workflows IA commerciaux (Midjourney, Google Flow / VEO, Google AI Studio & Google Antigravity · PSPO I).",
+      "lead": "Diplômé en Marketing (B.A.), Infographiste formé à Montréal (DEP) et ex-Photography Lead chez LXRandCo (150–200 SKUs/sem., 2 MTL + 2 É.-U. + alignement Japon), combinant Adobe Lightroom, Illustrator & InDesign en pratique directe (plus Photoshop & Premiere Pro) sur 3,5 ans de production imprimée, signalétique, menus & photo (~2,3 M$/an, +12 % YoY) avec GA4/Clarity CRO, Figma (Spec 49 Vars Assistée IA) et prototypage web dirigé par IA & QA visuel (non-codeur · PSPO I).",
       "approachLabel": "Méthode IA Honnête (Sans Prétention)",
-      "approachText": "Pas un développeur traditionnel codant à la main de mémoire : je pilote la stratégie commerciale, la direction visuelle, la télémétrie CRO et les règles métier—en dirigeant Google AI Studio & Google Antigravity sous discipline Backlog/DoD, en séparant le LLM de mathjs et en déboguant chaque sortie.",
+      "approachText": "Non-codeur (zéro code manuel) : je pilote la direction créative, les specs visuelles, la télémétrie CRO, les règles métier et le QA d'acceptation — en dirigeant Google AI Studio & Google Antigravity sous discipline Backlog/DoD (PSPO I), en séparant le LLM des calculs déterministes et en vérifiant chaque rendu en direct.",
       "metrics": [
         {
           "value": "+12%",
@@ -164,12 +164,12 @@
         }
       ],
       "growthSpotlight": {
-        "badge": "LABO CROISSANCE, DESIGN SYSTEM FIGMA & CRO",
-        "title": "Pâtisserie Dzung — Écosystème Local 0→1, Figma & Google 4,9★",
+        "badge": "LABO CROISSANCE, SPEC FIGMA ASSISTÉE IA & CRO",
+        "title": "Pâtisserie Dzung — Écosystème Local 0→1, Spec Figma & Google 4,9★",
         "period": "01/2026 – Présent",
-        "summary": "Entonnoir digital local bâti de zéro à contrat : Fiche Google Business 4,9★ (127 avis) avec Menu Natif 15 plats & SEO Local, Instagram Business (@patisseriedzung), Design System Figma tokenisé (49 variables, 9 familles Auto-Layout), et site vitrine 4 langues (FR/EN/VI/ZH) avec routes catalogue SEO statiques (/menu, /desserts), QR emballage (/goi-bo), CRO & Loi 25.",
+        "summary": "Direction de marque, specs visuelles et QA d'acceptation de zéro à contrat (non-codeur) : Fiche Google Business 4,9★ (127 avis) avec Menu Natif 15 plats & SEO Local, Instagram Business (@patisseriedzung), Figma (Spec 49 Vars Assistée IA, 9 familles Auto-Layout), et site vitrine 4 langues dirigé par IA (FR/EN/VI/ZH) avec routes SEO statiques (/menu, /desserts), QR emballage (/goi-bo), CRO & Loi 25.",
         "ctaLive": "Visiter patisseriedzung.ca ↗",
-        "ctaFigma": "Design System Figma ↗",
+        "ctaFigma": "Spec Figma (49 Vars) ↗",
         "ctaMaps": "Google Maps 4,9★ (127) ↗",
         "ctaIg": "Instagram @patisseriedzung ↗",
         "ctaQr": "Voir la page QR O2O (/goi-bo) ↗",
@@ -202,10 +202,10 @@
         "badge": "PLATEFORME AFFICHAGE TV COMMERCIALE · v2.0 (APK v1.9.0)",
         "title": "TYM Screen v2.0 — SaaS Double Portail & Lecteur Android TV v1.9.0",
         "period": "11/2026 – Présent",
-        "summary": "Plateforme SaaS multi-secteurs à coût cloud de base 0 $/mois : portail commerçant /studio sans jargon séparé du portail agence /admin (RBAC, facturation, journal d’audit, vitrine Loi 25), modes Obsidian/Jour, promos IA Gemini bilingues avec aperçu TV & suivi QR ROI, et lecteur natif Kotlin Android/Fire TV v1.9.0 signé de façon permanente.",
+        "summary": "Specs créatives, UX double portail et QA visuel pour une plateforme d'affichage TV assistée par IA (coût cloud de base 0 $/mois, via Google AI Studio & Antigravity — non-codeur) : portail commerçant /studio séparé du portail /admin (RBAC), modes Obsidian/Jour, promos IA Gemini bilingues avec aperçu TV & suivi QR ROI, et lecteur Android/Fire TV v1.9.0 signé.",
         "ctaLive": "Ouvrir TYM Screen v2.0 ↗",
         "ctaRepo": "Monorepo GitHub ↗",
-        "demoHint": "Déployé en boutique : Next.js 15 + Cloudflare R2 + Supabase RLS + Copilote Gemini & Vision QA + APK Kotlin v1.9.0 (OTA distant, zone de sécurité Overscan 5 % & alerte coupure 10 min).",
+        "demoHint": "Déployé en boutique (specs & QA dirigés par IA) : cache média cloud + accès multi-locataires + Copilote Gemini & Vision QA + APK Android/Fire TV v1.9.0 (OTA distant, zone sûre Overscan 5 % & alerte coupure 10 min).",
         "cards": [
           {
             "tag": "v2.0 Double Portail",
@@ -219,7 +219,7 @@
           },
           {
             "tag": "Android TV v1.9.0",
-            "title": "Lecteur Kotlin Media3 Signé, Rotation 90° & OTA Distant",
+            "title": "Lecteur Android/Fire TV Signé, Rotation 90° & OTA Distant",
             "desc": "APK v1.9.0 signé de façon permanente : cartes Flash/QR bordure or en zone sûre Overscan 5 %, rotation matérielle TextureView 90°, watchdog 4h et mise à jour OTA en 1 clic."
           },
           {
@@ -232,8 +232,8 @@
       "spotlight": {
         "badge": "TYM PRODUCTION · OUTIL IA INTERNE (02/2026)",
         "title": "Lime Payroll Enterprise",
-        "period": "02/2026 · Développé via TYM Production",
-        "summary": "Outil interne multi-locataires de gestion de paie et réconciliation POS développé de façon indépendante sous TYM Production (02/2026) via Google AI Studio & Google Antigravity, réduisant la paie de 85 % (4h+ → 30 min) pour 20+ employés.",
+        "period": "02/2026 · Piloté via TYM Production",
+        "summary": "Specs métier, règles de paie et QA d'acceptation pour un outil interne multi-locataires de réconciliation POS piloté sous TYM Production (02/2026) via Google AI Studio & Google Antigravity (non-codeur), réduisant la paie de 85 % (4h+ → 30 min) pour 20+ employés.",
         "ctaDemo": "Tester la Démo Live ↗",
         "ctaNotion": "Études de Cas & Incident K-Series ↗",
         "ctaLoom": "Vidéo Démo (Loom) ↗",
@@ -242,7 +242,7 @@
           {
             "tag": "Garde-fous IA",
             "title": "Calcul Déterministe Contre les Hallucinations",
-            "desc": "Google Gemini traduit les règles en JSON structuré uniquement ; l'évaluation mathématique passe par mathjs AST avec plafonds stricts et mode manuel hors-ligne."
+            "desc": "Google Gemini traduit les règles en JSON structuré uniquement ; une logique de calcul déterministe évalue les montants avec plafonds stricts et mode manuel hors-ligne."
           },
           {
             "tag": "Audit POS",
@@ -252,7 +252,7 @@
           {
             "tag": "Sécurité & Règles",
             "title": "11 Règles, RBAC & RLS Supabase",
-            "desc": "Modélise partage de pourboires FOH/BOH, heures garanties, dettes reportées et répartition des coûts avec RBAC 4 niveaux, RLS company_id et tests Puppeteer E2E."
+            "desc": "Modélise partage de pourboires FOH/BOH, heures garanties, dettes reportées et répartition des coûts avec RBAC 4 niveaux, isolation par entreprise et vérifications E2E automatisées."
           },
           {
             "tag": "Zéro Dette Tech",
@@ -272,7 +272,7 @@
             "Tests A/B 50/50 & Attribution UTM Courte",
             "Google Search Console, Schémas SEO & Loi 25",
             "ROI Publicitaire (+12 % YoY) & QR O2O",
-            "Figma (Variables, Auto-Layout, Design Systems) & Suite Adobe (Ps, Ai, Id, Lr, Pr)"
+            "Suite Adobe (pratique directe) : Lr, Ai, Id (fort) · Ps, Pr (production) · Ae (base)"
           ]
         },
         {
@@ -288,15 +288,15 @@
           ]
         },
         {
-          "title": "Pile Web, Signalétique & Vidéo IA",
-          "badge": "Dirigé par IA",
+          "title": "Visuels IA, Prototypage Web & Specs UI",
+          "badge": "Dirigé par IA · Non-Codeur",
           "items": [
             "Midjourney, Google AI Studio & Google Flow / VEO (TVC First→Last Frame)",
-            "Next.js 15, React 19, TypeScript, Vite & Tailwind CSS v4",
-            "Cloudflare R2, Supabase PostgreSQL (RLS) & Vercel Functions",
-            "Google GenAI SDK (Gemini JSON Structuré & Vision QA)",
-            "Lecteur Kotlin Android/Fire TV Media3 (TYM Screen v2.0 (TV v1.9.0))",
-            "QA Puppeteer E2E, Vitest, mathjs AST & CSV/XLSX"
+            "Prototypage Web Dirigé par IA & QA Visuel (Google AI Studio / Antigravity — non-codeur)",
+            "Figma (Bases / Spec 49 Vars & Auto-Layout Assistée IA)",
+            "Mises à Jour de Sites Web Existants (Visuels, Photos & Menus)",
+            "Direction Signalétique TV 9:16, Zone Sûre Overscan 5 % & QR ROI",
+            "QA Visuel & Acceptation, Garde-fous JSON & Contrôles CSV/XLSX"
           ]
         }
       ],
@@ -343,7 +343,7 @@
     "timeline": {
       "t1": {
         "role": "Designer Multimédia & Visuel IA Senior (Temps partiel 2019–2025 · Temps plein 01/2026–Présent · Indépendant / Contrat)",
-        "desc": "Livraison de 4 TVC 20s 9:16 IA multilingues via paires First-Frame → Last-Frame verrouillées (1440×2560) sous Midjourney & Google AI Studio, animées avec Google Flow / VEO et finalisées dans Photoshop & Premiere Pro. Écosystème 0→1 Pâtisserie Dzung (01/2026–Présent : Design System Figma 49 vars, site 4 langues avec routes SEO /menu & /desserts, QR O2O, test A/B 50/50, GA4/Clarity/Looker Studio, Loi 25, Google 4,9★ / 127 avis), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + showreel 46s, et création indépendante de Lime Payroll Enterprise (02/2026) via Google AI Studio & Google Antigravity (-85 % temps de paie, 4h+ → 30 min, 20+ employés). Mandats sélectifs à temps partiel (2019–2025), incluant la conception d’affichage TV vitrine pour Somii Sushi Bar."
+        "desc": "Livraison de 4 TVC 20s 9:16 IA multilingues via paires First-Frame → Last-Frame verrouillées (1440×2560) sous Midjourney & Google AI Studio, animées avec Google Flow / VEO et finalisées dans Photoshop & Premiere Pro. Direction créative, specs visuelles et QA d'acceptation pour Pâtisserie Dzung 0→1 (01/2026–Présent : Figma Spec 49 Vars Assistée IA, site 4 langues dirigé par IA avec routes SEO /menu & /desserts, QR O2O, test A/B 50/50, GA4/Clarity/Looker Studio, Loi 25, Google 4,9★ / 127 avis), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + showreel 46s, et Lime Payroll Enterprise (02/2026, via Google AI Studio & Google Antigravity — specs & QA d'acceptation, non-codeur, -85 % temps de paie, 4h+ → 30 min, 20+ employés). Mandats sélectifs à temps partiel (2019–2025), incluant la conception d’affichage TV vitrine pour Somii Sushi Bar."
       },
       "t2": {
         "role": "Responsable Opérations — Design Visuel Interne, Production Print & Croissance Digitale",
@@ -387,7 +387,7 @@
       "Web": {
         "index": "02",
         "title": "Sites Web, Affichage TV & Systèmes Digitaux",
-        "subtitle": "Sites web multilingues 0→1 (Google 4,9★, Figma 49 vars, GA4/Clarity CRO, Loi 25) + plateforme d’affichage TV commerciale TYM Screen v2.0 & Android TV v1.9.0."
+        "subtitle": "Prototypage web multilingue 0→1 dirigé par IA & QA visuel (non-codeur · Google 4,9★, Figma Spec 49 Vars Assistée IA, GA4/Clarity CRO, Loi 25) + plateforme d’affichage TV TYM Screen v2.0."
       },
       "Culinary": {
         "index": "03",
@@ -433,9 +433,9 @@
       "Cinematic Motion": "Mouvement Cinématographique"
     },
     "websiteShowcase": {
-      "subtitle": "Bâti de 0→1 pour Pâtisserie Dzung : Design System UX/UI Figma (49 variables, 9 familles Auto-Layout), fiche Google 4,9★ (127 avis), site vitrine 4 langues (SEO /menu, /desserts), QR O2O, tests A/B GA4 + Clarity & conformité Loi 25.",
+      "subtitle": "Piloté de 0→1 pour Pâtisserie Dzung (specs créatives & QA visuel, non-codeur) : Figma (Spec 49 Vars Assistée IA, 9 familles Auto-Layout), fiche Google 4,9★ (127 avis), site vitrine 4 langues dirigé par IA (SEO /menu, /desserts), QR O2O, tests A/B GA4 + Clarity & conformité Loi 25.",
       "tags": [
-        "Design System Figma (49 Vars)",
+        "Figma (Spec 49 Vars Assistée IA)",
         "Google 4,9★ (127 Avis)",
         "SEO Local & IG Business",
         "4 Langues & QR O2O",
@@ -443,7 +443,7 @@
         "Test A/B 50/50 & Loi 25"
       ],
       "liveCta": "Visiter patisseriedzung.ca ↗",
-      "figmaCta": "Design System Figma ↗",
+      "figmaCta": "Spec Figma (49 Vars) ↗",
       "mapsCta": "Google Maps 4,9★ (127) ↗",
       "igCta": "Instagram @patisseriedzung ↗",
       "quoteCta": "Devis Site Web ↓",
@@ -451,12 +451,12 @@
       "cardCategory": "Web & UX/UI Clé en Main"
     },
     "tymScreenShowcase": {
-      "subtitle": "Plateforme SaaS d’affichage TV commerciale v2.0 séparant /studio (portail commerçant zéro-tech) et /admin (RBAC agence) : thèmes Obsidian & Mode Jour, publication 1 étape, copilote IA Gemini bilingue FR/VI + aperçu TV en direct & suivi QR ROI, infobulles VI/FR/EN, Loi 25 & lecteur Kotlin Android/Fire TV v1.9.0.",
+      "subtitle": "Plateforme d’affichage TV assistée par IA v2.0 (specs créatives & QA visuel, non-codeur) séparant /studio (portail commerçant zéro-tech) et /admin (RBAC) : thèmes Obsidian & Mode Jour, publication 1 étape, copilote IA Gemini bilingue FR/VI + aperçu TV en direct & suivi QR ROI, infobulles VI/FR/EN, Loi 25 & lecteur Android/Fire TV v1.9.0.",
       "tags": [
         "TYM Screen v2.0 · /studio & /admin",
         "Obsidian + Mode Jour Zéro-Tech",
         "Promos IA FR/VI + Aperçu TV & QR ROI",
-        "Kotlin Fire TV v1.9.0 · Rotation 90°",
+        "Android/Fire TV v1.9.0 · Rotation 90°",
         "Cache Hors-Ligne SHA-256 · 24h",
         "Infobulles FR/EN/VI · Alerte 10 Min"
       ],
@@ -533,7 +533,7 @@
         "menu-tinh-demo": "Maquette Menu Extérieur",
         "menu-tinh-trong": "Maquette Menu Intérieur",
         "decal-kinh-demo": "Pose de Décalque sur Vitrine",
-        "patisserie-dzung-figma-uxui": "Design System Figma (49 Variables, 9 Composants) & UX/UI Responsive",
+        "patisserie-dzung-figma-uxui": "Figma (Spec 49 Vars Assistée IA, 9 Composants) & QR O2O",
         "patisserie-dzung-home": "Hero Vidéo & Changement de Langue",
         "patisserie-dzung-menu": "Menu Interactif 44+ Plats & Allergènes",
         "patisserie-dzung-catering": "Devis Traiteur & Contact Direct",
@@ -620,7 +620,7 @@
   "services": {
     "eyebrow": "05 / SERVICES & FORFAITS · TYM PRODUCTION",
     "headline": "Pensé pour capter l’œil. Conçu pour convertir.",
-    "lead": "Direction artistique, prise de vue, design Figma, intégration web, télémétrie GA4/Clarity et prépresse CMJN livrés en direct — sans intermédiaire. Choisissez un forfait ou composez à la carte.",
+    "lead": "Direction artistique, prise de vue, prototypage web & specs Figma assistés par IA (avec QA visuel complet), télémétrie GA4/Clarity et prépresse CMJN livrés en direct — sans intermédiaire. Choisissez un forfait ou composez à la carte.",
     "cards": [
       {
         "index": "01",
@@ -634,8 +634,8 @@
           "Consentement Loi 25 Québec"
         ],
         "tools": [
+          "AI UI",
           "Fg",
-          "Next",
           "GA4",
           "CRO"
         ]

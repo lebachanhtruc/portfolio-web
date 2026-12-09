@@ -67,12 +67,12 @@ const CASE_STUDY_META: Record<string, CaseMeta> = {
   },
   WebsiteDesignPatisserieDzung: {
     pill: 'WEB & CRO 0→1',
-    tools: ['Fg', 'React', 'GA4', 'Law25'],
+    tools: ['AI UI', 'Fg', 'GA4', 'Law25'],
     swatches: ['#2E1C16', '#C9963B', '#FAF4EC', '#EBB03E']
   },
   TYMScreenRetailSignage: {
-    pill: 'RETAIL TV SAAS',
-    tools: ['Next', 'R2', 'Kotlin', 'Gemini'],
+    pill: 'RETAIL TV SIGNAGE',
+    tools: ['Gemini', 'TV 9:16', 'QR', 'QA'],
     swatches: ['#111110', '#EBB03E', '#38BDF8', '#F2EFE9']
   },
   CommercialPrintPrePressArchive: {
