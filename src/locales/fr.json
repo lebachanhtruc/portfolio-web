@@ -25,16 +25,16 @@
         "cta": "Voir le Lookbook LXR →"
       },
       {
-        "eyebrow": "02 / CULINAIRE & VIDÉO IA",
-        "title": "Culinaire IA.",
-        "desc": "4 TVC 20s 9:16 Google Flow/VEO livrés, shooting sur place & motion 4K (+12 % commandes YoY).",
-        "cta": "Voir 4 TVC IA & Avant/Après →"
-      },
-      {
-        "eyebrow": "03 / WEB & PLATEFORMES",
+        "eyebrow": "02 / WEB & PLATEFORMES",
         "title": "Web & CRO.",
         "desc": "Pâtisserie Dzung 0→1 (Google 4,9★, Figma 49 vars, GA4/Clarity) + plateforme TV vitrine TYM Screen.",
         "cta": "Voir les Systèmes Live →"
+      },
+      {
+        "eyebrow": "03 / CULINAIRE & VIDÉO IA",
+        "title": "Culinaire IA.",
+        "desc": "4 TVC 20s 9:16 Google Flow/VEO livrés, shooting sur place & motion 4K (+12 % commandes YoY).",
+        "cta": "Voir 4 TVC IA & Avant/Après →"
       },
       {
         "eyebrow": "04 / PRINT",
@@ -370,8 +370,8 @@
   "projects": {
     "tabs": {
       "Luxury": "01 Luxe",
-      "Culinary": "02 Culinaire",
-      "Web": "03 Systèmes",
+      "Web": "02 Systèmes",
+      "Culinary": "03 Culinaire",
       "Print": "04 Print",
       "AI x Photography": "Photographie IA",
       "Videography": "Vidéo IA & Motion",
@@ -384,15 +384,15 @@
         "title": "Studio Luxe & Direction Artistique",
         "subtitle": "Éclairage studio en caméra, campagnes éditoriales & contrôle qualité Amérique du Nord pour Dior, Céline, Gucci, LV & Hermès."
       },
-      "Culinary": {
-        "index": "02",
-        "title": "TVC IA Commerciaux, Culinaire & Motion 4K",
-        "subtitle": "4 TVC 20s 9:16 Google Flow/VEO livrés (First-Frame → Last-Frame verrouillés), shooting gastronomique, menus animés 4K & boucles vitrine."
-      },
       "Web": {
-        "index": "03",
+        "index": "02",
         "title": "Sites Web, Affichage TV & Systèmes Digitaux",
         "subtitle": "Sites web multilingues 0→1 (Google 4,9★, Figma 49 vars, GA4/Clarity CRO, Loi 25) + plateforme d’affichage TV commerciale TYM Screen v2.0 & Android TV v1.9.0."
+      },
+      "Culinary": {
+        "index": "03",
+        "title": "TVC IA Commerciaux, Culinaire & Motion 4K",
+        "subtitle": "4 TVC 20s 9:16 Google Flow/VEO livrés (First-Frame → Last-Frame verrouillés), shooting gastronomique, menus animés 4K & boucles vitrine."
       },
       "Print": {
         "index": "04",
@@ -462,7 +462,7 @@
       ],
       "liveCta": "Ouvrir TYM Screen v2.0 ↗",
       "repoCta": "Monorepo GitHub ↗",
-      "tvcsCta": "Voir 4 TVC IA 9:16 ↑",
+      "tvcsCta": "Voir 4 TVC IA 9:16 ↓",
       "cvArchCta": "Architecture v2.0 (CV) →",
       "cardCategory": "App Affichage TV & Plateforme Cloud"
     },

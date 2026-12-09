@@ -25,16 +25,16 @@
         "cta": "Explore LXR Lookbook →"
       },
       {
-        "eyebrow": "02 / CULINARY & AI VIDEO",
-        "title": "Culinary AI.",
-        "desc": "4 shipped 20s 9:16 Google Flow/VEO commercial TVCs, on-site shoots & 4K motion (+12% YoY orders).",
-        "cta": "Watch 4 AI TVCs & Before/After →"
-      },
-      {
-        "eyebrow": "03 / WEB & PLATFORMS",
+        "eyebrow": "02 / WEB & PLATFORMS",
         "title": "Growth Web.",
         "desc": "0→1 Patisserie Dzung (4.9★ Google, Figma 49 vars, GA4/Clarity) + TYM Screen 9:16 retail TV platform.",
         "cta": "Inspect Live Systems →"
+      },
+      {
+        "eyebrow": "03 / CULINARY & AI VIDEO",
+        "title": "Culinary AI.",
+        "desc": "4 shipped 20s 9:16 Google Flow/VEO commercial TVCs, on-site shoots & 4K motion (+12% YoY orders).",
+        "cta": "Watch 4 AI TVCs & Before/After →"
       },
       {
         "eyebrow": "04 / PRINT",
@@ -370,8 +370,8 @@
   "projects": {
     "tabs": {
       "Luxury": "01 Luxury",
-      "Culinary": "02 Culinary",
-      "Web": "03 Digital Systems",
+      "Web": "02 Digital Systems",
+      "Culinary": "03 Culinary",
       "Print": "04 Print",
       "AI x Photography": "AI x Photography",
       "Videography": "AI Video & Motion",
@@ -384,15 +384,15 @@
         "title": "Luxury Studio & Brand Direction",
         "subtitle": "In-camera studio lighting, editorial campaigns & remote North America QC for Dior, Céline, Gucci, LV & Hermès."
       },
-      "Culinary": {
-        "index": "02",
-        "title": "AI Commercial TVCs, Culinary & 4K Motion",
-        "subtitle": "4 shipped 20s 9:16 Google Flow/VEO commercial TVCs (locked First-Frame → Last-Frame), on-site gastronomy shoots, 4K animated menus & storefront loops."
-      },
       "Web": {
-        "index": "03",
+        "index": "02",
         "title": "Websites, TV Signage Apps & Digital Systems",
         "subtitle": "0→1 multilingual conversion websites (4.9★ GBP, Figma 49 vars, GA4/Clarity CRO, Law 25) + TYM Screen v2.0 commercial TV signage platform & Android TV v1.9.0."
+      },
+      "Culinary": {
+        "index": "03",
+        "title": "AI Commercial TVCs, Culinary & 4K Motion",
+        "subtitle": "4 shipped 20s 9:16 Google Flow/VEO commercial TVCs (locked First-Frame → Last-Frame), on-site gastronomy shoots, 4K animated menus & storefront loops."
       },
       "Print": {
         "index": "04",
@@ -462,7 +462,7 @@
       ],
       "liveCta": "Launch TYM Screen v2.0 ↗",
       "repoCta": "GitHub Monorepo ↗",
-      "tvcsCta": "Watch 4 AI TVCs 9:16 ↑",
+      "tvcsCta": "Watch 4 AI TVCs 9:16 ↓",
       "cvArchCta": "v2.0 Architecture (CV) →",
       "cardCategory": "TV Signage App & Cloud Platform"
     },

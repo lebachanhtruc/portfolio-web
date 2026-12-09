@@ -668,7 +668,7 @@ export default function ProjectGrids({
   onOpenQuote?: (targetId?: string, offset?: number) => void;
 }) {
   const { t, translations } = useLanguage();
-  const tabs = ['Luxury', 'Culinary', 'Web', 'Print'];
+  const tabs = ['Luxury', 'Web', 'Culinary', 'Print'];
   const [activeTab, setActiveTab] = useState('Luxury');
   const [showAllCulinary, setShowAllCulinary] = useState(false);
   const sectionRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
@@ -682,7 +682,7 @@ export default function ProjectGrids({
   } | null>(null);
 
   useEffect(() => {
-    const sectionIds = ['Luxury', 'Culinary', 'Web', 'Print', 'Services'];
+    const sectionIds = ['Luxury', 'Web', 'Culinary', 'Print', 'Services'];
     const handleScrollActive = () => {
       const probeY = 190;
       let current = sectionIds[0];

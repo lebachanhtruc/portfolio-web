@@ -25,16 +25,16 @@
         "cta": "Xem Bộ Ảnh LXR →"
       },
       {
-        "eyebrow": "02 / ẨM THỰC & VIDEO AI",
-        "title": "Ẩm Thực AI.",
-        "desc": "4 TVC 20s 9:16 Google Flow/VEO đã phát sóng, chụp món thực tế & motion 4K (+12% đơn số YoY).",
-        "cta": "Xem 4 TVC AI & Trước/Sau →"
-      },
-      {
-        "eyebrow": "03 / WEB & NỀN TẢNG",
+        "eyebrow": "02 / WEB & NỀN TẢNG",
         "title": "Web & CRO.",
         "desc": "Pâtisserie Dzung 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity) + nền tảng TV mặt tiền TYM Screen.",
         "cta": "Xem Hệ Thống Live →"
+      },
+      {
+        "eyebrow": "03 / ẨM THỰC & VIDEO AI",
+        "title": "Ẩm Thực AI.",
+        "desc": "4 TVC 20s 9:16 Google Flow/VEO đã phát sóng, chụp món thực tế & motion 4K (+12% đơn số YoY).",
+        "cta": "Xem 4 TVC AI & Trước/Sau →"
       },
       {
         "eyebrow": "04 / IN ẤN",
@@ -370,8 +370,8 @@
   "projects": {
     "tabs": {
       "Luxury": "01 Luxury",
-      "Culinary": "02 Ẩm Thực",
-      "Web": "03 Hệ Thống Số",
+      "Web": "02 Hệ Thống Số",
+      "Culinary": "03 Ẩm Thực",
       "Print": "04 In Ấn",
       "AI x Photography": "Nhiếp Ảnh AI",
       "Videography": "Video AI & Quay Phim",
@@ -384,15 +384,15 @@
         "title": "Studio Hàng Hiệu & Chỉ Đạo Nghệ Thuật",
         "subtitle": "Ánh sáng studio thực tế, chiến dịch thời trang cao cấp & kiểm soát chất lượng Bắc Mỹ cho Dior, Céline, Gucci, LV & Hermès."
       },
-      "Culinary": {
-        "index": "02",
-        "title": "TVC Thương Mại AI, Ẩm Thực & Motion 4K",
-        "subtitle": "4 TVC 20s 9:16 Google Flow/VEO đã phát sóng (khóa First-Frame → Last-Frame), chụp món thực tế, bảng menu TV 4K & chuỗi video mặt tiền."
-      },
       "Web": {
-        "index": "03",
+        "index": "02",
         "title": "Website, App Trình Chiếu TV & Hệ Thống Số",
         "subtitle": "Hệ sinh thái web tăng trưởng 0→1 (Google 4.9★, Figma 49 vars, GA4/Clarity CRO, Luật 25) + nền tảng trình chiếu TV thương mại TYM Screen v2.0 & Android TV v1.9.0."
+      },
+      "Culinary": {
+        "index": "03",
+        "title": "TVC Thương Mại AI, Ẩm Thực & Motion 4K",
+        "subtitle": "4 TVC 20s 9:16 Google Flow/VEO đã phát sóng (khóa First-Frame → Last-Frame), chụp món thực tế, bảng menu TV 4K & chuỗi video mặt tiền."
       },
       "Print": {
         "index": "04",
@@ -462,7 +462,7 @@
       ],
       "liveCta": "Mở TYM Screen v2.0 ↗",
       "repoCta": "Mã Nguồn GitHub ↗",
-      "tvcsCta": "Xem 4 TVC AI 9:16 ↑",
+      "tvcsCta": "Xem 4 TVC AI 9:16 ↓",
       "cvArchCta": "Kiến Trúc v2.0 (CV) →",
       "cardCategory": "App Trình Chiếu TV & Hệ Thống Cloud"
     },
