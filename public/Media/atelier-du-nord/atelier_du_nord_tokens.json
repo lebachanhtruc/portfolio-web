@@ -48,9 +48,9 @@
     }
   },
   "typography": {
-    "display": { "family": "Playfair Display", "weights": [400, 700], "tracking": "0.14em" },
-    "ui": { "family": "IBM Plex Sans", "weights": [400, 500, 600, 700] },
-    "monoSpec": { "family": "IBM Plex Mono", "weights": [400, 500, 600], "tracking": "0.16em" }
+    "display": { "family": "Playfair Display", "weights": [400], "tracking": "0.22em", "role": "Refined regular serif wordmark & editorial headlines (consumer & print)" },
+    "editorialSans": { "family": "IBM Plex Sans", "weights": [400, 500, 600], "tracking": "0.22em", "role": "Clean consumer navigation, season lines, CTAs & colophon (zero monospace on consumer luxury)" },
+    "caseStudySpec": { "family": "IBM Plex Sans", "weights": [400, 500, 600], "note": "Tabular numeric spec sheets for portfolio Case Study boards only" }
   },
   "formats": {
     "reelStory9x16": { "widthPx": 1080, "heightPx": 1920, "safeZone": { "x": [120, 888], "y": [288, 1248] } },
