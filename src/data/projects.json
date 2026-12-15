@@ -3,7 +3,7 @@
     "id": "AtelierDuNordFashion360",
     "title": "Atelier du Nord — 1 SKU → 360° Luxury Campaign",
     "category": "Luxury",
-    "brand": "Atelier du Nord · FW26 (Unofficial Spec Study)",
+    "brand": "Atelier du Nord · FW26",
     "shortBrand": "Atelier du Nord · FW26",
     "fashion360Showcase": true,
     "portraitShowcase": true,
@@ -182,14 +182,14 @@
     "standalone": [
       "/Media/quote-showcase/real-tv-demo.mp4",
       "/Media/videography and editing/Project 9 - Ai generated Video for public Screen TV/Pho_Soupe_720p.mp4",
-      "/Media/videography and editing/Project 9 - Ai generated Video for public Screen TV/House Grill Vermicelli Chicken 4k.mp4"
+      "/Media/videography and editing/Project 9 - Ai generated Video for public Screen TV/House Grill Vermicelli Chicken 720p.mp4"
     ]
   },
   {
     "id": "DMGAerospaceRebrand2026",
     "title": "DMG Aerospace — Brand Identity & 10-Page Editorial",
     "category": "Web",
-    "brand": "Usinage Mécanique D.M.G. Inc. (Unofficial Concept Study)",
+    "brand": "Usinage Mécanique D.M.G. Inc.",
     "brandShowcase": true,
     "landscapeShowcase": true,
     "containMedia": true,
@@ -272,8 +272,8 @@
     "pairs": [],
     "standalone": [
       "/Media/quote-showcase/somii-menu-matngoai.webp",
-      "/Media/quote-showcase/menu-tinh-demo.png",
-      "/Media/quote-showcase/menu-tinh-trong.png",
+      "/Media/quote-showcase/menu-tinh-demo.webp",
+      "/Media/quote-showcase/menu-tinh-trong.webp",
       "/Media/quote-showcase/decal-kinh-demo.jpg"
     ]
   }

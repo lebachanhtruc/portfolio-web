@@ -1,0 +1,10 @@
+bot_ssh_key
+bot_ssh_key.pub
+.DS_Store
+**/.DS_Store
+scratch.txt
+compress.sh
+generate-media.js
+generate-media.cjs
+*.log
+*.local

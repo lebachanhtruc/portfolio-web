@@ -370,14 +370,18 @@ function ProjectGroup({
             <span className="case-category-pill">{meta.pill}</span>
             <span className="case-index-label">
               PROJECT {caseNumber} / {project.brand}
+              {(fashion360Data?.studyBadge || brandShowcaseData?.studyBadge)
+                ? ` · ${fashion360Data?.studyBadge || brandShowcaseData?.studyBadge}`
+                : ''}
             </span>
           </div>
           <h3 className="project-group-title">{t(`projects.titles.${project.title}`)}</h3>
-          {(fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
-            <p className="case-desc-copy">
-              {fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle}
-            </p>
-          )}
+          {!caseBrief &&
+            (fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
+              <p className="case-desc-copy">
+                {fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle}
+              </p>
+            )}
         </div>
 
         <div className="case-meta-col">
@@ -436,13 +440,6 @@ function ProjectGroup({
       {/* Live Links & Pre-Press PDF / Tokens Actions for Atelier du Nord 360° Spec Study */}
       {fashion360Data && (
         <div className="website-showcase-intro">
-          <div className="website-showcase-tags">
-            {(fashion360Data.tags as string[]).map((tag, i) => (
-              <span key={i} className="website-showcase-tag">
-                {tag}
-              </span>
-            ))}
-          </div>
           <div className="website-showcase-actions">
             {project.liveUrl && (
               <a
@@ -471,13 +468,6 @@ function ProjectGroup({
       {/* Live Links & Print/Figma Actions for DMG Aerospace Concept Study */}
       {brandShowcaseData && (
         <div className="website-showcase-intro">
-          <div className="website-showcase-tags">
-            {(brandShowcaseData.tags as string[]).map((tag, i) => (
-              <span key={i} className="website-showcase-tag">
-                {tag}
-              </span>
-            ))}
-          </div>
           <div className="website-showcase-actions">
             {project.liveUrl && (
               <a
@@ -516,13 +506,6 @@ function ProjectGroup({
       {/* Live Links & Architecture Actions for Patisserie Dzung */}
       {showcaseData && (
         <div className="website-showcase-intro">
-          <div className="website-showcase-tags">
-            {(showcaseData.tags as string[]).map((tag, i) => (
-              <span key={i} className="website-showcase-tag">
-                {tag}
-              </span>
-            ))}
-          </div>
           <div className="website-showcase-actions">
             {project.liveUrl && (
               <a
@@ -589,13 +572,6 @@ function ProjectGroup({
       {/* Live Links & Architecture Actions for TYM Screen */}
       {platformShowcaseData && (
         <div className="website-showcase-intro">
-          <div className="website-showcase-tags">
-            {(platformShowcaseData.tags as string[]).map((tag, i) => (
-              <span key={i} className="website-showcase-tag">
-                {tag}
-              </span>
-            ))}
-          </div>
           <div className="website-showcase-actions">
             {project.liveUrl && (
               <a
@@ -1220,13 +1196,20 @@ export default function ProjectGrids({
               ) : activeLightboxItem.kind === 'pair' &&
                 activeLightboxItem.original &&
                 activeLightboxItem.edited ? (
-                <div className="lightbox-slider-box">
-                  <BeforeAfterSlider
-                    original={activeLightboxItem.original}
-                    edited={activeLightboxItem.edited}
-                    impactBadge={activeLightboxItem.impactBadge}
-                    priorityLoad={true}
-                  />
+                <div className="lightbox-slider-shell">
+                  <div className="lightbox-slider-box">
+                    <BeforeAfterSlider
+                      original={activeLightboxItem.original}
+                      edited={activeLightboxItem.edited}
+                      priorityLoad={true}
+                    />
+                  </div>
+                  {activeLightboxItem.impactBadge && (
+                    <p className="lightbox-impact-caption">
+                      <span className="slider-impact-dot" aria-hidden="true" />
+                      <span>{activeLightboxItem.impactBadge}</span>
+                    </p>
+                  )}
                 </div>
               ) : activeLightboxItem.kind === 'video' ? (
                 <video

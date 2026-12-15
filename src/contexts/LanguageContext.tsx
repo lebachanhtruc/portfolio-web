@@ -107,6 +107,26 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = language;
+      const seoByLang: Record<Language, { title: string; desc: string }> = {
+        en: {
+          title: 'Ba Chanh Truc Le | Visual, Print & AI Creative Director',
+          desc: 'Montréal Creative & AI Visual Lead (ex-LXR Photo Lead). Luxury studio art direction, AI lookbooks & films, print pre-press, brand systems & web CRO.'
+        },
+        fr: {
+          title: 'Ba Chanh Truc Le | Direction Visuelle, Print & IA',
+          desc: 'Directeur Visuel & IA à Montréal (ex-Lead Photo LXR). Direction artistique luxe, films IA, prépresse CMJN, identité de marque et systèmes web CRO.'
+        },
+        vi: {
+          title: 'Lê Bá Chánh Trực | Chỉ Đạo Hình Ảnh, In Ấn & AI',
+          desc: 'Chuyên gia Chỉ Đạo Hình Ảnh & AI tại Montréal (cựu Photo Lead LXR). Ảnh studio luxury, phim AI, chế bản in CMYK, nhận diện thương hiệu & web CRO.'
+        }
+      };
+      const meta = seoByLang[language];
+      document.title = meta.title;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) {
+        descEl.setAttribute('content', meta.desc);
+      }
     }
   }, [language]);
 

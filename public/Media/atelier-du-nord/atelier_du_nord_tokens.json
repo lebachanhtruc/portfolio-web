@@ -2,7 +2,7 @@
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "brand": "Atelier du Nord — Capsule 01 (FW26)",
   "status": "Unofficial Spec / Concept Study — Non-Commissioned",
-  "note": "W3C Design Tokens ready for 1-click Figma Variables import (Figma Starter MCP call quota reached during session; see 3-part transparency closeout).",
+  "note": "W3C Design Tokens (DTCG format) covering obsidian/espresso color specs, CMYK pressroom ink limits (<=200% TAC), typography, and 5-format production geometry — ready for Figma Variables or CSS token import.",
   "color": {
     "obsidianVoid": {
       "$value": "#111110",

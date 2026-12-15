@@ -155,7 +155,7 @@
         {
           "value": "85%",
           "label": "Temps de paie réduit",
-          "sub": "De plus de 4h de réconciliation POS CSV à 30 min via SaaS IA"
+          "sub": "De plus de 4h de réconciliation POS CSV à 30 min via outil interne IA"
         },
         {
           "value": "91,3%",
@@ -237,7 +237,7 @@
         "ctaDemo": "Tester la Démo Live ↗",
         "ctaNotion": "Études de Cas & Incident K-Series ↗",
         "ctaLoom": "Vidéo Démo (Loom) ↗",
-        "demoHint": "Cliquez sur \"Try Interactive Demo\" pour explorer 20 employés simulés, l'AI Rule Copilot et les alertes >9h.",
+        "demoHint": "Spécifications complètes, 11 règles de paie déterministes, flux POS CSV et journal d'incident K-Series documentés sur Notion.",
         "cards": [
           {
             "tag": "Garde-fous IA",
@@ -330,6 +330,7 @@
     "sendEmail": "Envoyer un Email",
     "copiedPhone": "Téléphone copié !",
     "copiedEmail": "Email copié !",
+    "copyBtn": "Copier",
     "education": "ÉDUCATION & CERTIFS",
     "tools": "OUTILS",
     "present": "Présent",
@@ -427,7 +428,7 @@
         "challenge": "Transformer 1 veste courte en lainage espresso photographiée sur cintre à la maison (11 angles iPhone réels) en campagne Montréal Quiet-Luxury FW26 sans fermeture éclair inventée ni déformation des revers.",
         "workflow": "Étude Conceptuelle Non Commanditée : 6 ancrages physiques verrouillés (lainage bouclé espresso, surpiqûre 15 mm sur revers cranté, bouton corne 4 trous, doublure sergé bronze, zéro glissière) → identité mannequin verrouillée (Google Gemini / AI Studio / Midjourney / Photoshop) → films 18s First→Last Frame (9:16 + 16:9, Rec.709, -14 LUFS + kit prompts Google Flow/VEO) → prépresse CMJN natif sous Adobe Illustrator.",
         "deliverables": "Comparateur Avant/Après brut→éditorial, Lookbook 4:5 (studio, Vieux-Montréal, silhouette, macro annotée), films 18s (9:16 & 16:9), planche omnicanale 5 formats, tokens W3C JSON & affiche 18\"×24\" 300 DPI CMJN .AI/PDF (fond perdu 0,125\", TAC 200 %).",
-        "outcome": "Démontre la fidélité produit commerciale de bout en bout, la déclinaison multi-formats et la rigueur prépresse québécoise sous Audit Gate v2.0."
+        "outcome": "Démontre la fidélité produit commerciale de bout en bout, la déclinaison multi-formats et la rigueur prépresse québécoise vérifiée en impression, vidéo et web."
       },
       "CaseStudyLXRStudio": {
         "challenge": "Maintenir un éclairage éditorial, un grain de cuir fidèle et une colorimétrie exacte à 150–200 SKUs luxe/semaine sur plusieurs studios.",
@@ -443,7 +444,7 @@
       },
       "DMGAerospaceRebrand2026": {
         "challenge": "Manufacturier aérospatial réel à Montréal-Nord (Est. 1972 · 14 CNC, Airbus A220 & Bombardier) pénalisé par 2 logos incohérents, un en-tête à faible contraste et un texte AS9100C obsolète face au badge AS9100D.",
-        "workflow": "Étude de Concept Non Commanditée : audit de marque & synthèse de 7 ouvrages (Airey, Peters, Müller, Adams) → logotype vectoriel Evolution M6, 8 icônes & 2 graphiques CNC/CMM (Illustrator), édition bilingue 12 colonnes (InDesign), Figma (Tokens 14 Vars & Maquettes Assistés IA) + visuels industriels Google AI Studio.",
+        "workflow": "Étude de Concept Non Commanditée : audit de marque et principes d'identité suisse (gravure 1 couleur, grille 1972, ancrage couleur QA aérospatial) → logotype vectoriel Evolution M6, 8 icônes & 2 graphiques CNC/CMM (Illustrator), édition bilingue 12 colonnes (InDesign), Figma (Tokens 14 Vars & Maquettes Assistés IA) + visuels industriels Google AI Studio.",
         "deliverables": "Identité vectorielle Evolution M6 D·[Flight-M]·G, rapport PDF FR/EN 10 pages (fond perdu 0,125\" + script .jsx), bannière 33\"×80\", carrousel LinkedIn 4 vues, pitch deck 16:9 et fichier Figma en direct.",
         "outcome": "Démontre la maîtrise complète d'un système corporatif B2B suisse, la typographie éditoriale bilingue OQLF, la gouvernance WCAG AA/AAA et le transfert numérique hors restauration."
       },
@@ -493,6 +494,7 @@
       "Cinematic Motion": "Mouvement Cinématographique"
     },
     "fashion360Showcase": {
+      "studyBadge": "Étude Conceptuelle Non Commanditée",
       "subtitle": "Étude Conceptuelle Non Commanditée : démonstration de fidélité produit commerciale à partir de 11 photos iPhone réelles d'une veste courte en lainage espresso (étiquette interne retirée) → Lookbook IA à identité verrouillée, films 18s double format (9:16 + 16:9 · Rec.709 · -14 LUFS) + kit prompts Google Flow/VEO, 5 formats omnicanaux et prépresse Illustrator 18\"×24\" CMJN.",
       "tags": [
         "Étude Conceptuelle Non Commanditée",
@@ -507,6 +509,7 @@
       "cardCategory": "Étude Conceptuelle Mode Luxe 360°"
     },
     "dmgShowcase": {
+      "studyBadge": "Étude de Concept Non Commanditée",
       "subtitle": "Refonte Conceptuelle Non Commanditée (Sans affiliation avec Usinage Mécanique D.M.G. Inc.) : unification d'un « Speed Shop » aérospatial de Montréal-Nord établi depuis 1972 (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 BAPS/QD) via le logotype sur mesure Evolution M6 D·[Flight-M]·G, un rapport de capacités bilingue 10 pages sur grille 12 colonnes, des imprimés/sociaux B2B et un système Figma en direct.",
       "tags": [
         "Étude Conceptuelle Non Commanditée",
@@ -536,7 +539,7 @@
       "mapsCta": "Google Maps 4,9★ (127) ↗",
       "igCta": "Instagram @patisseriedzung ↗",
       "quoteCta": "Devis Site Web ↓",
-      "cvSystemsCta": "Voir le SaaS Paie IA (CV) →",
+      "cvSystemsCta": "Voir l'Outil Paie IA (CV) →",
       "cardCategory": "Web & UX/UI Clé en Main"
     },
     "tymScreenShowcase": {
@@ -571,14 +574,14 @@
         "Expérience Sensorielle"
       ],
       "luxury": [
-        "Élégance Intemporelle",
-        "Le Luxe Réinventé",
-        "Héritage Classique",
-        "Chic Moderne",
+        "Détail Cuir Studio",
+        "Visuel Clé Éditorial",
+        "Archive Maroquinerie",
+        "Composition Campagne",
         "Collection Boutique",
-        "Style Signature",
-        "Accessoire Exclusif",
-        "Savoir-Faire d'Exception"
+        "Direction Artistique",
+        "Pièce Authentifiée",
+        "Étude Lumière & Matière"
       ],
       "videography": [
         "Moments Cinématographiques",
@@ -612,7 +615,7 @@
         "clip-influencer-demo": "Vidéo Influenceur / Dégustation",
         "Animated_Curry_Maison_720p": "Clip Promotionnel 20s (Curry Maison)",
         "Pho_Soupe_720p": "Boucle TV Vitrine : Soupe Phở",
-        "House Grill Vermicelli Chicken 4k": "Boucle TV Vitrine : Grillade Maison",
+        "House Grill Vermicelli Chicken 720p": "Boucle TV Vitrine : Grillade Maison",
         "real-tv-demo": "TV 55\" Installée en Vitrine",
         "lxr-mothers-day-contact-sheet-9x16": "LXR Fête des Mères — Planche Contact 35mm (28s)",
         "a BTS for Mother day last year for lxrco montreal quebec": "Film Campagne & Coulisses LXR",
@@ -628,7 +631,15 @@
         "atelier-du-nord-campaign-18s-9x16": "05 · Film Campagne 18s Reels / TikTok (9:16 · Zone Sûre · -14 LUFS)",
         "atelier-du-nord-campaign-18s-16x9": "06 · Film Campagne 18s Héros Web & Vitrine (16:9 · Diptyque · Rec.709)",
         "board_01_multiformat_5x_system": "07 · Planche 1 SKU → 5 Formats (Zones Sûres, WCAG AAA & Fond Perdu CMJN)",
-        "board_02_workflow_4step_pipeline": "08 · Pipeline 4 Étapes Anti-AI-Slop & Audit de Fidélité Physique",
+        "board_02_workflow_4step_pipeline": "08 · Processus de Production 4 Étapes & Fidélité Produit Réel",
+        "lxr_bag_editorial_1": "LV Multicolore — Visuel Nouvel An Lunaire",
+        "lxr_bag_editorial_2": "LV Multicolore — Affiche Tradition Réinventée",
+        "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Menu Printemps — Prise de Vue Studio",
+        "2025_Nov_06_-_SHUSHUTO_202607251117": "Shushu Menu Printemps — Visuel de Campagne",
+        "2025 Nov 06 - SHUSHUTO Spring Menu Set0280": "Shushu Plat & Cocktail — Éclairage Sur Place",
+        "June_17_2023_-_SHUSHU_202607251244": "Shushu Gastronomie — Affiche Éditoriale",
+        "I_want_to_2k_202512192022": "Lime Griffintown — Affiche Plat Signature",
+        "Key_subject_nonnegotiable_2k_202512211347": "Lime Griffintown — Compositing Produit Réel IA",
         "dmg-board-01-before-after-identity": "01 · Audit, Logotype Evolution M6, Grille Optique, Palette CMJN WCAG & 8 Icônes Vectorielles",
         "dmg-board-02-editorial-report-grid": "02 · Rapport Bilingue 10 Pages, Grille Suisse 12 Colonnes & Graphiques CNC/CMM",
         "dmg-board-03-b2b-collateral-system": "03 · Bannière Salon 33\"×80\", Carrousel LinkedIn 4:5 & Pitch Deck OEM 16:9",
@@ -711,7 +722,7 @@
       {
         "year": "2022–2026",
         "title": "2,3 M$+ Ops & TYM Production",
-        "sub": "TVC IA · Web CRO · SaaS · PSPO I"
+        "sub": "TVC IA · Web CRO · Ops IA · PSPO I"
       }
     ],
     "photoStickerCaption": "EN STUDIO · LXR MONTRÉAL",
@@ -797,6 +808,7 @@
       }
     ],
     "tiersTitle": "3 Forfaits Clairs · Sans Abonnement Forcé",
+    "depositTerms": "DÉPÔT 30 % · 70 % À LA LIVRAISON",
     "tiers": [
       {
         "name": "Forfait 1 · Starter",

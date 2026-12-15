@@ -16,13 +16,13 @@ export default function Footer({
   const outro = (translations as any)?.outro || {};
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('lebachanhtruc@gmail.com');
+    navigator.clipboard?.writeText('lebachanhtruc@gmail.com').catch(() => {});
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   const handleCopyPhone = () => {
-    navigator.clipboard.writeText('438-985-7846');
+    navigator.clipboard?.writeText('438-985-7846').catch(() => {});
     setCopiedPhone(true);
     setTimeout(() => setCopiedPhone(false), 2000);
   };

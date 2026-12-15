@@ -143,7 +143,6 @@ export default function BeforeAfterSlider({
       {/* Full-height 56px touch rail centered on the divider line so dragging works seamlessly anywhere top-to-bottom */}
       <div className="slider-rail" aria-hidden="true">
         <span className="slider-line slider-line-top" />
-        <span className="slider-line slider-line-bottom" />
         <div className="slider-handle">
           <svg
             className="slider-handle-icon"
@@ -159,6 +158,7 @@ export default function BeforeAfterSlider({
             <path d="M15 7l5 5-5 5" />
           </svg>
         </div>
+        <span className="slider-line slider-line-bottom" />
       </div>
 
       {/* Keyboard & screen-reader native range control (pointer-events: none prevents iOS Safari center-thumb touch conflicts) */}

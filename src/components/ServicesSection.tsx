@@ -87,7 +87,9 @@ export default function ServicesSection({
           <div className="services-tiers-panel">
             <div className="services-tiers-head">
               <h3>{services.tiersTitle}</h3>
-              <span className="studio-editorial-kicker">30% DEPOSIT · 70% ON DELIVERY</span>
+              <span className="studio-editorial-kicker">
+                {services.depositTerms || '30% DEPOSIT · 70% ON DELIVERY'}
+              </span>
             </div>
 
             <div className="services-tiers-grid">

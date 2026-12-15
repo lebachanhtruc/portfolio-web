@@ -2,14 +2,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { scrollToElementById } from '../utils/scroll';
 
-const LIVE_DEMO_URL = 'https://lime-payroll-production.up.railway.app';
 const NOTION_CASE_URL =
   'https://lime-payroll-case-study.notion.site/Technical-Case-Studies-AI-Operations-Product-Portfolio-322c07b9eb0b80718cc7e5499a014d9f';
-const LOOM_WALKTHROUGH_URL =
-  'https://www.loom.com/share/53a308e120bb4ef5a62091bfed495c29';
 const PATISSERIE_LIVE_URL = 'https://www.patisseriedzung.ca/';
 const PATISSERIE_QR_URL = 'https://www.patisseriedzung.ca/goi-bo';
-const PATISSERIE_REPO_URL = 'https://github.com/lebachanhtruc/patisseriedzung-web';
+const PATISSERIE_REPO_URL = 'https://github.com/lebachanhtruc/patisserie-dzung';
 const PATISSERIE_FIGMA_URL = 'https://www.figma.com/design/9UvKtvpz1mI8no9taz9pFj';
 const PATISSERIE_MAPS_URL =
   'https://www.google.com/maps/place/Patisserie+Dzung/@45.4714654,-73.4587648,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d';
@@ -88,13 +85,13 @@ export default function AboutSection({
   };
 
   const handleCopyPhone = () => {
-    navigator.clipboard.writeText('438-985-7846');
+    navigator.clipboard?.writeText('438-985-7846').catch(() => {});
     setCopiedPhone(true);
     setTimeout(() => setCopiedPhone(false), 2000);
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('lebachanhtruc@gmail.com');
+    navigator.clipboard?.writeText('lebachanhtruc@gmail.com').catch(() => {});
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -513,28 +510,12 @@ export default function AboutSection({
                     <footer>
                       <div className="builder-flagship-actions">
                         <a
-                          href={LIVE_DEMO_URL}
+                          href={NOTION_CASE_URL}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="agency-btn-primary"
                         >
-                          {builder.spotlight.ctaDemo}
-                        </a>
-                        <a
-                          href={NOTION_CASE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-secondary"
-                        >
                           {builder.spotlight.ctaNotion}
-                        </a>
-                        <a
-                          href={LOOM_WALKTHROUGH_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-secondary"
-                        >
-                          {builder.spotlight.ctaLoom}
                         </a>
                       </div>
                       <p className="builder-demo-hint">{builder.spotlight.demoHint}</p>
@@ -572,8 +553,8 @@ export default function AboutSection({
                       { start: '12/2019', end: t('about.present'), org: 'TYM Production', key: 't1' },
                       { start: '06/2022', end: '01/2026', org: 'Lime Griffintown & Shushu Group', key: 't2' },
                       { start: '10/2020', end: '06/2022', org: 'LXR (LXRandCo, Inc.)', key: 't3' },
-                      { start: '2018', end: t('about.internDuration'), org: 'Imprimerie St Amand & Fils Ltée', key: 't4' },
-                      { start: '2018', end: t('about.internDuration'), org: 'De Feuilles en Feuilles', key: 't5' },
+                      { start: '06/2019', end: '08/2019', org: 'Imprimerie St Amand & Fils Ltée', key: 't4' },
+                      { start: '10/2018', end: '12/2018', org: 'De Feuilles en Feuilles', key: 't5' },
                       { start: '08/2015', end: '03/2017', org: 'SaKos LLC · ARCHCAFÉ', key: 't6' }
                     ].map((entry) => (
                       <div key={entry.key} className="timeline-item">
@@ -592,7 +573,7 @@ export default function AboutSection({
                   </div>
                 </div>
 
-                <div className="builder-meta-col" id="contact-section">
+                <div className="builder-meta-col" id="cv-contact-section">
                   <div className="builder-meta-card">
                     <h3 className="section-title">{t('about.contact')}</h3>
                     <ul className="contact-list">
@@ -604,7 +585,7 @@ export default function AboutSection({
                           className="builder-inline-chip"
                           onClick={handleCopyPhone}
                         >
-                          {copiedPhone ? t('about.copiedPhone') : 'Copy'}
+                          {copiedPhone ? t('about.copiedPhone') : t('about.copyBtn')}
                         </button>
                       </li>
                       <li>
@@ -614,7 +595,7 @@ export default function AboutSection({
                           className="builder-inline-chip"
                           onClick={handleCopyEmail}
                         >
-                          {copiedEmail ? t('about.copiedEmail') : 'Copy'}
+                          {copiedEmail ? t('about.copiedEmail') : t('about.copyBtn')}
                         </button>
                       </li>
                       <li>

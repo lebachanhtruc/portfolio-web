@@ -33,6 +33,7 @@ export default function LanguageSwitcher({
   const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
     let rafId = 0;
@@ -40,8 +41,10 @@ export default function LanguageSwitcher({
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
-        const shouldShow = window.scrollY > 750;
-        setShowBackToTop((prev) => (prev !== shouldShow ? shouldShow : prev));
+        const shouldShowTop = window.scrollY > 750;
+        const isPastHero = window.scrollY > 180;
+        setShowBackToTop((prev) => (prev !== shouldShowTop ? shouldShowTop : prev));
+        setPastHero((prev) => (prev !== isPastHero ? isPastHero : prev));
       });
     };
 
@@ -69,7 +72,7 @@ export default function LanguageSwitcher({
   };
 
   return (
-    <div className="bottom-floating-controls no-print">
+    <div className={`bottom-floating-controls no-print ${pastHero ? 'past-hero' : 'at-hero'}`}>
       <div className="floating-utility-dock">
         {showQuoteButton && (
           <button

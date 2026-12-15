@@ -74,7 +74,9 @@ export default function CustomCursor() {
       className={`custom-cursor ${hovered ? 'hovered' : ''}`}
       style={{ transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)' }}
     >
-      {hovered && <span className="cursor-text">EXPLORE</span>}
+      <span className="custom-cursor-pill">
+        <span className="cursor-text">EXPLORE</span>
+      </span>
     </div>
   );
 }

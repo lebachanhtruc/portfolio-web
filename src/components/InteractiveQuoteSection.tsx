@@ -171,7 +171,7 @@ const copyText = {
     item6Title: '3. Website Chuyển Đổi Đa Ngôn Ngữ — 3 Mức Linh Hoạt',
     item6Subtitle: 'Đủ Xương sống Cốt lõi ở mọi mức giá: Mobile 390px, FR/EN, SEO sạch, GA4 & Luật 25 (Mẫu: patisseriedzung.ca)',
     item6TabHome: '🌐 Trang chủ thực tế',
-    item6TabMenu: '🍽️ Menu 44+ món & Bộ lọc',
+    item6TabMenu: '🍽️ Menu 41 món & Bộ lọc',
     item6LiveLabel: '🌐 Xem web mẫu thực tế: patisseriedzung.ca ↗',
     item6Bullets: [
       'Mức 1 · Starter ($900 — Cốt lõi đủ chuẩn): Web 1 trang Mobile-First 390px gọn đẹp, song ngữ FR/EN chuẩn OQLF Québec, Menu/Bảng giá rõ ràng, nút Gọi điện/Chỉ đường/Đặt hàng 1 chạm, Technical SEO sạch (H1, Schema, Sitemap không rác), GA4 (Consent Mode v2) & Banner Cookie Luật 25.',
@@ -857,7 +857,7 @@ export default function InteractiveQuoteSection({
     return {
       id: 'standard',
       quoteNumber: 'TYM-2026-STD',
-      date: '16/11/2026',
+      date: new Intl.DateTimeFormat('en-GB').format(new Date()),
       clientName: stdTitle,
       businessName: '',
       address: 'Montréal & Rive-Sud, QC, Canada',
@@ -1471,7 +1471,7 @@ export default function InteractiveQuoteSection({
 
   // Media paths
   const mediaMenuAnimated = '/Media/quote-showcase/menu-dong-demo.mp4';
-  const mediaMenuStatic = '/Media/quote-showcase/menu-tinh-demo.png';
+  const mediaMenuStatic = '/Media/quote-showcase/menu-tinh-demo.webp';
   const mediaDecalStorefront = '/Media/quote-showcase/decal-kinh-demo.jpg';
   const mediaRealTV = '/Media/quote-showcase/real-tv-demo.mp4';
   const mediaSampleLoopClip = '/Media/quote-showcase/sample-loop-clip.mp4';

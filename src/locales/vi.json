@@ -155,7 +155,7 @@
         {
           "value": "85%",
           "label": "Giảm thời gian làm lương",
-          "sub": "Từ hơn 4 giờ đối soát POS CSV thủ công còn 30 phút nhờ SaaS AI"
+          "sub": "Từ hơn 4 giờ đối soát POS CSV thủ công còn 30 phút nhờ công cụ nội bộ AI"
         },
         {
           "value": "91.3%",
@@ -237,7 +237,7 @@
         "ctaDemo": "Mở Live Demo Sandbox ↗",
         "ctaNotion": "Case Study & K-Series Log ↗",
         "ctaLoom": "Xem Video Walkthrough ↗",
-        "demoHint": "Bấm \"Try Interactive Demo\" tại màn hình đăng nhập để test 20 nhân viên mẫu, AI Rule Copilot & cảnh báo ca >9h.",
+        "demoHint": "Toàn bộ đặc tả kiến trúc, 11 quy tắc tính lương cố định, luồng đối soát POS CSV & nhật ký xử lý K-Series được lưu công khai trên Notion.",
         "cards": [
           {
             "tag": "Chống Ảo Giác AI",
@@ -330,6 +330,7 @@
     "sendEmail": "Gửi Email",
     "copiedPhone": "Đã chép số ĐT!",
     "copiedEmail": "Đã chép Email!",
+    "copyBtn": "Sao chép",
     "education": "HỌC VẤN & CHỨNG CHỈ",
     "tools": "CÔNG CỤ",
     "present": "Hiện tại",
@@ -427,7 +428,7 @@
         "challenge": "Biến 1 chiếc áo khoác lông cừu nâu espresso chụp thực tế trên móc nhựa tại nhà (11 góc iPhone) thành chiến dịch Montréal Quiet-Luxury FW26 đồng bộ mà không để AI bịa khóa kéo hay méo ve áo.",
         "workflow": "Spec Study Độc Lập (Không Ủy Quyền): khóa 6 mỏ neo vật lý thật (lông cừu xoăn espresso, ve áo diễu chỉ 15 mm, nút sừng 4 lỗ, lót satin chéo nâu đồng, 0 khóa kéo) → khóa 1 gương mặt mẫu Montréal (Google Gemini / AI Studio / Midjourney / Photoshop) → phim 18s First→Last Frame (9:16 + 16:9, Rec.709, -14 LUFS + Prompt Kit Google Flow/VEO) → chế bản CMYK thật bằng Adobe Illustrator.",
         "deliverables": "Thanh kéo Trước/Sau ảnh gốc→Editorial, Lookbook 4:5 (studio, Old Montréal, dáng lưng, macro spec), 2 phim 18s (9:16 & 16:9), bảng 5 định dạng đa kênh, W3C tokens JSON & poster in 18\"×24\" 300 DPI CMYK .AI/PDF (bleed 0.125\", TAC 200%).",
-        "outcome": "Chứng minh năng lực giữ nguyên bản sản phẩm thật xuyên suốt từ chụp thực tế đến lookbook AI, đa kênh & chế bản in Québec qua cổng kiểm định Audit Gate v2.0."
+        "outcome": "Chứng minh năng lực giữ nguyên bản sản phẩm thật xuyên suốt từ chụp thực tế đến lookbook AI, đa kênh & chế bản in Québec đã kiểm định in ấn, phim & web."
       },
       "CaseStudyLXRStudio": {
         "challenge": "Giữ đồng đều ánh sáng editorial, bề mặt da thật và độ chuẩn màu ở công suất 150–200 SKU hàng hiệu/tuần xuyên nhiều studio.",
@@ -443,7 +444,7 @@
       },
       "DMGAerospaceRebrand2026": {
         "challenge": "Nhà máy gia công hàng không thật tại Montréal-Nord (Est. 1972 · 14 máy CNC, Airbus A220 & Bombardier) đang dùng song song 2 logo lệch chuẩn, web thiếu tương phản & chữ AS9100C cũ lệch badge AS9100D.",
-        "workflow": "Dự án Concept Độc Lập (Không Ủy Quyền): kiểm toán thương hiệu & tổng hợp 7 sách thiết kế kinh điển (Airey, Peters, Müller, Adams) → vẽ vector Evolution M6, 8 icon & 2 biểu đồ CNC/CMM (Illustrator), dàn trang song ngữ 12 cột (InDesign), Figma (AI-Assisted 14-Var Tokens & Web/Social Templates) + ảnh công nghiệp Google AI Studio.",
+        "workflow": "Dự án Concept Độc Lập (Không Ủy Quyền): kiểm toán thương hiệu & nguyên lý nhận diện B2B Thụy Sĩ (khắc laser 1 màu, lưới 1972, neo màu QA hàng không thật) → vẽ vector Evolution M6, 8 icon & 2 biểu đồ CNC/CMM (Illustrator), dàn trang song ngữ 12 cột (InDesign), Figma (AI-Assisted 14-Var Tokens & Web/Social Templates) + ảnh công nghiệp Google AI Studio.",
         "deliverables": "Bộ nhận diện vector Evolution M6 D·[Flight-M]·G, báo cáo năng lực PDF 10 trang FR/EN (bleed 0.125\" + script .jsx), banner 33\"×80\", LinkedIn carousel 4 slide, pitch deck 16:9 & file Figma sống.",
         "outcome": "Chứng minh trọn vẹn năng lực Graphic Design thuần B2B (nhận diện, typography lưới Thụy Sĩ, chế bản song ngữ OQLF, WCAG AA/AAA & bàn giao Figma) ngoài mảng F&B."
       },
@@ -493,6 +494,7 @@
       "Cinematic Motion": "Chuyển Động Điện Ảnh"
     },
     "fashion360Showcase": {
+      "studyBadge": "Spec Study Độc Lập",
       "subtitle": "Dự Án Mẫu Độc Lập (Unofficial Spec / Concept Study — Non-Commissioned): chứng minh khả năng giữ nguyên bản sản phẩm thật từ 11 góc chụp iPhone tại nhà của 1 áo khoác lông cừu espresso (đã xử lý bỏ nhãn trong cổ) → Lookbook AI đồng nhất gương mặt, 2 phim chiến dịch 18s (9:16 + 16:9 · Rec.709 · -14 LUFS) + Prompt Kit Google Flow/VEO, bộ 5 định dạng đa kênh và file in Illustrator 18\"×24\" CMYK thật.",
       "tags": [
         "Unofficial Spec Study · Non-Commissioned",
@@ -507,6 +509,7 @@
       "cardCategory": "Chiến Dịch Thời Trang Luxury 360° (Spec)"
     },
     "dmgShowcase": {
+      "studyBadge": "Concept Study Độc Lập",
       "subtitle": "Dự Án Concept Tái Định Vị Độc Lập (Không Ủy Quyền & Không Liên Kết với Usinage Mécanique D.M.G. Inc.): chuẩn hóa hình ảnh cho xưởng gia công hàng không 54 năm tại Montréal-Nord (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 chứng chỉ BAPS/QD) qua logotype đặt riêng Evolution M6 D·[Flight-M]·G, báo cáo năng lực song ngữ 10 trang lưới 12 cột, bộ ấn phẩm B2B đa định dạng & hệ thống Figma sống.",
       "tags": [
         "Concept Study Độc Lập · Non-Commissioned",
@@ -536,7 +539,7 @@
       "mapsCta": "Google Maps 4.9★ (127) ↗",
       "igCta": "Instagram @patisseriedzung ↗",
       "quoteCta": "Báo Giá Gói Website ↓",
-      "cvSystemsCta": "Xem SaaS Lương AI (CV) →",
+      "cvSystemsCta": "Xem Công Cụ Lương AI (CV) →",
       "cardCategory": "Website & UX/UI Trọn Gói"
     },
     "tymScreenShowcase": {
@@ -571,14 +574,14 @@
         "Trải Nghiệm Đa Giác Quan"
       ],
       "luxury": [
-        "Vẻ Đẹp Vượt Thời Gian",
-        "Định Nghĩa Sang Trọng",
-        "Di Sản Cổ Điển",
-        "Phong Cách Hiện Đại",
+        "Chi Tiết Da Studio",
+        "Key Visual Chiến Dịch",
+        "Lưu Trữ Túi Hàng Hiệu",
+        "Bố Cục Quảng Cáo",
         "Bộ Sưu Tập Boutique",
-        "Dấu Ấn Độc Bản",
-        "Phụ Kiện Cao Cấp",
-        "Nghệ Thuật Trình Bày"
+        "Chỉ Đạo Hình Ảnh",
+        "Sản Phẩm Chính Hãng",
+        "Ánh Sáng & Bề Mặt"
       ],
       "videography": [
         "Thước Phim Điện Ảnh",
@@ -612,7 +615,7 @@
         "clip-influencer-demo": "Clip Influencer / Review Món",
         "Animated_Curry_Maison_720p": "Clip Quảng Cáo Món 20s (Curry Maison)",
         "Pho_Soupe_720p": "Loop TV Mặt Tiền: Phở Bò",
-        "House Grill Vermicelli Chicken 4k": "Loop TV Mặt Tiền: Bún Thịt Nướng",
+        "House Grill Vermicelli Chicken 720p": "Loop TV Mặt Tiền: Bún Thịt Nướng",
         "real-tv-demo": "TV 55\" Thực Tế Tại Mặt Tiền",
         "lxr-mothers-day-contact-sheet-9x16": "LXR Mother's Day — Phim Contact Sheet 35mm (28s)",
         "a BTS for Mother day last year for lxrco montreal quebec": "Thước Phim Hậu Trường Chiến Dịch LXR",
@@ -628,7 +631,15 @@
         "atelier-du-nord-campaign-18s-9x16": "05 · Phim Chiến Dịch 18s Reels / TikTok (9:16 · Safe-Zone · -14 LUFS)",
         "atelier-du-nord-campaign-18s-16x9": "06 · Phim Chiến Dịch 18s Web Hero & Màn Hình (16:9 · Diptych · Rec.709)",
         "board_01_multiformat_5x_system": "07 · Bảng 1 SKU → 5 Định Dạng Sản Xuất (Safe-Zone, WCAG AAA & Bleed CMYK)",
-        "board_02_workflow_4step_pipeline": "08 · Quy Trình 4 Bước Anti-AI-Slop & Kiểm Soát Chi Tiết Thật",
+        "board_02_workflow_4step_pipeline": "08 · Quy Trình Sản Xuất 4 Bước & Kiểm Soát Chi Tiết Thật",
+        "lxr_bag_editorial_1": "LV Multicolore — Key Visual Tết Nguyên Đán",
+        "lxr_bag_editorial_2": "LV Multicolore — Poster Tradition Réinventée",
+        "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Menu Mùa Xuân — Chụp Thực Tế Tại Quán",
+        "2025_Nov_06_-_SHUSHUTO_202607251117": "Shushu Menu Mùa Xuân — Key Visual Chiến Dịch",
+        "2025 Nov 06 - SHUSHUTO Spring Menu Set0280": "Shushu Món Ăn & Đồ Uống — Set Đèn Studio",
+        "June_17_2023_-_SHUSHU_202607251244": "Shushu Gastronomy — Poster Ẩm Thực",
+        "I_want_to_2k_202512192022": "Lime Griffintown — Poster Món Đặc Trưng",
+        "Key_subject_nonnegotiable_2k_202512211347": "Lime Griffintown — Ghép Món Thật Bằng AI",
         "dmg-board-01-before-after-identity": "01 · Kiểm Toán, Logotype Evolution M6, Lưới Quang Học, Bảng Màu CMYK WCAG & 8 Icon Vector",
         "dmg-board-02-editorial-report-grid": "02 · Báo Cáo Năng Lực 10 Trang FR/EN, Lưới Thụy Sĩ 12 Cột & Biểu Đồ CNC/CMM",
         "dmg-board-03-b2b-collateral-system": "03 · Standee Hội Chợ 33\"×80\", LinkedIn Carousel 4:5 & Pitch Deck B2B 16:9",
@@ -711,7 +722,7 @@
       {
         "year": "2022–2026",
         "title": "$2.3M+ Ops & TYM Production",
-        "sub": "AI TVC · Web CRO · SaaS · PSPO I"
+        "sub": "AI TVC · Web CRO · AI Ops · PSPO I"
       }
     ],
     "photoStickerCaption": "ON-SET · LXR MONTRÉAL STUDIO",
@@ -797,6 +808,7 @@
       }
     ],
     "tiersTitle": "3 Gói Giải Pháp Rõ Ràng · Không Ép Phí Tháng",
+    "depositTerms": "ĐẶT CỌC 30% · 70% KHI BÀN GIAO",
     "tiers": [
       {
         "name": "Gói 1 · Starter",

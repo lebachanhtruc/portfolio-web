@@ -155,7 +155,7 @@
         {
           "value": "85%",
           "label": "Payroll Time Cut",
-          "sub": "From 4h+ manual POS CSV reconciliation to 30 min via AI SaaS build"
+          "sub": "From 4h+ manual POS CSV reconciliation to 30 min via AI internal tool"
         },
         {
           "value": "91.3%",
@@ -237,7 +237,7 @@
         "ctaDemo": "Launch Live Sandbox ↗",
         "ctaNotion": "Case Studies & K-Series Log ↗",
         "ctaLoom": "Video Walkthrough (Loom) ↗",
-        "demoHint": "Click \"Try Interactive Demo\" on login to explore 20 seeded staff, AI Rule Copilot & >9h anomaly flags.",
+        "demoHint": "Full architecture specs, 11 deterministic payroll rules, POS CSV reconciliation workflow & K-Series incident log documented in Notion.",
         "cards": [
           {
             "tag": "AI Guardrails",
@@ -330,6 +330,7 @@
     "sendEmail": "Send Email",
     "copiedPhone": "Phone copied!",
     "copiedEmail": "Email copied!",
+    "copyBtn": "Copy",
     "education": "EDUCATION & CERTS",
     "tools": "TOOLS",
     "present": "Present",
@@ -427,7 +428,7 @@
         "challenge": "Turn 1 unbranded dark espresso shearling jacket photographed on a plastic hanger at home (11 real iPhone angles) into a cohesive Montréal Quiet-Luxury FW26 campaign without AI hallucinating zippers or morphing lapel geometry.",
         "workflow": "Unofficial Spec / Concept Study (Non-Commissioned): 6 physical garment anchors locked (tight-curl espresso shearling, 15 mm parallel inset lapel top-stitch, 4-hole matte horn button, bronze diagonal-twill lining, zero zippers) → locked Montréal model identity (Google Gemini / AI Studio / Midjourney / Photoshop) → First→Last Frame 18s motion (9:16 + 16:9, Rec.709, -14 LUFS + Google Flow/VEO Prompt Kit) → native Adobe Illustrator CMYK prepress.",
         "deliverables": "Raw-to-Editorial Before/After slider, 4:5 identity-locked Lookbook (studio, Old Montréal twilight, silhouette, macro callout), dual-ratio 18s films (9:16 & 16:9), 5-format omnichannel spec sheet, W3C tokens JSON & 18\"×24\" 300 DPI CMYK .AI/PDF (0.125\" bleed, 200% TAC).",
-        "outcome": "Proves end-to-end commercial garment fidelity, multi-channel production resizing & Québec offset prepress discipline under Audit Gate v2.0."
+        "outcome": "Proves end-to-end commercial garment fidelity, multi-channel production resizing & Québec offset prepress discipline across print, motion & web preflight."
       },
       "CaseStudyLXRStudio": {
         "challenge": "Maintain editorial lighting, true leather grain & color accuracy at 150–200 luxury SKUs/week across multi-city studios.",
@@ -443,7 +444,7 @@
       },
       "DMGAerospaceRebrand2026": {
         "challenge": "Real Montréal-Nord aerospace manufacturer (Est. 1972 · 14 CNC, Airbus A220 & Bombardier) runs 2 conflicting legacy logos, low-contrast web nav, and stale AS9100C copy vs live AS9100D badge.",
-        "workflow": "Unofficial Concept Study (Non-Commissioned): brand audit & 7-book synthesis (Airey, Peters, Müller, Adams) → custom vector Evolution M6 logotype, 8 icons & 2 CNC/CMM charts (Illustrator), 12-col bilingual editorial (InDesign), Figma (AI-Assisted 14-Var Tokens & Web/Social Templates) + Google AI Studio industrial imagery.",
+        "workflow": "Unofficial Concept Study (Non-Commissioned): brand audit & Swiss corporate identity principles (1-color etchability, 1972 grid discipline, aerospace QA color anchoring) → custom vector Evolution M6 logotype, 8 icons & 2 CNC/CMM charts (Illustrator), 12-col bilingual editorial (InDesign), Figma (AI-Assisted 14-Var Tokens & Web/Social Templates) + Google AI Studio industrial imagery.",
         "deliverables": "Evolution M6 D·[Flight-M]·G vector identity kit, 10-page FR/EN Capabilities PDF (0.125\" bleed + .jsx setup), 33\"×80\" banner, 4-slide LinkedIn carousel, 16:9 OEM pitch deck & live Figma system.",
         "outcome": "Demonstrates end-to-end B2B Swiss corporate branding, OQLF bilingual editorial typography, WCAG AA/AAA governance & digital handoff outside F&B."
       },
@@ -493,6 +494,7 @@
       "Cinematic Motion": "Cinematic Motion"
     },
     "fashion360Showcase": {
+      "studyBadge": "Unofficial Spec Study",
       "subtitle": "Unofficial Spec / Concept Study (Non-Commissioned): proving end-to-end commercial product fidelity from 11 real iPhone home captures of a cropped espresso shearling jacket (inner tag cleanly unbranded) → locked-identity AI Lookbook, 18s dual-ratio films (9:16 + 16:9 · Rec.709 · -14 LUFS) + Google Flow/VEO Prompt Kit, 5 omnichannel production formats, and native Illustrator 18\"×24\" CMYK pre-press.",
       "tags": [
         "Unofficial Spec Study · Non-Commissioned",
@@ -507,6 +509,7 @@
       "cardCategory": "Luxury Outerwear 360° Spec Study"
     },
     "dmgShowcase": {
+      "studyBadge": "Unofficial Concept Study",
       "subtitle": "Unofficial Rebrand / Concept Study (Non-Commissioned & Not Affiliated with Usinage Mécanique D.M.G. Inc.): unifying a 54-year Montréal-Nord aerospace Speed Shop (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 BAPS/QD) through the bespoke Evolution M6 D·[Flight-M]·G logotype, a 10-page 12-column bilingual capabilities report, multi-format B2B print/social collateral, and a live Figma token & web redesign system.",
       "tags": [
         "Unofficial Concept Study · Non-Commissioned",
@@ -536,7 +539,7 @@
       "mapsCta": "Google Maps 4.9★ (127) ↗",
       "igCta": "Instagram @patisseriedzung ↗",
       "quoteCta": "Website Package Quote ↓",
-      "cvSystemsCta": "Inspect AI Payroll SaaS (CV) →",
+      "cvSystemsCta": "Inspect AI Payroll Tool (CV) →",
       "cardCategory": "Turnkey Web & UX/UI"
     },
     "tymScreenShowcase": {
@@ -571,14 +574,14 @@
         "Sensory Experience"
       ],
       "luxury": [
-        "Timeless Elegance",
-        "Luxury Redefined",
-        "Classic Heritage",
-        "Modern Chic",
+        "Studio Leather Detail",
+        "Editorial Key Visual",
+        "Archive Handbag Study",
+        "Campaign Composition",
         "Boutique Collection",
-        "Signature Style",
-        "Exclusive Accessory",
-        "Sartorial Excellence"
+        "Seasonal Art Direction",
+        "Authenticated Piece",
+        "Lighting & Texture Study"
       ],
       "videography": [
         "Cinematic Moments",
@@ -612,7 +615,7 @@
         "clip-influencer-demo": "Influencer / UGC Tasting Ad",
         "Animated_Curry_Maison_720p": "20s Dish Spotlight Reel (Curry Maison)",
         "Pho_Soupe_720p": "Storefront TV Loop: Phở Beef Soup",
-        "House Grill Vermicelli Chicken 4k": "Storefront TV Loop: Vietnamese Grill",
+        "House Grill Vermicelli Chicken 720p": "Storefront TV Loop: Vietnamese Grill",
         "real-tv-demo": "Live 55\" Storefront TV Signage",
         "lxr-mothers-day-contact-sheet-9x16": "LXR Mother's Day — 35mm Contact Sheet (28s)",
         "a BTS for Mother day last year for lxrco montreal quebec": "LXR Luxury Campaign Film",
@@ -628,7 +631,15 @@
         "atelier-du-nord-campaign-18s-9x16": "05 · 18s Reels / TikTok Campaign Film (9:16 · Safe-Zone · -14 LUFS)",
         "atelier-du-nord-campaign-18s-16x9": "06 · 18s Web Hero & Storefront Campaign Film (16:9 · Diptych · Rec.709)",
         "board_01_multiformat_5x_system": "07 · 1 SKU → 5 Production Formats Spec Sheet (Safe-Zones, WCAG AAA & CMYK Bleed)",
-        "board_02_workflow_4step_pipeline": "08 · 4-Step Anti-AI-Slop Production Pipeline & Physical Fidelity Audit",
+        "board_02_workflow_4step_pipeline": "08 · 4-Step Real-SKU Production Workflow & Physical Fidelity QA",
+        "lxr_bag_editorial_1": "LV Multicolore — Lunar New Year Key Visual",
+        "lxr_bag_editorial_2": "LV Multicolore — Tradition Réinventée Poster",
+        "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Spring Menu — On-Set Shoot",
+        "2025_Nov_06_-_SHUSHUTO_202607251117": "Shushu Spring Menu — Campaign Key Visual",
+        "2025 Nov 06 - SHUSHUTO Spring Menu Set0280": "Shushu Cocktail & Dish — Studio Lighting",
+        "June_17_2023_-_SHUSHU_202607251244": "Shushu Gastronomy — Editorial Poster",
+        "I_want_to_2k_202512192022": "Lime Griffintown — Signature Dish Poster",
+        "Key_subject_nonnegotiable_2k_202512211347": "Lime Griffintown — Real-Subject AI Composite",
         "dmg-board-01-before-after-identity": "01 · Brand Audit, Evolution M6 Logotype, Optical Grid, WCAG CMYK Palette & 8 Vector Icons",
         "dmg-board-02-editorial-report-grid": "02 · 10-Page Bilingual Capabilities Report, 12-Column Swiss Grid Overlay & CNC/CMM Charts",
         "dmg-board-03-b2b-collateral-system": "03 · 33\"×80\" Trade-Show Pull-Up Banner, LinkedIn 4:5 Carousel & 16:9 OEM Pitch Deck",
@@ -711,7 +722,7 @@
       {
         "year": "2022–2026",
         "title": "$2.3M+ Ops & TYM Production",
-        "sub": "AI TVC · Web CRO · SaaS · PSPO I"
+        "sub": "AI TVC · Web CRO · AI Ops · PSPO I"
       }
     ],
     "photoStickerCaption": "ON-SET · LXR MONTRÉAL STUDIO",
@@ -797,6 +808,7 @@
       }
     ],
     "tiersTitle": "3 Transparent Package Tiers · Zero Forced Retainers",
+    "depositTerms": "30% DEPOSIT · 70% ON DELIVERY",
     "tiers": [
       {
         "name": "Tier 1 · Starter",
