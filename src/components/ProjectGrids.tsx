@@ -144,7 +144,7 @@ function ProjectGroup({
   onOpenCvProfile?: () => void;
   onOpenQuote?: (targetId?: string, offset?: number) => void;
 }) {
-  const { t, translations } = useLanguage();
+  const { t, translations, language } = useLanguage();
 
   const getLocalizedCardTitle = (path: string) => {
     const cardTitlesObj = (translations as any)?.projects?.cardTitles;
@@ -392,7 +392,7 @@ function ProjectGroup({
                 key={i}
                 className={`tool-square-badge ${i === 0 ? 'accent-tool' : ''}`}
               >
-                {tool}
+                {language === 'fr' && tool === 'CMYK' ? 'CMJN' : tool}
               </span>
             ))}
           </div>
