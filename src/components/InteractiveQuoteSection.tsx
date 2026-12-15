@@ -990,7 +990,11 @@ export default function InteractiveQuoteSection({
   // Admin state: strictly locked unless unlocked in this browser session via valid passcode
   const [isAdminUnlocked, setIsAdminUnlocked] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    try {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    } catch {
+      return false;
+    }
   });
   const [adminPinInput, setAdminPinInput] = useState('');
   const [adminPinError, setAdminPinError] = useState(false);
@@ -998,10 +1002,13 @@ export default function InteractiveQuoteSection({
   const [saveQuoteError, setSaveQuoteError] = useState<string | null>(null);
   const [savedSelectionsMsgVisible, setSavedSelectionsMsgVisible] = useState(false);
   const [savedAdminQuotes, setSavedAdminQuotes] = useState<SavedAdminQuote[]>(() => {
-    if (typeof window === 'undefined' || sessionStorage.getItem(ADMIN_SESSION_KEY) !== '1') {
+    if (typeof window === 'undefined') {
       return [];
     }
     try {
+      if (sessionStorage.getItem(ADMIN_SESSION_KEY) !== '1') {
+        return [];
+      }
       const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
     } catch {

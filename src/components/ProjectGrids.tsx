@@ -657,7 +657,7 @@ function ProjectGroup({
                     <h4 className="card-title">{t('projects.slider.retouch')}</h4>
                     <p className="card-subtitle">{localizedCategory}</p>
                   </div>
-                  <div className="card-badge">{project.brand}</div>
+                  <div className="card-badge">{project.shortBrand || project.brand}</div>
                 </div>
               </div>
             </div>

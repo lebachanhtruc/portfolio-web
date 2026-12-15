@@ -2038,14 +2038,16 @@
 .card-info {
   padding: 0.85rem 1rem;
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 0.45rem 0.6rem;
   background: var(--bg-dark-2);
   border-top: 1px solid var(--line-dark);
 }
 
 .card-info-left {
+  flex: 1 1 155px;
   min-width: 0;
 }
 
@@ -2072,6 +2074,9 @@
   border-radius: 6px;
   background: var(--tym-gold-tint-dark);
   color: var(--tym-gold-light);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
