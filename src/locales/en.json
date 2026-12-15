@@ -4,7 +4,7 @@
     "agencyRole": "TYM PRODUCTION • CREATIVE & GROWTH STUDIO",
     "scrollCue": "SCROLL TO EXPLORE",
     "scrollAria": "Scroll down to Studio & Services",
-    "showreelCta": "Watch 46s Showreel",
+    "showreelCta": "Watch 46s Reel",
     "showreelBadge": "2026 REEL",
     "showreelTitle": "2026 Creative & AI Systems Showreel",
     "showreelSubtitle": "LXRandCo Luxury BTS · Culinary AI (+12% YoY) · 4K Digital Menus · 55\" TV Signage · Conversion Web & Print",
@@ -56,7 +56,7 @@
     "stickerRole": "TYM PRODUCTION · CREATIVE PORTFOLIO",
     "captionLine": "Left Saigon at 25 for Canada — nearly 10 years growing from Montréal printmaking and LXR luxury studio lead to TYM Production & AI systems.",
     "ctaWork": "Explore Selected Work ↓",
-    "ctaServices": "Services & Rate Card →",
+    "ctaServices": "Services & Rates →",
     "marquee": [
       "SGN (25) → CANADA",
       "TYM PRODUCTION",
@@ -68,7 +68,19 @@
     ],
     "displayTopAccent": "at 25",
     "displayBottomAccent": "Canada",
-    "stickerFlight": "✈ SGN → YUL · 2017–2026 · NEARLY 10 YRS"
+    "stickerFlight": "✈ SGN → YUL · 2017–2026 · NEARLY 10 YRS",
+    "navReel": "Reel",
+    "editorialKicker": "MONTRÉAL, QC · CREATIVE & AI VISUAL LEAD",
+    "editorialName": "Ba Chanh Truc Le",
+    "editorialSubtitle": "Luxury Direction, Brand Systems & AI Film",
+    "editorialSummary": "From Saigon at 25 to nearly 10 years in Montréal — pairing hands-on studio photography, CMYK print craft, and AI-directed production built to convert.",
+    "mosaicAria": "Featured flagship work",
+    "mosaic1Tag": "Fashion 360°",
+    "mosaic2Tag": "Brand Identity",
+    "mosaic3Tag": "Luxury Studio",
+    "mosaic1Alt": "Atelier du Nord FW26 luxury outerwear studio lookbook",
+    "mosaic2Alt": "Usinage Mécanique D.M.G. aerospace corporate brand identity system",
+    "mosaic3Alt": "LXRandCo Montréal luxury studio photography for Dior"
   },
   "about": {
     "modes": {
@@ -319,7 +331,8 @@
       ],
       "locationValue": "Longueuil / Montréal, QC · Canadian Citizen (Remote CA / Hybrid MTL)",
       "linkedinLabel": "LinkedIn ↗",
-      "githubLabel": "GitHub ↗"
+      "githubLabel": "GitHub ↗",
+      "inspectArchLabel": "Inspect architecture & QA details (4) ▾"
     },
     "techStack": "Tech Stack & Tools",
     "coreCompetencies": "Core Competencies",
@@ -370,35 +383,41 @@
   },
   "projects": {
     "tabs": {
-      "Luxury": "01 Luxury",
-      "Web": "02 Digital Systems",
-      "Culinary": "03 Culinary",
-      "Print": "04 Print",
+      "Luxury": "Luxury",
+      "Web": "Brand & Web",
+      "Culinary": "Culinary & AI",
+      "Print": "Print",
       "AI x Photography": "AI x Photography",
       "Videography": "AI Video & Motion",
       "Photography": "Photography",
-      "Pricing & Services": "Quote"
+      "Pricing & Services": "Rates",
+      "Featured": "Selected"
     },
     "chapters": {
       "Luxury": {
         "index": "01",
-        "title": "Luxury Studio & Brand Direction",
-        "subtitle": "In-camera studio lighting, editorial campaigns & remote North America QC for Dior, Céline, Gucci, LV & Hermès."
+        "title": "Luxury Studio & Art Direction",
+        "subtitle": "In-camera studio lighting, outerwear 360° campaigns, and 35mm vertical film for luxury houses."
       },
       "Web": {
         "index": "02",
-        "title": "Brand Identity, Editorial, Web & Digital Systems",
-        "subtitle": "Corporate B2B rebranding & 12-col Swiss editorial print (Illustrator, InDesign, Figma AI-Assisted Tokens), 0→1 multilingual websites & visual QA (non-coder · GA4/Clarity CRO, Law 25) + TYM Screen v2.0."
+        "title": "Brand Identity, Web & Digital Systems",
+        "subtitle": "Swiss B2B rebranding, 0→1 local brand ecosystems, AI-assisted Figma specs, and retail TV signage."
       },
       "Culinary": {
         "index": "03",
         "title": "AI Commercial TVCs, Culinary & 4K Motion",
-        "subtitle": "4 shipped 20s 9:16 Google Flow/VEO commercial TVCs (locked First-Frame → Last-Frame), on-site gastronomy shoots, 4K animated menus & storefront loops."
+        "subtitle": "Four shipped 9:16 Google Flow/VEO spots, on-site restaurant photography, and 4K menu motion."
       },
       "Print": {
         "index": "04",
         "title": "Commercial Print, Pre-Press & Signage",
-        "subtitle": "Montréal CMYK pre-press, bilingual FR/EN packaging, Pantone 101 C spot-color film separations, screen printing & decals."
+        "subtitle": "Montréal CMYK pre-press, OQLF bilingual packaging, Pantone film separations, and window vinyl."
+      },
+      "Featured": {
+        "index": "00",
+        "title": "Selected Work",
+        "subtitle": "Six flagship studies across luxury direction, B2B brand systems, AI commercial film, and Montréal print."
       }
     },
     "slider": {
@@ -611,7 +630,7 @@
         "tvc-xoi-ga-mam-nhi": "Caramelized Chicken · 20s TVC",
         "tvc-banh-bong-lan-trung-muoi": "Salted Egg Cake · 20s AI TVC",
         "tym-screen-player-preview": "TYM Screen v2.0 (TV v1.9.0) — 90° Vertical 9:16 Storefront TV Player",
-        "tvc-first-last-frame-pipeline": "Locked-Angle First-Frame → Last-Frame AI Video Pipeline (Google Flow / VEO)",
+        "tvc-first-last-frame-pipeline": "First→Last Frame AI Video Pipeline",
         "menu-dong-demo": "4K Animated Digital Menu Board",
         "clip-influencer-demo": "Influencer / UGC Tasting Ad",
         "Animated_Curry_Maison_720p": "20s Dish Spotlight Reel (Curry Maison)",
@@ -626,13 +645,13 @@
         "menu-tinh-demo": "Printed & TV Menu Front Layout",
         "menu-tinh-trong": "Printed & TV Menu Inside Layout",
         "decal-kinh-demo": "Storefront Window Decal Install",
-        "lookbook_02_montreal_twilight_4x5": "02 · Old Montréal Limestone Twilight — Locked Model Identity (4:5)",
-        "lookbook_03_studio_silhouette_4x5": "03 · Studio 3/4 Back-Turn Silhouette & Folded Collar Drape (4:5)",
-        "lookbook_04_macro_callout_4x5": "04 · Macro Material & Hardware Callout — 15 mm Lapel, Twill & Horn Button (4:5)",
-        "atelier-du-nord-campaign-18s-9x16": "05 · 18s Reels / TikTok Campaign Film (9:16 · Safe-Zone · -14 LUFS)",
-        "atelier-du-nord-campaign-18s-16x9": "06 · 18s Web Hero & Storefront Campaign Film (16:9 · Diptych · Rec.709)",
-        "board_01_multiformat_5x_system": "07 · 1 SKU → 5 Production Formats Spec Sheet (Safe-Zones, WCAG AAA & CMYK Bleed)",
-        "board_02_workflow_4step_pipeline": "08 · 4-Step Real-SKU Production Workflow & Physical Fidelity QA",
+        "lookbook_02_montreal_twilight_4x5": "02 · Old Montréal Twilight Lookbook",
+        "lookbook_03_studio_silhouette_4x5": "03 · 3/4 Back Silhouette & Collar Drape",
+        "lookbook_04_macro_callout_4x5": "04 · Material & Construction Anatomy",
+        "atelier-du-nord-campaign-18s-9x16": "05 · 18s Reels / TikTok Film (9:16)",
+        "atelier-du-nord-campaign-18s-16x9": "06 · 18s Web Hero Film (16:9)",
+        "board_01_multiformat_5x_system": "07 · 5-Format Omnichannel Spec Sheet",
+        "board_02_workflow_4step_pipeline": "08 · 4-Step Real-SKU Workflow",
         "lxr_bag_editorial_1": "LV Multicolore — Lunar New Year Key Visual",
         "lxr_bag_editorial_2": "LV Multicolore — Tradition Réinventée Poster",
         "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Spring Menu — On-Set Shoot",
@@ -641,21 +660,21 @@
         "June_17_2023_-_SHUSHU_202607251244": "Shushu Gastronomy — Editorial Poster",
         "I_want_to_2k_202512192022": "Lime Griffintown — Signature Dish Poster",
         "Key_subject_nonnegotiable_2k_202512211347": "Lime Griffintown — Real-Subject AI Composite",
-        "dmg-board-01-before-after-identity": "01 · Brand Audit, Evolution M6 Logotype, Optical Grid, CMYK 200% TAC & 8 Vector Icons",
-        "dmg-board-02-editorial-report-grid": "02 · 10-Page Press-Ready CMYK Report (0.125\" Bleed), True 12-Col Swiss Grid & CNC/CMM Charts",
-        "dmg-board-03-b2b-collateral-system": "03 · 33\"×80\" PDF/X-1a Pull-Up Banner, LinkedIn 4:5 Carousel & Bilingual 16:9 OEM Deck",
-        "dmg-board-04-figma-tokens-web-redesign": "04 · Live Figma Brand Tokens (14 Vars, 12 Components) & Before/After dmg-inc.ca Web Hero",
-        "patisserie-dzung-brand-system-2026": "Brand Identity Sheet (CMYK/Hex, Typography) & Live 4K TV / Holiday Posters",
+        "dmg-board-01-before-after-identity": "01 · Brand Audit & Evolution M6 Logotype",
+        "dmg-board-02-editorial-report-grid": "02 · 10-Page CMYK Capabilities Report",
+        "dmg-board-03-b2b-collateral-system": "03 · 33\"×80\" Banner, LinkedIn & OEM Deck",
+        "dmg-board-04-figma-tokens-web-redesign": "04 · Live Figma Tokens & Web Redesign",
+        "patisserie-dzung-brand-system-2026": "Brand System & Live 4K TV Posters",
         "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Components) & O2O QR",
         "patisserie-dzung-home": "Hero Cinema Video & 4-Language Switcher",
         "patisserie-dzung-menu": "41-Dish Interactive Menu & Allergens",
         "patisserie-dzung-catering": "Catering Inquiry & 1-Tap Order Flow",
         "patisserie-dzung-instagram": "Instagram Business (@patisseriedzung) — Social Grid & Reels",
-        "print-taydo-trifold-mockup": "6-Panel Tri-Fold Restaurant Menu Mockup (Montréal)",
-        "print-bilingual-packaging-prepress": "Bilingual FR/EN OTC Packaging (NPN) & Vector Voucher",
-        "print-pure-marketing-workbook": "21-Page Corporate Training Workbook (InDesign CMYK)",
-        "print-prepress-imposition-bistro": "12\"×18\" 8-Up Numbered Imposition & 4-Page Bistro Menu",
-        "print-serigraphy-pantone-separation": "Pantone 101 C + Black Film Separations & Textile Screen Printing (DEP)",
+        "print-taydo-trifold-mockup": "6-Panel Tri-Fold Menu (Montréal)",
+        "print-bilingual-packaging-prepress": "Bilingual FR/EN Packaging (NPN)",
+        "print-pure-marketing-workbook": "21-Page Corporate Workbook (InDesign)",
+        "print-prepress-imposition-bistro": "12\"×18\" 8-Up Imposition & Bistro Menu",
+        "print-serigraphy-pantone-separation": "Pantone 101 C Film Separation & Screen Print",
         "lxr-cny-dior-saddle": "Dior Saddle — Lunar New Year",
         "lxr-cny-lady-dior-wallet": "Lady Dior — Red & Gold",
         "lxr-cny-lv-murakami": "LV Multicolore — Studio Set",
@@ -664,10 +683,10 @@
         "lxr-hand-lv-damier-hermes": "LV Damier & Hermès Cuff",
         "lxr-hand-gucci-dionysus": "Gucci Dionysus — Hand Study",
         "lxr-hand-lv-graffiti": "LV Sprouse Graffiti — Study",
-        "tym-screen-v2-studio-obsidian": "TYM Screen v2.0 Studio (Obsidian) — Task-First Hub & Live 4K TV Spotlight",
-        "tym-screen-v2-daylight-mode": "Daylight Owner Mode — High-Contrast Counter Readability in Bright Venues",
-        "tym-screen-v2-playlists-ai-tvcs": "9:16 Playlist Manager (4 Shipped AI TVCs) & Instant Hover Tooltips",
-        "tym-screen-v2-promo-ai-qr": "Bilingual Gemini AI Promo & QR Composer with Real-Time TV Screen Preview"
+        "tym-screen-v2-studio-obsidian": "Obsidian Owner Studio & 4K TV Preview",
+        "tym-screen-v2-daylight-mode": "Daylight Mode for Bright Counters",
+        "tym-screen-v2-playlists-ai-tvcs": "9:16 Playlist Manager (4 AI TVCs)",
+        "tym-screen-v2-promo-ai-qr": "Bilingual Gemini AI Promo & QR Composer"
       }
     },
     "lightbox": {
@@ -680,7 +699,47 @@
     "swipeToExplore": "Swipe to explore",
     "expandCulinary": "Show 2 More Culinary & TV Campaigns +",
     "collapseCulinary": "Show Featured Culinary Only −",
-    "projectPrefix": "PROJECT"
+    "projectPrefix": "PROJECT",
+    "oneLiners": {
+      "AtelierDuNordFashion360": "1 home-captured jacket → identity-locked lookbook, 18s dual-ratio films, 5 formats & 18\"×24\" CMYK print.",
+      "DMGAerospaceRebrand2026": "Evolution M6 aerospace identity, 10-page CMYK bilingual report (0.125\" bleed, ≥302 PPI) & live Figma tokens.",
+      "CaseStudyLXRStudio": "150–200 authenticated luxury SKUs/week at Montréal HQ — promoted to North America Photo Lead in 14 months.",
+      "CaseStudyLXRLuxury": "In-camera packshots elevated to campaign key visuals + 28s 35mm Contact Sheet film (LXR · ROLL 05).",
+      "WebsiteDesignPatisserieDzung": "0→1 Franco-Saigon brand kit, 4K TV posters & 4-language storefront — 4.9★ Google (127 reviews) & 74.2% GA4 engagement.",
+      "TYMScreenRetailSignage": "AI-directed dual-portal TV signage (/studio & /admin) running live on 90° 4K storefront displays ($0/mo cloud baseline).",
+      "AICommercialTVCsGoogleFlow": "4 shipped 20s 9:16 bilingual spots via locked First→Last Frame (Google Flow/VEO) — live on Reels & 4K TVs.",
+      "CaseStudyShushuGastronomy": "On-site food photography & AI-lit campaign posters driving +12% YoY digital booked orders (~$2.3M/yr ops).",
+      "CaseStudyLimeGriffintown": "Signature dish photography & real-subject AI compositing for dine-in, Uber Eats, and seasonal ads.",
+      "CaseStudySeasonalFineDining": "Valentine, holiday, and fine-dining tasting visuals combining live restaurant shoots with generative lighting.",
+      "DigitalMenu4KAndCommercialAds": "4K animated in-store menu boards paired with 20s dish spotlights and 30s tasting Reels.",
+      "Project9AigeneratedVideoforpublicScreenTV": "Auto-looping 55\" storefront window TV motion engineered to pull foot traffic off the street.",
+      "CommercialPrintPrePressArchive": "Press-ready bilingual FR/EN packaging, 21-page InDesign workbook, 12\"×18\" imposition & Pantone 101 C films.",
+      "MenuDesignAndStorefrontBranding": "Tri-fold restaurant menus and custom cut-vinyl storefront glass decals designed and installed on-site."
+    },
+    "ui": {
+      "caseNotesOpen": "Case notes & specs ▾",
+      "caseNotesClose": "Hide notes & specs ▴",
+      "showMorePrefix": "+ Show",
+      "showMoreSuffix": "more",
+      "showLess": "Show fewer −",
+      "toolsLabel": "Craft & stack"
+    },
+    "pills": {
+      "AtelierDuNordFashion360": "FASHION 360° SPEC",
+      "CaseStudyLXRStudio": "LUXURY STUDIO",
+      "CaseStudyLXRLuxury": "EDITORIAL CAMPAIGN",
+      "AICommercialTVCsGoogleFlow": "AI COMMERCIAL TVC",
+      "CaseStudyShushuGastronomy": "CULINARY & AI",
+      "CaseStudyLimeGriffintown": "F&B BRAND VISUALS",
+      "CaseStudySeasonalFineDining": "SEASONAL CAMPAIGNS",
+      "DigitalMenu4KAndCommercialAds": "4K MOTION & REELS",
+      "Project9AigeneratedVideoforpublicScreenTV": "STOREFRONT TV LOOP",
+      "DMGAerospaceRebrand2026": "BRAND IDENTITY & EDITORIAL",
+      "WebsiteDesignPatisserieDzung": "BRAND SYSTEM & WEB 0→1",
+      "TYMScreenRetailSignage": "RETAIL TV SIGNAGE",
+      "CommercialPrintPrePressArchive": "PRE-PRESS & PANTONE",
+      "MenuDesignAndStorefrontBranding": "PRINT & VINYL"
+    }
   },
   "footer": {
     "eyebrow": "MONTRÉAL · CREATIVE DIRECTION, GROWTH WEB & AI SYSTEMS",
@@ -689,12 +748,12 @@
     "rateCard": "Rate Card"
   },
   "story": {
-    "eyebrow": "00 / ORIGIN STORY · SGN → YUL",
+    "eyebrow": "ORIGIN STORY · SAIGON → MONTRÉAL",
     "greeting": "Hi, I’m Truc Le.",
-    "headline": "Left Saigon at 25. Nearly 10 years building in Montréal.",
+    "headline": "Left Saigon at 25. Nearly 10 years crafting in Montréal.",
     "paragraphs": [
-      "Nearly a decade ago, at age 25, I left Saigon’s electric hustle with a Bachelor of Marketing in my suitcase to start fresh in Montréal. Here, I retrained from the ground up in Graphic Design & Printing (DEP Rosemont), separated Pantone plates by hand, and rose to North America Photography Lead for authenticated luxury houses at LXRandCo.",
-      "From luxury studios, I stepped into $2.3M+/yr frontline hospitality operations—learning every kitchen ticket, margin squeeze, and digital conversion firsthand. Today, through TYM Production, I fuse those nearly 10 years in Montréal—art direction, printmaking rigor, operational P&L, and AI systems (Google Flow/VEO, Gemini, Antigravity)—into brands, films, and websites built to look unmistakable and convert."
+      "At 25, I left Saigon with a Marketing degree to start fresh in Montréal — retraining from the ground up in Graphic Design & Printing (DEP Rosemont), separating Pantone plates by hand, and rising to North America Photography Lead at LXRandCo.",
+      "From luxury studios to $2.3M+/yr frontline hospitality operations, I learned how visual craft drives real revenue. Today, I combine hands-on Adobe production with AI-directed systems (Google Flow/VEO, Gemini, Antigravity) to deliver work built to stand out and perform."
     ],
     "boardingPass": {
       "label": "JOURNEY & STUDIO PASS",
@@ -727,7 +786,7 @@
         "sub": "AI TVC · Web CRO · AI Ops · PSPO I"
       }
     ],
-    "photoStickerCaption": "ON-SET · LXR MONTRÉAL STUDIO",
+    "photoStickerCaption": "On-set · LXRandCo Montréal Luxury Studio",
     "storyCtaServices": "Explore Services & Rates ↓",
     "storyCtaCv": "Read Full Profile & CV →"
   },
@@ -838,9 +897,9 @@
     "ctaDirect": "Send Direct Email / SMS"
   },
   "outro": {
-    "eyebrow": "AVAILABLE FOR PROJECTS · MONTRÉAL & REMOTE",
-    "headline": "Let’s build visual work that lasts—and performs.",
-    "reelBtn": "▶ Watch 46s Showreel",
+    "eyebrow": "MONTRÉAL & REMOTE · OPEN TO IN-HOUSE & STUDIO ROLES",
+    "headline": "Let’s build visual work that lasts — and performs.",
+    "reelBtn": "▶ 46s Showreel",
     "directLabel": "DIRECT CONTACT"
   }
 }

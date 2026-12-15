@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { scrollToElementById } from '../utils/scroll';
 
 const NOTION_CASE_URL =
   'https://lime-payroll-case-study.notion.site/Technical-Case-Studies-AI-Operations-Product-Portfolio-322c07b9eb0b80718cc7e5499a014d9f';
@@ -98,17 +97,13 @@ export default function AboutSection({
 
   const story = (translations as any)?.story || {};
   const about = (translations as any)?.about || {};
-  const agencyModes = about.modes || {};
   const builder = about.builder;
-  const proofStats: { value: string; label: string }[] = Array.isArray(agencyModes.proofStats)
-    ? agencyModes.proofStats
-    : [];
   const milestones: { year: string; title: string; sub: string }[] = Array.isArray(story.milestones)
     ? story.milestones
     : [];
   const paragraphs: string[] = Array.isArray(story.paragraphs) ? story.paragraphs : [];
-  const bp = story.boardingPass || {};
   const showreelChapters = ((translations as any)?.hero?.showreelChapters || []) as string[];
+  const inspectArchLabel = builder?.inspectArchLabel || 'Inspect architecture & QA details (4) ▾';
 
   return (
     <section
@@ -116,172 +111,101 @@ export default function AboutSection({
       className="about-editorial-section surface-grid-cream"
     >
       <div className="container">
-        {/* Top Mode Bar: Origin Story / Studio vs Full Profile & CV */}
-        <div className="about-mode-header">
-          <span className="cream-eyebrow">
-            {profileMode === 'agency'
-              ? story.eyebrow || '00 / ORIGIN STORY · SGN → YUL'
-              : t('about.modes.badgeCv')}
-          </span>
-
-          <div className="profile-mode-pills" role="tablist" aria-label="Portfolio mode">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={profileMode === 'agency'}
-              className="profile-mode-btn"
-              onClick={() => onProfileModeChange('agency')}
-            >
-              {t('about.modes.agency')}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={profileMode === 'cv'}
-              className="profile-mode-btn"
-              onClick={() => onProfileModeChange('cv')}
-            >
-              {t('about.modes.cv')}
-            </button>
-          </div>
-        </div>
-
-        {/* ============================================================
-            MODE 1: SAIGON AT 25 -> ~10 YEARS IN MONTRÉAL STORY SPREAD
-            ============================================================ */}
         {profileMode === 'agency' ? (
-          <>
-            <div className="story-spread-grid">
-              {/* Left Narrative Column */}
-              <div>
-                <p className="story-greeting">{story.greeting || 'Hi, I’m Truc Le.'}</p>
-                <h2 className="story-headline">
-                  {story.headline || 'Left Saigon at 25. Nearly 10 years building in Montréal.'}
-                </h2>
+          /* ============================================================
+             MODE 1: DISTILLED ORIGIN STORY (PLACED AFTER SELECTED WORK)
+             ============================================================ */
+          <div className="story-spread-grid">
+            <div>
+              <span className="cream-eyebrow">
+                {story.eyebrow || 'ORIGIN STORY · SAIGON → MONTRÉAL'}
+              </span>
+              <p className="story-greeting">{story.greeting || 'Hi, I’m Truc Le.'}</p>
+              <h2 className="story-headline">
+                {story.headline || 'Left Saigon at 25. Nearly 10 years crafting in Montréal.'}
+              </h2>
 
-                <div className="story-body">
-                  {paragraphs.map((text, idx) => (
-                    <p key={idx}>{text}</p>
-                  ))}
-                </div>
-
-                {milestones.length > 0 && (
-                  <div className="story-milestones" aria-label="Career milestones">
-                    {milestones.map((m, idx) => (
-                      <div key={idx} className="story-milestone-card">
-                        <span className="milestone-year">{m.year}</span>
-                        <span className="milestone-title">{m.title}</span>
-                        <span className="milestone-sub">{m.sub}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div className="story-actions">
-                  {onOpenQuote ? (
-                    <button
-                      type="button"
-                      className="studio-btn-primary"
-                      onClick={() => void scrollToElementById('section-Services', 16)}
-                    >
-                      {story.storyCtaServices || 'Explore Services & Rates ↓'}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="studio-btn-primary"
-                      onClick={() => void scrollToElementById('section-Luxury', 16)}
-                    >
-                      {t('hero.ctaWork') || 'Explore Selected Work ↓'}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    className="studio-btn-cream-outline"
-                    onClick={() => onProfileModeChange('cv')}
-                  >
-                    {story.storyCtaCv || 'Read Full Profile & CV →'}
-                  </button>
-                </div>
+              <div className="story-body">
+                {paragraphs.map((text, idx) => (
+                  <p key={idx}>{text}</p>
+                ))}
               </div>
 
-              {/* Right Visual Column: Die-Cut Vermilion Photo + SGN->YUL Boarding Pass */}
-              <div className="story-visual-col">
-                <figure
-                  className="diecut-photo-frame"
-                  data-impeccable-ignore="hard-offset-shadow"
-                >
-                  <div className="diecut-photo-inner">
-                    <img
-                      src="/Media/posters/studio-bts-lxr-montreal.jpg"
-                      alt="LXRandCo Montréal luxury fashion studio shoot — Dior & Prada editorial by Ba Chanh Truc Le"
-                      width={1080}
-                      height={810}
-                      loading="lazy"
-                      decoding="async"
-                      className="diecut-photo-img"
-                    />
-                    <span className="diecut-photo-badge">
-                      {story.photoStickerCaption || 'ON-SET · LXR MONTRÉAL STUDIO'}
-                    </span>
-                  </div>
-                </figure>
-
-                <div className="boarding-pass-card" aria-label="Saigon to Montréal journey">
-                  <div className="boarding-pass-top">
-                    <span>{bp.label || 'JOURNEY & STUDIO PASS'}</span>
-                    <span>2017 — 2026</span>
-                  </div>
-
-                  <div className="boarding-pass-route">
-                    <div className="bp-airport">
-                      <span className="bp-code">{bp.fromCode || 'SGN'}</span>
-                      <span className="bp-sub">{bp.fromSub || 'SAIGON · AGE 25'}</span>
+              {milestones.length > 0 && (
+                <div className="story-arc-strip" aria-label="Career arc">
+                  {milestones.map((m, idx) => (
+                    <div key={idx} className="story-arc-item">
+                      <span className="story-arc-year tabular-nums">{m.year}</span>
+                      <span className="story-arc-title">{m.title}</span>
+                      <span className="story-arc-sub">{m.sub}</span>
                     </div>
-
-                    <div className="bp-flight-line" aria-hidden="true">
-                      <span>—</span>
-                      <span>✈</span>
-                      <span>—</span>
-                    </div>
-
-                    <div className="bp-airport align-right">
-                      <span className="bp-code">{bp.toCode || 'YUL'}</span>
-                      <span className="bp-sub">{bp.toSub || 'MONTRÉAL · ~10 YRS'}</span>
-                    </div>
-                  </div>
-
-                  <div className="boarding-pass-footer">
-                    <span>{bp.coords || '10.8231° N → 45.5017° N'}</span>
-                    <span className="boarding-pass-stamp">
-                      {bp.stamp || 'CREATIVE & AI VISUAL LEAD'}
-                    </span>
-                  </div>
+                  ))}
                 </div>
+              )}
+
+              <div className="story-actions">
+                <button
+                  type="button"
+                  className="studio-btn-dark"
+                  onClick={() => {
+                    onProfileModeChange('cv');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  {story.storyCtaCv || 'Read Full Profile & CV →'}
+                </button>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="studio-btn-cream-outline"
+                >
+                  {builder?.linkedinLabel || 'LinkedIn ↗'}
+                </a>
               </div>
             </div>
 
-            {/* Verified 4-Metric Proof Strip */}
-            {proofStats.length > 0 && (
-              <div className="story-proof-bar" aria-label="Verified results">
-                {proofStats.map((stat, idx) => (
-                  <div key={idx} className="proof-stat-box">
-                    <span className="proof-stat-val tabular-nums">{stat.value}</span>
-                    <span className="proof-stat-label">{stat.label}</span>
-                  </div>
-                ))}
+            {/* Right Column: Clean Borderless Real Studio Photo (Zero Die-Cut / Boarding Pass Clutter) */}
+            <figure className="story-photo-figure">
+              <div className="story-photo-frame">
+                <img
+                  src="/Media/posters/studio-bts-lxr-montreal.jpg"
+                  alt="LXRandCo Montréal luxury fashion studio shoot — Dior & Prada editorial by Ba Chanh Truc Le"
+                  width={1080}
+                  height={810}
+                  loading="lazy"
+                  decoding="async"
+                  className="story-photo-img"
+                />
               </div>
-            )}
-          </>
+              <figcaption className="story-photo-caption">
+                {story.photoStickerCaption || 'On-set · LXRandCo Montréal Luxury Studio'}
+              </figcaption>
+            </figure>
+          </div>
         ) : (
           /* ============================================================
-             MODE 2: FULL PROFILE & CV (PRESERVING 100% OF VERIFIED DATA)
+             MODE 2: SCANNABLE FULL PROFILE & CV (PROGRESSIVE DISCLOSURE)
              ============================================================ */
           builder && (
-            <div className="builder-cv-layout">
+            <div className="cv-dossier-wrap" id="cv-dossier">
+              <div className="cv-top-bar">
+                <span className="cream-eyebrow">{t('about.modes.badgeCv')}</span>
+                <button
+                  type="button"
+                  className="studio-btn-dark"
+                  onClick={() => {
+                    onProfileModeChange('agency');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  {t('about.modes.ctaSwitchAgency')}
+                </button>
+              </div>
+
               <div className="builder-hero-grid">
                 <div>
-                  <h2 className="builder-headline">{builder.headline}</h2>
+                  <h1 className="builder-headline">{builder.headline}</h1>
                   <p className="builder-lead">{builder.lead}</p>
 
                   <div className="builder-honesty-note">
@@ -290,18 +214,11 @@ export default function AboutSection({
                   </div>
 
                   <div className="builder-hero-actions">
-                    <button
-                      type="button"
-                      className="studio-btn-dark"
-                      onClick={() => onProfileModeChange('agency')}
-                    >
-                      {t('about.modes.ctaSwitchAgency')}
-                    </button>
                     {onOpenQuote && (
                       <button
                         type="button"
                         className="studio-btn-primary"
-                        onClick={() => onOpenQuote('section-Pricing & Services', 16)}
+                        onClick={() => onOpenQuote('section-Pricing & Services', 64)}
                       >
                         {t('about.modes.ctaViewQuote')}
                       </button>
@@ -338,201 +255,141 @@ export default function AboutSection({
                 </div>
               </div>
 
-              {/* Flagship Architecture Spotlights */}
+              {/* Flagship Architecture Spotlights (Progressive Disclosure via <details>) */}
               <div className="builder-flagship-stack">
                 {builder.growthSpotlight && (
                   <article className="builder-flagship-card">
-                    <header>
-                      <div className="builder-flagship-title-wrap">
-                        <span className="builder-flagship-badge">
-                          {builder.growthSpotlight.badge}
-                        </span>
-                        <h3>{builder.growthSpotlight.title}</h3>
-                        <span className="builder-flagship-period">
-                          {builder.growthSpotlight.period}
-                        </span>
-                      </div>
-                      <p className="builder-flagship-summary">
-                        {builder.growthSpotlight.summary}
-                      </p>
-                    </header>
+                    <div className="builder-flagship-head">
+                      <span className="builder-flagship-badge">{builder.growthSpotlight.badge}</span>
+                      <span className="builder-flagship-period">{builder.growthSpotlight.period}</span>
+                    </div>
+                    <h3>{builder.growthSpotlight.title}</h3>
+                    <p className="builder-flagship-summary">{builder.growthSpotlight.summary}</p>
 
-                    <div className="builder-arch-grid">
-                      {(builder.growthSpotlight.cards || []).map(
-                        (card: { tag: string; title: string; desc: string }, idx: number) => (
-                          <article key={idx} className="builder-arch-card">
-                            <span className="builder-arch-tag">{card.tag}</span>
-                            <h4>{card.title}</h4>
-                            <p>{card.desc}</p>
-                          </article>
-                        )
+                    <div className="builder-flagship-actions">
+                      <a href={PATISSERIE_LIVE_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-primary">
+                        {builder.growthSpotlight.ctaLive}
+                      </a>
+                      {builder.growthSpotlight.ctaFigma && (
+                        <a href={PATISSERIE_FIGMA_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-secondary">
+                          {builder.growthSpotlight.ctaFigma}
+                        </a>
                       )}
+                      {builder.growthSpotlight.ctaMaps && (
+                        <a href={PATISSERIE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-secondary">
+                          {builder.growthSpotlight.ctaMaps}
+                        </a>
+                      )}
+                      {builder.growthSpotlight.ctaIg && (
+                        <a href={PATISSERIE_IG_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-secondary">
+                          {builder.growthSpotlight.ctaIg}
+                        </a>
+                      )}
+                      <a href={PATISSERIE_QR_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-secondary">
+                        {builder.growthSpotlight.ctaQr}
+                      </a>
+                      <a href={PATISSERIE_REPO_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-secondary">
+                        {builder.growthSpotlight.ctaRepo}
+                      </a>
                     </div>
 
-                    <footer>
-                      <div className="builder-flagship-actions">
-                        <a
-                          href={PATISSERIE_LIVE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-primary"
-                        >
-                          {builder.growthSpotlight.ctaLive}
-                        </a>
-                        {builder.growthSpotlight.ctaFigma && (
-                          <a
-                            href={PATISSERIE_FIGMA_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="agency-btn-secondary"
-                          >
-                            {builder.growthSpotlight.ctaFigma}
-                          </a>
+                    <details className="cv-details-disclosure">
+                      <summary className="cv-details-summary">{inspectArchLabel}</summary>
+                      <div className="builder-arch-grid">
+                        {(builder.growthSpotlight.cards || []).map(
+                          (card: { tag: string; title: string; desc: string }, idx: number) => (
+                            <article key={idx} className="builder-arch-card">
+                              <span className="builder-arch-tag">{card.tag}</span>
+                              <h4>{card.title}</h4>
+                              <p>{card.desc}</p>
+                            </article>
+                          )
                         )}
-                        {builder.growthSpotlight.ctaMaps && (
-                          <a
-                            href={PATISSERIE_MAPS_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="agency-btn-secondary"
-                          >
-                            {builder.growthSpotlight.ctaMaps}
-                          </a>
-                        )}
-                        {builder.growthSpotlight.ctaIg && (
-                          <a
-                            href={PATISSERIE_IG_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="agency-btn-secondary"
-                          >
-                            {builder.growthSpotlight.ctaIg}
-                          </a>
-                        )}
-                        <a
-                          href={PATISSERIE_QR_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-secondary"
-                        >
-                          {builder.growthSpotlight.ctaQr}
-                        </a>
-                        <a
-                          href={PATISSERIE_REPO_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-secondary"
-                        >
-                          {builder.growthSpotlight.ctaRepo}
-                        </a>
                       </div>
                       <p className="builder-demo-hint">{builder.growthSpotlight.demoHint}</p>
-                    </footer>
+                    </details>
                   </article>
                 )}
 
                 {builder.tymScreenSpotlight && (
                   <article className="builder-flagship-card">
-                    <header>
-                      <div className="builder-flagship-title-wrap">
-                        <span className="builder-flagship-badge">
-                          {builder.tymScreenSpotlight.badge}
-                        </span>
-                        <h3>{builder.tymScreenSpotlight.title}</h3>
-                        <span className="builder-flagship-period">
-                          {builder.tymScreenSpotlight.period}
-                        </span>
-                      </div>
-                      <p className="builder-flagship-summary">
-                        {builder.tymScreenSpotlight.summary}
-                      </p>
-                    </header>
+                    <div className="builder-flagship-head">
+                      <span className="builder-flagship-badge">{builder.tymScreenSpotlight.badge}</span>
+                      <span className="builder-flagship-period">{builder.tymScreenSpotlight.period}</span>
+                    </div>
+                    <h3>{builder.tymScreenSpotlight.title}</h3>
+                    <p className="builder-flagship-summary">{builder.tymScreenSpotlight.summary}</p>
 
-                    <div className="builder-arch-grid">
-                      {(builder.tymScreenSpotlight.cards || []).map(
-                        (card: { tag: string; title: string; desc: string }, idx: number) => (
-                          <article key={idx} className="builder-arch-card">
-                            <span className="builder-arch-tag">{card.tag}</span>
-                            <h4>{card.title}</h4>
-                            <p>{card.desc}</p>
-                          </article>
-                        )
-                      )}
+                    <div className="builder-flagship-actions">
+                      <a href={TYM_SCREEN_LIVE_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-primary">
+                        {builder.tymScreenSpotlight.ctaLive}
+                      </a>
+                      <a href={TYM_SCREEN_REPO_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-secondary">
+                        {builder.tymScreenSpotlight.ctaRepo}
+                      </a>
                     </div>
 
-                    <footer>
-                      <div className="builder-flagship-actions">
-                        <a
-                          href={TYM_SCREEN_LIVE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-primary"
-                        >
-                          {builder.tymScreenSpotlight.ctaLive}
-                        </a>
-                        <a
-                          href={TYM_SCREEN_REPO_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-secondary"
-                        >
-                          {builder.tymScreenSpotlight.ctaRepo}
-                        </a>
+                    <details className="cv-details-disclosure">
+                      <summary className="cv-details-summary">{inspectArchLabel}</summary>
+                      <div className="builder-arch-grid">
+                        {(builder.tymScreenSpotlight.cards || []).map(
+                          (card: { tag: string; title: string; desc: string }, idx: number) => (
+                            <article key={idx} className="builder-arch-card">
+                              <span className="builder-arch-tag">{card.tag}</span>
+                              <h4>{card.title}</h4>
+                              <p>{card.desc}</p>
+                            </article>
+                          )
+                        )}
                       </div>
                       <p className="builder-demo-hint">{builder.tymScreenSpotlight.demoHint}</p>
-                    </footer>
+                    </details>
                   </article>
                 )}
 
                 {builder.spotlight && (
                   <article className="builder-flagship-card">
-                    <header>
-                      <div className="builder-flagship-title-wrap">
-                        <span className="builder-flagship-badge">{builder.spotlight.badge}</span>
-                        <h3>{builder.spotlight.title}</h3>
-                        <span className="builder-flagship-period">{builder.spotlight.period}</span>
-                      </div>
-                      <p className="builder-flagship-summary">{builder.spotlight.summary}</p>
-                    </header>
+                    <div className="builder-flagship-head">
+                      <span className="builder-flagship-badge">{builder.spotlight.badge}</span>
+                      <span className="builder-flagship-period">{builder.spotlight.period}</span>
+                    </div>
+                    <h3>{builder.spotlight.title}</h3>
+                    <p className="builder-flagship-summary">{builder.spotlight.summary}</p>
 
-                    <div className="builder-arch-grid">
-                      {(builder.spotlight.cards || []).map(
-                        (card: { tag: string; title: string; desc: string }, idx: number) => (
-                          <article key={idx} className="builder-arch-card">
-                            <span className="builder-arch-tag">{card.tag}</span>
-                            <h4>{card.title}</h4>
-                            <p>{card.desc}</p>
-                          </article>
-                        )
-                      )}
+                    <div className="builder-flagship-actions">
+                      <a href={NOTION_CASE_URL} target="_blank" rel="noopener noreferrer" className="agency-btn-primary">
+                        {builder.spotlight.ctaNotion}
+                      </a>
                     </div>
 
-                    <footer>
-                      <div className="builder-flagship-actions">
-                        <a
-                          href={NOTION_CASE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="agency-btn-primary"
-                        >
-                          {builder.spotlight.ctaNotion}
-                        </a>
+                    <details className="cv-details-disclosure">
+                      <summary className="cv-details-summary">{inspectArchLabel}</summary>
+                      <div className="builder-arch-grid">
+                        {(builder.spotlight.cards || []).map(
+                          (card: { tag: string; title: string; desc: string }, idx: number) => (
+                            <article key={idx} className="builder-arch-card">
+                              <span className="builder-arch-tag">{card.tag}</span>
+                              <h4>{card.title}</h4>
+                              <p>{card.desc}</p>
+                            </article>
+                          )
+                        )}
                       </div>
                       <p className="builder-demo-hint">{builder.spotlight.demoHint}</p>
-                    </footer>
+                    </details>
                   </article>
                 )}
               </div>
 
               {/* 3-Column Capabilities Matrix */}
               <div>
-                <h3 className="builder-section-heading">{builder.capabilitiesTitle}</h3>
+                <h2 className="builder-section-heading">{builder.capabilitiesTitle}</h2>
                 <div className="builder-cap-grid">
                   {(builder.capabilityCols || []).map(
                     (col: { badge: string; title: string; items: string[] }, idx: number) => (
                       <article key={idx} className="builder-cap-card">
                         <span className="builder-cap-badge">{col.badge}</span>
-                        <h4>{col.title}</h4>
+                        <h3>{col.title}</h3>
                         <ul className="builder-cap-list">
                           {col.items.map((item, i) => (
                             <li key={i}>{item}</li>
@@ -547,7 +404,7 @@ export default function AboutSection({
               {/* Experience Timeline + Contact / Education / Languages */}
               <div className="builder-dossier-grid">
                 <div>
-                  <h3 className="section-title">{t('about.experience')}</h3>
+                  <h2 className="section-title">{t('about.experience')}</h2>
                   <div className="timeline">
                     {[
                       { start: '12/2019', end: t('about.present'), org: 'TYM Production', key: 't1' },
@@ -558,13 +415,12 @@ export default function AboutSection({
                       { start: '08/2015', end: '03/2017', org: 'SaKos LLC · ARCHCAFÉ', key: 't6' }
                     ].map((entry) => (
                       <div key={entry.key} className="timeline-item">
-                        <div className="timeline-node" aria-hidden="true" />
                         <div className="timeline-year">
                           <span>{entry.start}</span>
                           <span>{entry.end}</span>
                         </div>
                         <div className="timeline-content">
-                          <h4>{entry.org}</h4>
+                          <h3>{entry.org}</h3>
                           <p className="role">{t(`about.timeline.${entry.key}.role`)}</p>
                           <p className="desc">{t(`about.timeline.${entry.key}.desc`)}</p>
                         </div>
@@ -575,26 +431,18 @@ export default function AboutSection({
 
                 <div className="builder-meta-col" id="cv-contact-section">
                   <div className="builder-meta-card">
-                    <h3 className="section-title">{t('about.contact')}</h3>
+                    <h2 className="section-title">{t('about.contact')}</h2>
                     <ul className="contact-list">
                       <li>{builder.locationValue}</li>
                       <li>
                         <a href="tel:+14389857846">+1 (438) 985-7846</a>
-                        <button
-                          type="button"
-                          className="builder-inline-chip"
-                          onClick={handleCopyPhone}
-                        >
+                        <button type="button" className="builder-inline-chip" onClick={handleCopyPhone}>
                           {copiedPhone ? t('about.copiedPhone') : t('about.copyBtn')}
                         </button>
                       </li>
                       <li>
                         <a href="mailto:lebachanhtruc@gmail.com">lebachanhtruc@gmail.com</a>
-                        <button
-                          type="button"
-                          className="builder-inline-chip"
-                          onClick={handleCopyEmail}
-                        >
+                        <button type="button" className="builder-inline-chip" onClick={handleCopyEmail}>
                           {copiedEmail ? t('about.copiedEmail') : t('about.copyBtn')}
                         </button>
                       </li>
@@ -611,13 +459,13 @@ export default function AboutSection({
                   </div>
 
                   <div className="builder-meta-card">
-                    <h3 className="section-title">{t('about.education')}</h3>
+                    <h2 className="section-title">{t('about.education')}</h2>
                     <ul className="builder-edu-list">
                       {(builder.educationItems || []).map(
                         (edu: { title: string; org: string; date: string }, idx: number) => (
                           <li key={idx} className="builder-edu-item">
                             <div className="builder-edu-top">
-                              <h4>{edu.title}</h4>
+                              <h3>{edu.title}</h3>
                               <span className="builder-edu-date">{edu.date}</span>
                             </div>
                             <p>{edu.org}</p>
@@ -628,7 +476,7 @@ export default function AboutSection({
                   </div>
 
                   <div className="builder-meta-card">
-                    <h3 className="section-title">{t('about.languages')}</h3>
+                    <h2 className="section-title">{t('about.languages')}</h2>
                     <ul className="hobby-list">
                       <li>{t('about.proficiencies.vi')}</li>
                       <li>{t('about.proficiencies.en')}</li>
@@ -642,7 +490,7 @@ export default function AboutSection({
         )}
       </div>
 
-      {/* Native <dialog closedby="any"> 46s Showreel Modal */}
+      {/* Native <dialog closedby="any"> 46s Showreel Modal (Available in Both Modes) */}
       <dialog
         ref={showreelDialogRef}
         {...({ closedby: 'any' } as any)}

@@ -1,22 +1,34 @@
-import { useEffect, useState } from 'react'
-import './App.css'
-import './quote.css'
-import CustomCursor from './components/CustomCursor'
-import HeroSection from './components/HeroSection'
-import AboutSection from './components/AboutSection'
-import ProjectGrids from './components/ProjectGrids'
-import ServicesSection from './components/ServicesSection'
-import InteractiveQuoteSection from './components/InteractiveQuoteSection'
-import Footer from './components/Footer'
-import LanguageSwitcher from './components/LanguageSwitcher'
-import { LanguageProvider } from './contexts/LanguageContext'
-import { decodeQuoteToken, isShortQuoteId, type StoredQuotePayload } from './utils/quoteToken'
-import { scrollToElementById } from './utils/scroll'
+import { useEffect, useState } from 'react';
+import './App.css';
+import './quote.css';
+import CustomCursor from './components/CustomCursor';
+import HeroSection, { SiteHeader, type WorkTabId } from './components/HeroSection';
+import AboutSection from './components/AboutSection';
+import ProjectGrids from './components/ProjectGrids';
+import ServicesSection from './components/ServicesSection';
+import InteractiveQuoteSection from './components/InteractiveQuoteSection';
+import Footer from './components/Footer';
+import LanguageSwitcher from './components/LanguageSwitcher';
+import { LanguageProvider } from './contexts/LanguageContext';
+import { decodeQuoteToken, isShortQuoteId, type StoredQuotePayload } from './utils/quoteToken';
+import { scrollToElementById } from './utils/scroll';
 
 export interface RemoteQuoteState {
   status: 'idle' | 'loading' | 'ready' | 'not_found' | 'error';
   shortId: string | null;
   data?: StoredQuotePayload;
+}
+
+function resolveTabFromHash(hash: string): WorkTabId | null {
+  if (!hash || hash.length < 2) return null;
+  const raw = decodeURIComponent(hash.slice(1));
+  if (raw === 'section-Luxury' || raw === 'section-Photography') return 'Luxury';
+  if (raw === 'section-Web') return 'Web';
+  if (raw === 'section-Culinary' || raw === 'section-Videography' || raw === 'section-AI x Photography') {
+    return 'Culinary';
+  }
+  if (raw === 'section-Print') return 'Print';
+  return null;
 }
 
 function App() {
@@ -93,6 +105,7 @@ function App() {
   );
 
   const decodedInitialHash = decodeURIComponent(initialHash || '');
+  // Commit 833c35e Pricing Lock: Hidden on default /, unlocked ONLY via explicit query/hash/token
   const isServicesQuoteMode = Boolean(
     isDedicatedClientQuote ||
       isAdminEntry ||
@@ -105,6 +118,9 @@ function App() {
   );
 
   const [profileMode, setProfileMode] = useState<'agency' | 'cv'>(initialMode);
+  const [activeWorkTab, setActiveWorkTab] = useState<WorkTabId>(
+    () => resolveTabFromHash(initialHash) || 'Featured'
+  );
   const [isShowreelOpen, setIsShowreelOpen] = useState(false);
   const [isQuoteExpanded, setIsQuoteExpanded] = useState<boolean>(() =>
     Boolean(
@@ -120,49 +136,77 @@ function App() {
   useEffect(() => {
     const hash = window.location.hash;
     if (hash && hash.length >= 2) {
+      const hashTab = resolveTabFromHash(hash);
+      if (hashTab) {
+        setActiveWorkTab(hashTab);
+        const timer = window.setTimeout(() => {
+          void scrollToElementById('portfolio-work', 64, true);
+        }, 70);
+        return () => window.clearTimeout(timer);
+      }
+
       const rawTargetId = decodeURIComponent(hash.slice(1));
-      const legacyTargetMap: Record<string, string> = {
-        'section-Videography': 'section-Culinary',
-        'section-AI x Photography': 'section-Culinary',
-        'section-Photography': 'section-Luxury'
-      };
-      const targetId = legacyTargetMap[rawTargetId] || rawTargetId;
       const timer = window.setTimeout(() => {
         void scrollToElementById(
-          targetId,
-          targetId === 'section-Pricing & Services' ? 0 : undefined,
+          rawTargetId,
+          rawTargetId === 'section-Pricing & Services' ? 64 : 80,
           true
         );
-      }, 60);
+      }, 70);
       return () => window.clearTimeout(timer);
     }
+
     if (isAdminEntry && !isDedicatedClientQuote) {
       const timer = window.setTimeout(() => {
-        void scrollToElementById('section-Pricing & Services', 0, true);
-      }, 60);
+        void scrollToElementById('section-Pricing & Services', 64, true);
+      }, 70);
       return () => window.clearTimeout(timer);
     }
+
     if ((modeParam === 'quote' || modeParam === 'services') && !isDedicatedClientQuote) {
       const targetId = modeParam === 'quote' ? 'section-Pricing & Services' : 'section-Services';
       const timer = window.setTimeout(() => {
-        void scrollToElementById(targetId, 0, true);
+        void scrollToElementById(targetId, 64, true);
       }, 80);
       return () => window.clearTimeout(timer);
     }
   }, [isAdminEntry, isDedicatedClientQuote, modeParam]);
 
   const scrollToPortfolio = () => {
-    void scrollToElementById('section-Luxury');
+    if (profileMode !== 'agency') {
+      setProfileMode('agency');
+      window.setTimeout(() => {
+        void scrollToElementById('portfolio-work', 64);
+      }, 80);
+      return;
+    }
+    void scrollToElementById('portfolio-work', 64);
+  };
+
+  const navigateHome = () => {
+    if (profileMode !== 'agency') {
+      setProfileMode('agency');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToStory = () => {
+    if (profileMode !== 'agency') {
+      setProfileMode('agency');
+      window.setTimeout(() => {
+        void scrollToElementById('about-studio', 64);
+      }, 80);
+      return;
+    }
+    void scrollToElementById('about-studio', 64);
   };
 
   const openCvProfile = () => {
     setProfileMode('cv');
-    window.setTimeout(() => {
-      void scrollToElementById('about-studio', 0);
-    }, 60);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openInteractiveQuote = (targetId = 'section-Pricing & Services', offset = 16) => {
+  const openInteractiveQuote = (targetId = 'section-Pricing & Services', offset = 64) => {
     if (profileMode !== 'agency') {
       setProfileMode('agency');
     }
@@ -172,21 +216,38 @@ function App() {
     }, 90);
   };
 
-  const navigateToPillar = (targetId: string) => {
+  const jumpToProject = (projectId: string, tab: WorkTabId) => {
     if (profileMode !== 'agency') {
       setProfileMode('agency');
-      window.setTimeout(() => {
-        void scrollToElementById(targetId, 16);
-      }, 90);
-      return;
     }
-    void scrollToElementById(targetId, 16);
+    setActiveWorkTab(tab);
+    window.setTimeout(() => {
+      void scrollToElementById(`project-${projectId}`, 124);
+    }, 70);
   };
 
   return (
     <LanguageProvider>
       <div className="app-container">
         <CustomCursor />
+
+        <SiteHeader
+          profileMode={profileMode}
+          onSelectHome={navigateHome}
+          onNavigateWork={scrollToPortfolio}
+          onNavigateStory={navigateToStory}
+          onOpenCvProfile={openCvProfile}
+          onOpenShowreel={() => setIsShowreelOpen(true)}
+          onOpenServices={
+            isServicesQuoteMode ? () => openInteractiveQuote('section-Services', 64) : undefined
+          }
+          onOpenQuote={
+            isServicesQuoteMode
+              ? () => openInteractiveQuote('section-Pricing & Services', 64)
+              : undefined
+          }
+        />
+
         <main>
           {isDedicatedClientQuote && (
             <div className="surface-grid-dark quote-vault-wrapper">
@@ -199,16 +260,26 @@ function App() {
             </div>
           )}
 
-          <HeroSection
-            onNavigatePillar={navigateToPillar}
-            onOpenShowreel={() => setIsShowreelOpen(true)}
-            onOpenCvProfile={openCvProfile}
-            onOpenQuote={
-              isServicesQuoteMode
-                ? () => openInteractiveQuote('section-Pricing & Services', 16)
-                : undefined
-            }
-          />
+          {profileMode === 'agency' && (
+            <>
+              <HeroSection
+                onJumpToProject={jumpToProject}
+                onOpenShowreel={() => setIsShowreelOpen(true)}
+                onOpenServices={
+                  isServicesQuoteMode
+                    ? () => openInteractiveQuote('section-Services', 64)
+                    : undefined
+                }
+              />
+
+              <ProjectGrids
+                activeTab={activeWorkTab}
+                onTabChange={setActiveWorkTab}
+                onOpenCvProfile={openCvProfile}
+                onOpenQuote={isServicesQuoteMode ? openInteractiveQuote : undefined}
+              />
+            </>
+          )}
 
           <AboutSection
             profileMode={profileMode}
@@ -218,14 +289,8 @@ function App() {
             onCloseShowreel={() => setIsShowreelOpen(false)}
           />
 
-          {profileMode === 'agency' && (
-            <>
-              <ProjectGrids
-                onOpenCvProfile={openCvProfile}
-                onOpenQuote={isServicesQuoteMode ? openInteractiveQuote : undefined}
-              />
-              {isServicesQuoteMode && <ServicesSection onOpenQuote={openInteractiveQuote} />}
-            </>
+          {profileMode === 'agency' && isServicesQuoteMode && (
+            <ServicesSection onOpenQuote={openInteractiveQuote} />
           )}
 
           {isServicesQuoteMode && !isDedicatedClientQuote && profileMode === 'agency' && (
@@ -242,7 +307,7 @@ function App() {
             onOpenCvProfile={openCvProfile}
             onOpenQuote={
               isServicesQuoteMode
-                ? () => openInteractiveQuote('section-Pricing & Services', 16)
+                ? () => openInteractiveQuote('section-Pricing & Services', 64)
                 : undefined
             }
             onOpenShowreel={() => setIsShowreelOpen(true)}
@@ -253,14 +318,14 @@ function App() {
           showQuoteButton={isServicesQuoteMode && (profileMode === 'agency' || isDedicatedClientQuote)}
           onOpenQuote={
             isServicesQuoteMode
-              ? () => openInteractiveQuote('section-Pricing & Services', 16)
+              ? () => openInteractiveQuote('section-Pricing & Services', 64)
               : undefined
           }
-          backToTopTargetId={profileMode === 'agency' ? 'portfolio-nav-dock' : 'about-studio'}
+          backToTopTargetId="top"
         />
       </div>
     </LanguageProvider>
-  )
+  );
 }
 
-export default App
+export default App;

@@ -28,18 +28,16 @@ export default function Footer({
   };
 
   return (
-    <footer
-      id="contact-section"
-      className="footer-masterpiece surface-grid-dark no-print"
-    >
+    <footer id="contact-section" className="footer-masterpiece no-print">
       <div className="container">
         <div className="footer-outro-center">
-          <div className="footer-monogram-badge" aria-hidden="true">
-            <img src="/favicon.svg" alt="" width={72} height={72} className="footer-logo-img" />
+          <div className="footer-brand-row">
+            <img src="/favicon.svg" alt="" width={36} height={36} className="footer-logo-img" />
+            <span className="footer-editorial-eyebrow">
+              {outro.eyebrow || t('footer.eyebrow')}
+            </span>
           </div>
-          <span className="footer-editorial-eyebrow">
-            {outro.eyebrow || t('footer.eyebrow')}
-          </span>
+
           <h2 className="footer-editorial-headline">
             {outro.headline || t('footer.headline')}
           </h2>
@@ -50,7 +48,7 @@ export default function Footer({
               onClick={handleCopyEmail}
               className="studio-btn-primary"
             >
-              {copiedEmail ? t('about.copiedEmail') : t('about.sendEmail')}
+              {copiedEmail ? t('about.copiedEmail') : `${t('about.sendEmail')} · lebachanhtruc@gmail.com`}
             </a>
             <a
               href="sms:+14389857846"
@@ -72,11 +70,8 @@ export default function Footer({
         </div>
 
         <div className="footer-contact-strip">
-          <p className="footer-editorial-copy">
-            {t('footer.copy')} · SGN → YUL
-          </p>
+          <p className="footer-editorial-copy">{t('footer.copy')}</p>
           <nav className="footer-editorial-links" aria-label="Footer navigation">
-            <a href="mailto:lebachanhtruc@gmail.com">lebachanhtruc@gmail.com</a>
             <a
               href="https://www.linkedin.com/in/lebachanhtruc/"
               target="_blank"

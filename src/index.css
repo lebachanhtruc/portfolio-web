@@ -1,28 +1,28 @@
 :root {
-  /* Official TYM Production Logo Surfaces (favicon.svg) */
+  /* Official TYM Production Matte Editorial Surfaces */
   --bg-dark: #111110;
-  --bg-dark-2: #181816;
-  --bg-dark-3: #22211e;
-  --bg-cream: #f2efe9;
-  --bg-cream-card: #faf8f4;
-  --bg-cream-2: #e7e2d8;
+  --bg-dark-2: #171715;
+  --bg-dark-3: #20201d;
+  --bg-cream: #f5f2ec;
+  --bg-cream-card: #fbf9f5;
+  --bg-cream-2: #ebe6dc;
 
   /* Typography Ink Tokens (WCAG AA/AAA Verified) */
-  --ink-light: #f2efe9;
-  --ink-light-muted: #bdb8ae;
-  --ink-light-dim: #a5a096;
+  --ink-light: #f4f1ea;
+  --ink-light-muted: #bcb7ac;
+  --ink-light-dim: #9c978d;
   --ink-dark: #111110;
-  --ink-dark-muted: #47443e;
-  --ink-dark-dim: #666159;
+  --ink-dark-muted: #45423c;
+  --ink-dark-dim: #615c53;
 
   /* Official TYM Swiss Amber Gold (#FFE3A3 -> #EBB03E -> #D9921F) */
   --tym-gold-light: #ffe3a3;
   --tym-gold: #ebb03e;
   --tym-gold-hover: #f3c15c;
   --tym-gold-deep: #d9921f;
-  --tym-gold-ink: #8a5607; /* 5.7:1 WCAG AA on #F2EFE9 warm paper */
-  --tym-gold-tint-dark: rgba(235, 176, 62, 0.14);
-  --tym-gold-tint-light: rgba(217, 146, 31, 0.12);
+  --tym-gold-ink: #8a5607; /* 5.7:1 WCAG AA on #F5F2EC warm paper */
+  --tym-gold-tint-dark: rgba(235, 176, 62, 0.12);
+  --tym-gold-tint-light: rgba(217, 146, 31, 0.1);
 
   /* Semantic Accent Aliases */
   --vermilion: var(--tym-gold);
@@ -32,19 +32,15 @@
   --vermilion-tint-dark: var(--tym-gold-tint-dark);
   --vermilion-tint-light: var(--tym-gold-tint-light);
 
-  /* Structural Lines & Graph Grid */
-  --line-dark: rgba(242, 239, 233, 0.12);
-  --line-dark-strong: rgba(242, 239, 233, 0.24);
-  --line-cream: rgba(17, 17, 16, 0.12);
-  --line-cream-strong: rgba(17, 17, 16, 0.26);
-  --grid-dark: rgba(242, 239, 233, 0.045);
-  --grid-cream: rgba(17, 17, 16, 0.065);
-  --grid-size: 36px;
+  /* Structural Hairlines */
+  --line-dark: rgba(244, 241, 234, 0.1);
+  --line-dark-strong: rgba(244, 241, 234, 0.2);
+  --line-cream: rgba(17, 17, 16, 0.1);
+  --line-cream-strong: rgba(17, 17, 16, 0.22);
 
-  /* Typography Families (100% Native Vietnamese Diacritics) */
+  /* Editorial Typography Families (2 Contrasting Voices, Zero Developer Monospace) */
   --font-display: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-primary: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: 'Newsreader', Georgia, serif;
 
   /* Legacy Var Bridges for Quote Engine */
@@ -52,7 +48,7 @@
   --text-primary: var(--ink-light);
   --text-secondary: var(--ink-light-muted);
   --accent-color: var(--tym-gold);
-  --glass-bg: rgba(24, 24, 22, 0.88);
+  --glass-bg: rgba(23, 23, 21, 0.92);
   --glass-border: var(--line-dark);
 }
 
@@ -66,8 +62,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  scroll-padding-top: 76px;
+  scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
   background-color: var(--bg-dark);
 }
 
@@ -79,7 +75,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
   overflow-wrap: break-word;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 img,
@@ -124,7 +120,7 @@ h6 {
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -134,30 +130,20 @@ p {
 
 .container {
   width: 100%;
-  max-width: 1360px;
+  max-width: 1320px;
   margin-inline: auto;
   padding-inline: clamp(18px, 4vw, 48px);
 }
 
-/* Technical Graph Paper Surface Utilities */
+/* Clean Matte Editorial Surfaces (Zero Graph-Paper Wireframe Noise) */
 .surface-grid-dark {
   background-color: var(--bg-dark);
   color: var(--ink-light);
-  background-image:
-    linear-gradient(to right, var(--grid-dark) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-dark) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-  background-position: center top;
 }
 
 .surface-grid-cream {
   background-color: var(--bg-cream);
   color: var(--ink-dark);
-  background-image:
-    linear-gradient(to right, var(--grid-cream) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-cream) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-  background-position: center top;
 }
 
 .tabular-nums {

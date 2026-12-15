@@ -4,7 +4,8 @@ import BeforeAfterSlider from './BeforeAfterSlider';
 import ViewportVideo from './ViewportVideo';
 import { useLanguage } from '../contexts/LanguageContext';
 import { encodeMediaPath } from '../utils/media';
-import { scrollToElement, scrollToElementById } from '../utils/scroll';
+import { scrollToElementById } from '../utils/scroll';
+import type { WorkTabId } from './HeroSection';
 
 export interface GalleryItem {
   kind: 'pair' | 'image' | 'video';
@@ -22,78 +23,102 @@ interface CaseMeta {
   pill: string;
   tools: string[];
   swatches: string[];
+  previewLimit?: number;
 }
+
+const FEATURED_PROJECT_IDS = [
+  'AtelierDuNordFashion360',
+  'DMGAerospaceRebrand2026',
+  'CaseStudyLXRStudio',
+  'WebsiteDesignPatisserieDzung',
+  'AICommercialTVCsGoogleFlow',
+  'CommercialPrintPrePressArchive'
+];
 
 const CASE_STUDY_META: Record<string, CaseMeta> = {
   AtelierDuNordFashion360: {
     pill: 'FASHION 360° SPEC',
     tools: ['Ai', 'Ps', 'Veo', 'CMYK'],
-    swatches: ['#111110', '#3B3128', '#C9A46A', '#F2EFE9']
+    swatches: ['#111110', '#3B3128', '#C9A46A', '#F2EFE9'],
+    previewLimit: 4
   },
   CaseStudyLXRStudio: {
     pill: 'LUXURY STUDIO',
     tools: ['Lr', 'Ps', 'Studio', 'QC'],
-    swatches: ['#111110', '#C4281C', '#D8B56C', '#F2EFE9']
+    swatches: ['#111110', '#C4281C', '#D8B56C', '#F2EFE9'],
+    previewLimit: 4
   },
   CaseStudyLXRLuxury: {
     pill: 'EDITORIAL CAMPAIGN',
     tools: ['Ps', 'Lr', 'Pr', 'MJ'],
-    swatches: ['#191817', '#A46A3C', '#E6DEC8', '#EBB03E']
+    swatches: ['#191817', '#A46A3C', '#E6DEC8', '#EBB03E'],
+    previewLimit: 4
   },
   AICommercialTVCsGoogleFlow: {
     pill: 'AI COMMERCIAL TVC',
     tools: ['Veo', 'Flow', 'Ps', 'Pr'],
-    swatches: ['#1A120E', '#EBB03E', '#F3C969', '#F4F1EA']
+    swatches: ['#1A120E', '#EBB03E', '#F3C969', '#F4F1EA'],
+    previewLimit: 4
   },
   CaseStudyShushuGastronomy: {
     pill: 'CULINARY & AI',
     tools: ['Lr', 'Ps', 'MJ', 'Studio'],
-    swatches: ['#181615', '#D64F2A', '#E2B46E', '#F4EFE6']
+    swatches: ['#181615', '#D64F2A', '#E2B46E', '#F4EFE6'],
+    previewLimit: 4
   },
   CaseStudyLimeGriffintown: {
     pill: 'F&B BRAND VISUALS',
     tools: ['Lr', 'Ps', 'MJ', 'Uber'],
-    swatches: ['#1A241E', '#96B852', '#D96432', '#F3EDE2']
+    swatches: ['#1A241E', '#96B852', '#D96432', '#F3EDE2'],
+    previewLimit: 4
   },
   CaseStudySeasonalFineDining: {
     pill: 'SEASONAL CAMPAIGNS',
     tools: ['Lr', 'Ps', 'MJ'],
-    swatches: ['#1C1416', '#9E2A2B', '#DFB775', '#F6F1E9']
+    swatches: ['#1C1416', '#9E2A2B', '#DFB775', '#F6F1E9'],
+    previewLimit: 4
   },
   DigitalMenu4KAndCommercialAds: {
     pill: '4K MOTION & REELS',
     tools: ['Pr', 'Ps', '4K', '9:16'],
-    swatches: ['#111110', '#EBB03E', '#F2C14E', '#F2EFE9']
+    swatches: ['#111110', '#EBB03E', '#F2C14E', '#F2EFE9'],
+    previewLimit: 3
   },
   Project9AigeneratedVideoforpublicScreenTV: {
     pill: 'STOREFRONT TV LOOP',
     tools: ['Pr', 'Veo', '55"', 'TV'],
-    swatches: ['#161615', '#D9921F', '#D9A14A', '#F4F1EA']
+    swatches: ['#161615', '#D9921F', '#D9A14A', '#F4F1EA'],
+    previewLimit: 3
   },
   DMGAerospaceRebrand2026: {
     pill: 'BRAND IDENTITY & EDITORIAL',
     tools: ['Ai', 'Id', 'Fg', 'CMYK'],
-    swatches: ['#0E1116', '#C83219', '#1D4ED8', '#F4F5F7']
+    swatches: ['#0E1116', '#C83219', '#1D4ED8', '#F4F5F7'],
+    previewLimit: 2
   },
   WebsiteDesignPatisserieDzung: {
     pill: 'BRAND SYSTEM & WEB 0→1',
     tools: ['Ai', 'Id', 'Fg', 'GA4'],
-    swatches: ['#143D2B', '#FCF8F0', '#E8A838', '#B93524']
+    swatches: ['#143D2B', '#FCF8F0', '#E8A838', '#B93524'],
+    previewLimit: 2
   },
   TYMScreenRetailSignage: {
     pill: 'RETAIL TV SIGNAGE',
     tools: ['Gemini', 'TV 9:16', 'QR', 'QA'],
-    swatches: ['#111110', '#EBB03E', '#38BDF8', '#F2EFE9']
+    swatches: ['#111110', '#EBB03E', '#38BDF8', '#F2EFE9'],
+    previewLimit: 2
   },
   CommercialPrintPrePressArchive: {
     pill: 'PRE-PRESS & PANTONE',
     tools: ['Ai', 'Id', 'CMYK', '101 C'],
-    swatches: ['#1A1A19', '#F7EA48', '#D9921F', '#F2EFE9']
+    swatches: ['#1A1A19', '#F7EA48', '#D9921F', '#F2EFE9'],
+    previewLimit: 2
   },
   MenuDesignAndStorefrontBranding: {
     pill: 'PRINT & VINYL',
     tools: ['Ai', 'Id', 'Ps', 'CMYK'],
-    swatches: ['#181817', '#D9921F', '#E9DFCF', '#3B3732']
+    swatches: ['#181817', '#D9921F', '#E9DFCF', '#3B3732'],
+    previewLimit: 2
   }
 };
 
@@ -136,15 +161,20 @@ function ProjectGroup({
   caseNumber,
   onOpenLightbox,
   onOpenCvProfile,
-  onOpenQuote
+  onOpenQuote,
+  onSwitchTabAndScroll
 }: {
   project: any;
   caseNumber: string;
   onOpenLightbox: (items: GalleryItem[], startIndex: number) => void;
   onOpenCvProfile?: () => void;
   onOpenQuote?: (targetId?: string, offset?: number) => void;
+  onSwitchTabAndScroll?: (tab: WorkTabId, targetId: string) => void;
 }) {
   const { t, translations, language } = useLanguage();
+  const [showAllMedia, setShowAllMedia] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const notesPanelId = useId();
 
   const getLocalizedCardTitle = (path: string) => {
     const cardTitlesObj = (translations as any)?.projects?.cardTitles;
@@ -181,18 +211,10 @@ function ProjectGroup({
   const isPlatformShowcase = Boolean(project.platformShowcase);
   const isBrandShowcase = Boolean(project.brandShowcase);
   const isFashion360Showcase = Boolean(project.fashion360Showcase);
-  const showcaseData = isWebsiteShowcase
-    ? (translations as any)?.projects?.websiteShowcase
-    : null;
-  const platformShowcaseData = isPlatformShowcase
-    ? (translations as any)?.projects?.tymScreenShowcase
-    : null;
-  const brandShowcaseData = isBrandShowcase
-    ? (translations as any)?.projects?.dmgShowcase
-    : null;
-  const fashion360Data = isFashion360Showcase
-    ? (translations as any)?.projects?.fashion360Showcase
-    : null;
+  const showcaseData = isWebsiteShowcase ? (translations as any)?.projects?.websiteShowcase : null;
+  const platformShowcaseData = isPlatformShowcase ? (translations as any)?.projects?.tymScreenShowcase : null;
+  const brandShowcaseData = isBrandShowcase ? (translations as any)?.projects?.dmgShowcase : null;
+  const fashion360Data = isFashion360Showcase ? (translations as any)?.projects?.fashion360Showcase : null;
   const caseBrief = (translations as any)?.projects?.caseBriefs?.[project.id] as
     | { challenge: string; workflow: string; deliverables: string; outcome: string }
     | undefined;
@@ -202,6 +224,16 @@ function ProjectGroup({
     deliverables: '03 / DELIVERABLES',
     outcome: '04 / OUTCOME'
   }) as { challenge: string; workflow: string; deliverables: string; outcome: string };
+
+  const uiCopy = ((translations as any)?.projects?.ui || {}) as {
+    caseNotesOpen?: string;
+    caseNotesClose?: string;
+    showMorePrefix?: string;
+    showMoreSuffix?: string;
+    showLess?: string;
+    toolsLabel?: string;
+  };
+
   const localizedCategory = isFashion360Showcase
     ? t('projects.fashion360Showcase.cardCategory')
     : isBrandShowcase
@@ -216,29 +248,37 @@ function ProjectGroup({
     project.id === 'AtelierDuNordFashion360'
       ? t('projects.slider.impactFashion360')
       : project.id === 'DMGAerospaceRebrand2026'
-      ? t('projects.slider.impactDmgRebrand')
-      : project.id === 'AICommercialTVCsGoogleFlow'
-      ? t('projects.slider.impactAiTvcs')
-      : project.id === 'CaseStudyLimeGriffintown' || project.id === 'CaseStudyShushuGastronomy'
-        ? t('projects.slider.impactCulinary')
-        : project.id === 'CaseStudyLXRLuxury'
-          ? t('projects.slider.impactLuxury')
-          : project.id === 'CaseStudySeasonalFineDining'
-            ? t('projects.slider.impactCampaign')
-            : project.id === 'MenuDesignAndStorefrontBranding'
-              ? t('projects.slider.impactPrint')
-              : project.id === 'CommercialPrintPrePressArchive'
-                ? t('projects.slider.impactPrintShop')
-                : project.id === 'CaseStudyLXRStudio'
-                  ? t('projects.slider.impactLuxuryStudio')
-                  : undefined;
+        ? t('projects.slider.impactDmgRebrand')
+        : project.id === 'AICommercialTVCsGoogleFlow'
+          ? t('projects.slider.impactAiTvcs')
+          : project.id === 'CaseStudyLimeGriffintown' || project.id === 'CaseStudyShushuGastronomy'
+            ? t('projects.slider.impactCulinary')
+            : project.id === 'CaseStudyLXRLuxury'
+              ? t('projects.slider.impactLuxury')
+              : project.id === 'CaseStudySeasonalFineDining'
+                ? t('projects.slider.impactCampaign')
+                : project.id === 'MenuDesignAndStorefrontBranding'
+                  ? t('projects.slider.impactPrint')
+                  : project.id === 'CommercialPrintPrePressArchive'
+                    ? t('projects.slider.impactPrintShop')
+                    : project.id === 'CaseStudyLXRStudio'
+                      ? t('projects.slider.impactLuxuryStudio')
+                      : undefined;
+
+  const oneLineSummary =
+    (translations as any)?.projects?.oneLiners?.[project.id] ||
+    groupImpactBadge ||
+    caseBrief?.outcome ||
+    '';
 
   const meta: CaseMeta = CASE_STUDY_META[project.id] || {
     pill: project.category.toUpperCase(),
     tools: ['Ps', 'Ai'],
-    swatches: ['#111110', '#EBB03E', '#F2EFE9']
+    swatches: ['#111110', '#EBB03E', '#F2EFE9'],
+    previewLimit: 4
   };
 
+  // Build complete Lightbox gallery (always includes ALL frames regardless of collapsed preview!)
   const galleryItems: GalleryItem[] = [
     ...(project.pairs || []).map((pair: any) => ({
       kind: 'pair' as const,
@@ -283,11 +323,34 @@ function ProjectGroup({
     }))
   ];
 
-  const pairCount = project.pairs?.length || 0;
-  const standaloneCount = project.standalone?.length || 0;
-  const motionPairCount = project.motionPair?.length || 0;
-  const itemCount = pairCount + (project.standalone?.length || 0);
+  const allPairs: any[] = project.pairs || [];
+  const allStandalone: string[] = project.standalone || [];
+  const motionPair: string[] = project.motionPair || [];
+  const systemBoards: string[] = project.systemBoards || [];
 
+  const previewLimit = meta.previewLimit ?? 4;
+  // Special curated preview split for Shushu (2 pairs + 2 standalone = 4 balanced items)
+  const visiblePairs =
+    !showAllMedia && project.id === 'CaseStudyShushuGastronomy'
+      ? allPairs.slice(0, 2)
+      : !showAllMedia
+        ? allPairs.slice(0, previewLimit)
+        : allPairs;
+
+  const remainingSlots = Math.max(0, previewLimit - visiblePairs.length);
+  const visibleStandalone = !showAllMedia ? allStandalone.slice(0, remainingSlots) : allStandalone;
+  const visibleMotionPair = showAllMedia ? motionPair : [];
+  const visibleSystemBoards = showAllMedia ? systemBoards : [];
+
+  const totalAssets = allPairs.length + allStandalone.length + motionPair.length + systemBoards.length;
+  const shownAssets =
+    visiblePairs.length +
+    visibleStandalone.length +
+    visibleMotionPair.length +
+    visibleSystemBoards.length;
+  const hiddenCount = Math.max(0, totalAssets - shownAssets);
+
+  const visibleRowCount = visiblePairs.length + visibleStandalone.length;
   let gridClass = 'grid-4-col';
   if (isWebsiteShowcase) {
     gridClass = 'website-showcase-grid';
@@ -297,9 +360,9 @@ function ProjectGroup({
     gridClass = 'landscape-showcase-grid';
   } else if (project.portraitShowcase) {
     gridClass = 'grid-4-col portrait-showcase-grid';
-  } else if (itemCount === 3) {
+  } else if (visibleRowCount === 3) {
     gridClass = 'grid-3-col';
-  } else if (itemCount === 2) {
+  } else if (visibleRowCount === 2) {
     gridClass = 'grid-2-col';
   } else {
     gridClass = 'grid-4-col';
@@ -361,453 +424,123 @@ function ProjectGroup({
     );
   };
 
+  const formattedTools = meta.tools
+    .map((tool) => (language === 'fr' && tool === 'CMYK' ? 'CMJN' : tool))
+    .join(' · ');
+
+  const studyTag = fashion360Data?.studyBadge || brandShowcaseData?.studyBadge;
+  const localizedPill =
+    (translations as any)?.projects?.pills?.[project.id] ||
+    brandShowcaseData?.pill ||
+    meta.pill;
+
   return (
     <article id={`project-${project.id}`} className="project-group">
-      {/* Behance Portfolio 2026 Case-Study Header */}
-      <div className="case-header-grid">
-        <div>
-          <div className="case-pill-row">
-            <span className="case-category-pill">{brandShowcaseData?.pill || meta.pill}</span>
-            <span className="case-index-label">
-              {((translations as any)?.projects?.projectPrefix || 'PROJECT')} {caseNumber} / {project.brand}
-              {(fashion360Data?.studyBadge || brandShowcaseData?.studyBadge)
-                ? ` · ${fashion360Data?.studyBadge || brandShowcaseData?.studyBadge}`
-                : ''}
-            </span>
-          </div>
-          <h3 className="project-group-title">{t(`projects.titles.${project.title}`)}</h3>
-          {!caseBrief &&
-            (fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
-              <p className="case-desc-copy">
-                {fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle}
-              </p>
-            )}
-        </div>
-
-        <div className="case-meta-col">
-          {/* Software / AI Tool Badges */}
-          <div className="case-tools-row" aria-label="Tools and stack">
-            {meta.tools.map((tool, i) => (
-              <span
-                key={i}
-                className={`tool-square-badge ${i === 0 ? 'accent-tool' : ''}`}
-              >
-                {language === 'fr' && tool === 'CMYK' ? 'CMJN' : tool}
-              </span>
-            ))}
-          </div>
-
-          {/* Client Impact / Proof Callout */}
-          {groupImpactBadge && <div className="case-impact-box">{groupImpactBadge}</div>}
-
-          {/* Project Color Palette Swatches */}
-          <div className="case-swatches-row" aria-label="Project color palette">
-            <span className="case-swatch-label">PALETTE</span>
-            {meta.swatches.map((hex, i) => (
-              <span
-                key={i}
-                className="case-swatch-chip"
-                style={{ backgroundColor: hex }}
-                title={hex}
-              />
-            ))}
-          </div>
-        </div>
+      {/* Layer 1: Quiet Flush-Left Header (Visual Lead hits viewport in <= 130px!) */}
+      <div className="case-header-minimal">
+        <span className="case-kicker-line">
+          {caseNumber} · {localizedPill} · {project.brand}
+          {studyTag ? ` · ${studyTag}` : ''}
+        </span>
+        <h3 className="project-group-title">{t(`projects.titles.${project.title}`)}</h3>
+        {oneLineSummary && <p className="case-outcome-line">{oneLineSummary}</p>}
       </div>
 
-      {/* Mini Case-Study Brief (rendered above grid for standard projects; below flagship boards for DMG so artwork hits viewport immediately) */}
-      {caseBrief && !isBrandShowcase && (
-        <dl className="case-brief-grid" aria-label="Case study summary">
-          <div className="case-brief-cell">
-            <dt className="case-brief-label">{briefLabels.challenge}</dt>
-            <dd className="case-brief-text">{caseBrief.challenge}</dd>
-          </div>
-          <div className="case-brief-cell">
-            <dt className="case-brief-label">{briefLabels.workflow}</dt>
-            <dd className="case-brief-text">{caseBrief.workflow}</dd>
-          </div>
-          <div className="case-brief-cell">
-            <dt className="case-brief-label">{briefLabels.deliverables}</dt>
-            <dd className="case-brief-text">{caseBrief.deliverables}</dd>
-          </div>
-          <div className="case-brief-cell case-brief-outcome">
-            <dt className="case-brief-label">{briefLabels.outcome}</dt>
-            <dd className="case-brief-text">{caseBrief.outcome}</dd>
-          </div>
-        </dl>
-      )}
-
-      {/* Live Links & Pre-Press PDF / Tokens Actions for Atelier du Nord 360° Spec Study */}
-      {fashion360Data && (
-        <div className="website-showcase-intro">
-          <div className="website-showcase-actions">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-live-btn"
-              >
-                {fashion360Data.pdfCta}
-              </a>
-            )}
-            {project.tokensUrl && fashion360Data.tokensCta && (
-              <a
-                href={project.tokensUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-quote-btn"
-              >
-                {fashion360Data.tokensCta}
-              </a>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Live Links & Print/Figma Actions for DMG Aerospace Concept Study */}
-      {brandShowcaseData && (
-        <div className="website-showcase-intro">
-          <div className="website-showcase-actions">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-live-btn"
-              >
-                {brandShowcaseData.pdfCta}
-              </a>
-            )}
-            {project.figmaUrl && brandShowcaseData.figmaCta && (
-              <a
-                href={project.figmaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-quote-btn website-showcase-figma-btn"
-              >
-                {brandShowcaseData.figmaCta}
-              </a>
-            )}
-            {project.sourceUrl && brandShowcaseData.sourceCta && (
-              <a
-                href={project.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-quote-btn"
-              >
-                {brandShowcaseData.sourceCta}
-              </a>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Live Links & Architecture Actions for Patisserie Dzung */}
-      {showcaseData && (
-        <div className="website-showcase-intro">
-          <div className="website-showcase-actions">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-live-btn"
-              >
-                {showcaseData.liveCta}
-              </a>
-            )}
-            {project.figmaUrl && showcaseData.figmaCta && (
-              <a
-                href={project.figmaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-quote-btn website-showcase-figma-btn"
-              >
-                {showcaseData.figmaCta}
-              </a>
-            )}
-            {showcaseData.mapsCta && (
-              <a
-                href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714654,-73.4587648,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-quote-btn"
-              >
-                {showcaseData.mapsCta}
-              </a>
-            )}
-            {showcaseData.igCta && (
-              <a
-                href="https://www.instagram.com/patisseriedzung/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-quote-btn"
-              >
-                {showcaseData.igCta}
-              </a>
-            )}
-            {onOpenQuote && (
-              <button
-                type="button"
-                className="website-showcase-quote-btn"
-                onClick={() => onOpenQuote('quote-website-card', 32)}
-              >
-                {showcaseData.quoteCta}
-              </button>
-            )}
-            {onOpenCvProfile && showcaseData.cvSystemsCta && (
-              <button
-                type="button"
-                className="website-showcase-quote-btn"
-                onClick={onOpenCvProfile}
-              >
-                {showcaseData.cvSystemsCta}
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Live Links & Architecture Actions for TYM Screen */}
-      {platformShowcaseData && (
-        <div className="website-showcase-intro">
-          <div className="website-showcase-actions">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-live-btn"
-              >
-                {platformShowcaseData.liveCta}
-              </a>
-            )}
-            {project.repoUrl && platformShowcaseData.repoCta && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="website-showcase-quote-btn"
-              >
-                {platformShowcaseData.repoCta}
-              </a>
-            )}
-            {platformShowcaseData.tvcsCta && (
-              <button
-                type="button"
-                className="website-showcase-quote-btn"
-                onClick={() => void scrollToElementById('project-AICommercialTVCsGoogleFlow', 24)}
-              >
-                {platformShowcaseData.tvcsCta}
-              </button>
-            )}
-            {onOpenCvProfile && platformShowcaseData.cvArchCta && (
-              <button
-                type="button"
-                className="website-showcase-quote-btn"
-                onClick={onOpenCvProfile}
-              >
-                {platformShowcaseData.cvArchCta}
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Editorial Photography & Video Grid */}
+      {/* Layer 2: Curated Lead Visual Stage */}
       <div className={`projects-grid ${gridClass}`}>
-        {project.pairs &&
-          project.pairs.map((pair: any, index: number) => (
-            <div key={`pair-${index}`} className="project-card">
+        {visiblePairs.map((pair: any, index: number) => (
+          <div key={`pair-${index}`} className="project-card slider-card">
+            <div className="card-inner">
+              <div className="media-wrapper slider-wrapper">
+                <BeforeAfterSlider
+                  original={pair.original}
+                  edited={pair.edited}
+                  onExpand={() => onOpenLightbox(galleryItems, index)}
+                />
+              </div>
+              <div className="card-info">
+                <h4 className="card-title">{t('projects.slider.retouch')}</h4>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {visibleStandalone.map((src: string, index: number) => {
+          let easterEggVideo: string | undefined;
+          let easterEggPoster: string | undefined;
+          if (src.includes('Set0229.jpg')) {
+            easterEggVideo = encodeMediaPath('/Media/Proof of work/IMG_4950_web.mp4');
+            easterEggPoster = '/Media/posters/IMG_4950_web.jpg';
+          } else if (src.includes('Set0280.jpg')) {
+            easterEggVideo = encodeMediaPath('/Media/Proof of work/IMG_4955_web.mp4');
+            easterEggPoster = '/Media/posters/IMG_4955_web.jpg';
+          }
+          const isEasterEggTarget = easterEggVideo !== undefined;
+          const galleryIndex = allPairs.length + index;
+
+          return (
+            <div
+              key={`standalone-${index}`}
+              className={`project-card ${isEasterEggTarget ? 'easter-egg-desktop' : ''} ${project.featuredLandscapeFirst && index === 0 ? 'featured-landscape-card' : ''}`.trim()}
+              onMouseEnter={(e) => {
+                if (!isEasterEggTarget) return;
+                const vid = e.currentTarget.querySelector('video.hover-video') as HTMLVideoElement | null;
+                if (vid && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                  vid.play().catch(() => {});
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isEasterEggTarget) return;
+                const vid = e.currentTarget.querySelector('video.hover-video') as HTMLVideoElement | null;
+                vid?.pause();
+              }}
+            >
               <div className="card-inner">
-                <div className="media-wrapper slider-wrapper">
-                  <BeforeAfterSlider
-                    original={pair.original}
-                    edited={pair.edited}
-                    onExpand={() => onOpenLightbox(galleryItems, index)}
-                  />
-                </div>
+                <button
+                  type="button"
+                  className={`media-wrapper project-media-trigger ${isContainItem() ? 'contain-media' : ''}`}
+                  onClick={() => onOpenLightbox(galleryItems, galleryIndex)}
+                  aria-label={`${getLocalizedCardTitle(src)} — ${t('projects.slider.expand')}`}
+                >
+                  {renderMedia(src, index)}
+                  <span className="card-zoom-hint" aria-hidden="true">
+                    ⤢
+                  </span>
+                  {isEasterEggTarget && easterEggVideo && (
+                    <>
+                      <span className="play-icon-overlay" aria-hidden="true">
+                        ▶ {t('projects.cardTitles.behindScenesTag')}
+                      </span>
+                      <div className="easter-egg-video-container">
+                        <video
+                          src={easterEggVideo}
+                          poster={easterEggPoster}
+                          width={540}
+                          height={960}
+                          preload="none"
+                          loop
+                          muted
+                          playsInline
+                          className="hover-video"
+                        />
+                      </div>
+                    </>
+                  )}
+                </button>
                 <div className="card-info">
-                  <div className="card-info-left">
-                    <h4 className="card-title">{t('projects.slider.retouch')}</h4>
-                    <p className="card-subtitle">{localizedCategory}</p>
-                  </div>
-                  <div className="card-badge">{project.shortBrand || project.brand}</div>
+                  <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
                 </div>
               </div>
             </div>
-          ))}
-
-        {project.standalone &&
-          project.standalone.map((src: string, index: number) => {
-            let easterEggVideo: string | undefined;
-            let easterEggPoster: string | undefined;
-            if (src.includes('Set0229.jpg')) {
-              easterEggVideo = encodeMediaPath('/Media/Proof of work/IMG_4950_web.mp4');
-              easterEggPoster = '/Media/posters/IMG_4950_web.jpg';
-            } else if (src.includes('Set0280.jpg')) {
-              easterEggVideo = encodeMediaPath('/Media/Proof of work/IMG_4955_web.mp4');
-              easterEggPoster = '/Media/posters/IMG_4955_web.jpg';
-            }
-            const isEasterEggTarget = easterEggVideo !== undefined;
-            const galleryIndex = pairCount + index;
-            const isLandscapeCenterpiece = Boolean(
-              project.landscapeShowcase &&
-                project.standalone.length % 2 === 1 &&
-                index === project.standalone.length - 1
-            );
-            const isWebsiteHeroCenterpiece = Boolean(
-              isWebsiteShowcase &&
-                project.standalone.length % 2 === 1 &&
-                index === 0
-            );
-
-            return (
-              <div
-                key={`standalone-${index}`}
-                className={`project-card ${isEasterEggTarget ? 'easter-egg-desktop' : ''} ${project.featuredLandscapeFirst && index === 0 ? 'featured-landscape-card' : ''} ${isLandscapeCenterpiece ? 'landscape-centerpiece-card' : ''} ${isWebsiteHeroCenterpiece ? 'website-showcase-hero-card' : ''}`.trim()}
-                onMouseEnter={(e) => {
-                  if (!isEasterEggTarget) return;
-                  const vid = e.currentTarget.querySelector(
-                    'video.hover-video'
-                  ) as HTMLVideoElement | null;
-                  if (vid && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    vid.play().catch(() => {});
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isEasterEggTarget) return;
-                  const vid = e.currentTarget.querySelector(
-                    'video.hover-video'
-                  ) as HTMLVideoElement | null;
-                  vid?.pause();
-                }}
-              >
-                <div className="card-inner">
-                  <button
-                    type="button"
-                    className={`media-wrapper project-media-trigger ${isContainItem() ? 'contain-media' : ''}`}
-                    onClick={() => onOpenLightbox(galleryItems, galleryIndex)}
-                    aria-label={`${getLocalizedCardTitle(src)} — ${t('projects.slider.expand')}`}
-                  >
-                    {renderMedia(src, index)}
-                    <span className="card-zoom-hint" aria-hidden="true">
-                      ⤢
-                    </span>
-                    {isEasterEggTarget && easterEggVideo && (
-                      <>
-                        <span className="play-icon-overlay" aria-hidden="true">
-                          ▶ {t('projects.cardTitles.behindScenesTag')}
-                        </span>
-                        <div className="easter-egg-video-container">
-                          <video
-                            src={easterEggVideo}
-                            poster={easterEggPoster}
-                            width={540}
-                            height={960}
-                            preload="none"
-                            loop
-                            muted
-                            playsInline
-                            className="hover-video"
-                          />
-                        </div>
-                      </>
-                    )}
-                  </button>
-                  <div className="card-info">
-                    <div className="card-info-left">
-                      <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
-                      <p className="card-subtitle">{localizedCategory}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-
-        {/* Mobile Injected BTS Videos */}
-        {project.standalone &&
-          project.standalone.map((src: string, index: number) => {
-            let easterEggVideo: string | undefined;
-            let easterEggPoster: string | undefined;
-            if (src.includes('Set0229.jpg')) {
-              easterEggVideo = encodeMediaPath('/Media/Proof of work/IMG_4950_web.mp4');
-              easterEggPoster = '/Media/posters/IMG_4950_web.jpg';
-            } else if (src.includes('Set0280.jpg')) {
-              easterEggVideo = encodeMediaPath('/Media/Proof of work/IMG_4955_web.mp4');
-              easterEggPoster = '/Media/posters/IMG_4955_web.jpg';
-            }
-            if (!easterEggVideo) return null;
-
-            return (
-              <div key={`mobile-inject-${index}`} className="project-card easter-egg-mobile-only">
-                <div className="card-inner">
-                  <button
-                    type="button"
-                    className="media-wrapper project-media-trigger"
-                    onClick={() =>
-                      onOpenLightbox(
-                        [
-                          {
-                            kind: 'video',
-                            src: easterEggVideo!,
-                            title: t('projects.cardTitles.bts'),
-                            subtitle: t('projects.cardTitles.btsSub'),
-                            brand: project.brand
-                          }
-                        ],
-                        0
-                      )
-                    }
-                    aria-label={t('projects.cardTitles.bts')}
-                  >
-                    <ViewportVideo
-                      src={easterEggVideo}
-                      poster={easterEggPoster}
-                      className="project-video"
-                    />
-                  </button>
-                  <div className="card-info">
-                    <div className="card-info-left">
-                      <h4 className="card-title">{t('projects.cardTitles.bts')}</h4>
-                      <p className="card-subtitle">{t('projects.cardTitles.btsSub')}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          );
+        })}
       </div>
 
-      {/* Mini Case-Study Brief below flagship boards for DMG Brand System so visual identity leads the first screen */}
-      {caseBrief && isBrandShowcase && (
-        <dl className="case-brief-grid" aria-label="Case study summary" style={{ marginTop: '1.5rem' }}>
-          <div className="case-brief-cell">
-            <dt className="case-brief-label">{briefLabels.challenge}</dt>
-            <dd className="case-brief-text">{caseBrief.challenge}</dd>
-          </div>
-          <div className="case-brief-cell">
-            <dt className="case-brief-label">{briefLabels.workflow}</dt>
-            <dd className="case-brief-text">{caseBrief.workflow}</dd>
-          </div>
-          <div className="case-brief-cell">
-            <dt className="case-brief-label">{briefLabels.deliverables}</dt>
-            <dd className="case-brief-text">{caseBrief.deliverables}</dd>
-          </div>
-          <div className="case-brief-cell case-brief-outcome">
-            <dt className="case-brief-label">{briefLabels.outcome}</dt>
-            <dd className="case-brief-text">{caseBrief.outcome}</dd>
-          </div>
-        </dl>
-      )}
-
-      {/* Fashion 360° Row 2: Equal-Height 9:16 Reel + 16:9 Hero Campaign Films */}
-      {project.motionPair && project.motionPair.length > 0 && (
+      {/* Expanded Motion Pair (Fashion 360° 9:16 + 16:9 Films) */}
+      {visibleMotionPair.length > 0 && (
         <div className="fashion-360-motion-grid">
-          {project.motionPair.map((src: string, idx: number) => {
-            const galleryIndex = pairCount + standaloneCount + idx;
+          {visibleMotionPair.map((src: string, idx: number) => {
+            const galleryIndex = allPairs.length + allStandalone.length + idx;
             const isReel = src.includes('9x16');
             const rawPoster = getPosterPath(src);
             return (
@@ -834,10 +567,7 @@ function ProjectGroup({
                     </span>
                   </button>
                   <div className="card-info">
-                    <div className="card-info-left">
-                      <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
-                      <p className="card-subtitle">{localizedCategory}</p>
-                    </div>
+                    <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
                   </div>
                 </div>
               </div>
@@ -846,11 +576,11 @@ function ProjectGroup({
         </div>
       )}
 
-      {/* Fashion 360° Row 3: 5-Format Omnichannel Spec Sheet & 4-Step Workflow Boards */}
-      {project.systemBoards && project.systemBoards.length > 0 && (
+      {/* Expanded System Boards (Fashion 360° Spec Sheets) */}
+      {visibleSystemBoards.length > 0 && (
         <div className="projects-grid landscape-showcase-grid fashion-360-boards-grid">
-          {project.systemBoards.map((src: string, idx: number) => {
-            const galleryIndex = pairCount + standaloneCount + motionPairCount + idx;
+          {visibleSystemBoards.map((src: string, idx: number) => {
+            const galleryIndex = allPairs.length + allStandalone.length + motionPair.length + idx;
             return (
               <div key={`board-${idx}`} className="project-card">
                 <div className="card-inner">
@@ -874,10 +604,7 @@ function ProjectGroup({
                     </span>
                   </button>
                   <div className="card-info">
-                    <div className="card-info-left">
-                      <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
-                      <p className="card-subtitle">{localizedCategory}</p>
-                    </div>
+                    <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
                   </div>
                 </div>
               </div>
@@ -885,30 +612,232 @@ function ProjectGroup({
           })}
         </div>
       )}
+
+      {/* Layer 3: Quiet Action & Opt-In Disclosure Bar */}
+      <div className="case-footer-bar">
+        <div className="case-footer-actions">
+          {(hiddenCount > 0 || showAllMedia) && totalAssets > previewLimit && (
+            <button
+              type="button"
+              className="case-expand-media-btn"
+              aria-expanded={showAllMedia}
+              onClick={() => setShowAllMedia((prev) => !prev)}
+            >
+              {showAllMedia
+                ? uiCopy.showLess || 'Show fewer −'
+                : `${uiCopy.showMorePrefix || '+ Show'} ${hiddenCount} ${uiCopy.showMoreSuffix || 'more'}`}
+            </button>
+          )}
+
+          {/* At most 1 primary CTA + clean editorial text links */}
+          {fashion360Data && project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-primary-link"
+            >
+              {fashion360Data.pdfCta}
+            </a>
+          )}
+          {fashion360Data && project.tokensUrl && fashion360Data.tokensCta && (
+            <a
+              href={project.tokensUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-secondary-link"
+            >
+              {fashion360Data.tokensCta}
+            </a>
+          )}
+
+          {brandShowcaseData && project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-primary-link"
+            >
+              {brandShowcaseData.pdfCta}
+            </a>
+          )}
+          {brandShowcaseData && project.figmaUrl && brandShowcaseData.figmaCta && (
+            <a
+              href={project.figmaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-secondary-link"
+            >
+              {brandShowcaseData.figmaCta}
+            </a>
+          )}
+          {brandShowcaseData && project.sourceUrl && brandShowcaseData.sourceCta && (
+            <a
+              href={project.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-secondary-link"
+            >
+              {brandShowcaseData.sourceCta}
+            </a>
+          )}
+
+          {showcaseData && project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-primary-link"
+            >
+              {showcaseData.liveCta}
+            </a>
+          )}
+          {showcaseData && project.figmaUrl && showcaseData.figmaCta && (
+            <a
+              href={project.figmaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-secondary-link"
+            >
+              {showcaseData.figmaCta}
+            </a>
+          )}
+          {showcaseData && showcaseData.mapsCta && (
+            <a
+              href="https://www.google.com/maps/place/Patisserie+Dzung/@45.4714654,-73.4587648,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9054ca9b665f5:0x451da51af4413046!8m2!3d45.4714654!4d-73.4587648!16s%2Fg%2F11zx0_530d"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-secondary-link"
+            >
+              {showcaseData.mapsCta}
+            </a>
+          )}
+          {showcaseData && onOpenQuote && (
+            <button
+              type="button"
+              className="case-secondary-link"
+              onClick={() => onOpenQuote('quote-website-card', 32)}
+            >
+              {showcaseData.quoteCta}
+            </button>
+          )}
+
+          {platformShowcaseData && project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-primary-link"
+            >
+              {platformShowcaseData.liveCta}
+            </a>
+          )}
+          {platformShowcaseData && project.repoUrl && platformShowcaseData.repoCta && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-secondary-link"
+            >
+              {platformShowcaseData.repoCta}
+            </a>
+          )}
+          {platformShowcaseData && platformShowcaseData.tvcsCta && (
+            <button
+              type="button"
+              className="case-secondary-link"
+              onClick={() =>
+                onSwitchTabAndScroll
+                  ? onSwitchTabAndScroll('Culinary', 'project-AICommercialTVCsGoogleFlow')
+                  : void scrollToElementById('project-AICommercialTVCsGoogleFlow', 120)
+              }
+            >
+              {platformShowcaseData.tvcsCta}
+            </button>
+          )}
+          {platformShowcaseData && onOpenCvProfile && platformShowcaseData.cvArchCta && (
+            <button
+              type="button"
+              className="case-secondary-link"
+              onClick={onOpenCvProfile}
+            >
+              {platformShowcaseData.cvArchCta}
+            </button>
+          )}
+        </div>
+
+        {/* Opt-in Case Notes & Specs Accordion (Holds Full 4-Col Brief + Tools + Swatches) */}
+        <button
+          type="button"
+          className="case-notes-toggle"
+          aria-expanded={notesOpen}
+          aria-controls={notesPanelId}
+          onClick={() => setNotesOpen((prev) => !prev)}
+        >
+          <span>
+            {notesOpen
+              ? uiCopy.caseNotesClose || 'Hide notes & specs ▴'
+              : uiCopy.caseNotesOpen || 'Case notes & specs ▾'}
+          </span>
+        </button>
+      </div>
+
+      {notesOpen && (
+        <div id={notesPanelId} className="case-notes-panel">
+          {caseBrief && (
+            <dl className="case-brief-grid" aria-label="Case study summary">
+              <div className="case-brief-cell">
+                <dt className="case-brief-label">{briefLabels.challenge}</dt>
+                <dd className="case-brief-text">{caseBrief.challenge}</dd>
+              </div>
+              <div className="case-brief-cell">
+                <dt className="case-brief-label">{briefLabels.workflow}</dt>
+                <dd className="case-brief-text">{caseBrief.workflow}</dd>
+              </div>
+              <div className="case-brief-cell">
+                <dt className="case-brief-label">{briefLabels.deliverables}</dt>
+                <dd className="case-brief-text">{caseBrief.deliverables}</dd>
+              </div>
+              <div className="case-brief-cell case-brief-outcome">
+                <dt className="case-brief-label">{briefLabels.outcome}</dt>
+                <dd className="case-brief-text">{caseBrief.outcome}</dd>
+              </div>
+            </dl>
+          )}
+
+          <div className="case-notes-meta">
+            <span className="case-notes-tools">
+              {uiCopy.toolsLabel || 'Stack & Craft'}: {formattedTools}
+            </span>
+            <div className="case-swatches-row" aria-label="Project color palette">
+              {meta.swatches.map((hex, i) => (
+                <span
+                  key={i}
+                  className="case-swatch-chip"
+                  style={{ backgroundColor: hex }}
+                  title={hex}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
 
-const FEATURED_CULINARY_IDS = new Set([
-  'AICommercialTVCsGoogleFlow',
-  'CaseStudyShushuGastronomy',
-  'DigitalMenu4KAndCommercialAds',
-  'CaseStudyLimeGriffintown'
-]);
-
 export default function ProjectGrids({
+  activeTab,
+  onTabChange,
   onOpenCvProfile,
   onOpenQuote
 }: {
+  activeTab: WorkTabId;
+  onTabChange: (tab: WorkTabId) => void;
   onOpenCvProfile?: () => void;
   onOpenQuote?: (targetId?: string, offset?: number) => void;
 }) {
   const { t, translations } = useLanguage();
-  const tabs = ['Luxury', 'Web', 'Culinary', 'Print'];
-  const [activeTab, setActiveTab] = useState('Luxury');
-  const [showAllCulinary, setShowAllCulinary] = useState(false);
-  const sectionRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
-
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const lightboxTitleId = useId();
   const [lightboxState, setLightboxState] = useState<{
@@ -916,38 +845,6 @@ export default function ProjectGrids({
     index: number;
     showingBts: boolean;
   } | null>(null);
-
-  useEffect(() => {
-    const sectionIds = ['Luxury', 'Web', 'Culinary', 'Print', 'Services'];
-    const handleScrollActive = () => {
-      const probeY = 190;
-      let current = sectionIds[0];
-      for (const id of sectionIds) {
-        const el = document.getElementById(`section-${id}`);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= probeY) {
-          current = id;
-        }
-      }
-      setActiveTab((prev) => (prev !== current ? current : prev));
-    };
-
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        handleScrollActive();
-      });
-    };
-
-    handleScrollActive();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, []);
 
   useEffect(() => {
     const dialog = lightboxRef.current;
@@ -975,9 +872,7 @@ export default function ProjectGrids({
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') {
         setLightboxState((prev) =>
-          prev
-            ? { ...prev, index: (prev.index + 1) % prev.items.length, showingBts: false }
-            : null
+          prev ? { ...prev, index: (prev.index + 1) % prev.items.length, showingBts: false } : null
         );
       } else if (e.key === 'ArrowLeft') {
         setLightboxState((prev) =>
@@ -1000,130 +895,99 @@ export default function ProjectGrids({
     lightboxRef.current?.showModal();
   };
 
-  const scrollToSection = (tab: string) => {
-    setActiveTab(tab);
-    if (tab === 'Pricing & Services' && onOpenQuote) {
-      onOpenQuote('section-Pricing & Services', 20);
-      return;
-    }
-    const el = sectionRefs.current[tab] || document.getElementById(`section-${tab}`);
-    void scrollToElement(el, 20);
-  };
+  const tabList: { id: WorkTabId; count: number }[] = [
+    { id: 'Featured', count: FEATURED_PROJECT_IDS.length },
+    { id: 'Luxury', count: projectsData.filter((p) => p.category === 'Luxury').length },
+    { id: 'Web', count: projectsData.filter((p) => p.category === 'Web').length },
+    { id: 'Culinary', count: projectsData.filter((p) => p.category === 'Culinary').length },
+    { id: 'Print', count: projectsData.filter((p) => p.category === 'Print').length }
+  ];
+
+  const visibleProjects =
+    activeTab === 'Featured'
+      ? FEATURED_PROJECT_IDS.map((id) => projectsData.find((p) => p.id === id)).filter(Boolean)
+      : projectsData.filter((p) => p.category === activeTab);
 
   const chaptersCopy = ((translations as any)?.projects?.chapters || {}) as Record<
     string,
-    { index: string; title: string; subtitle: string }
+    { index?: string; title: string; subtitle: string }
   >;
+  const activeChapter = chaptersCopy[activeTab];
   const activeLightboxItem = lightboxState ? lightboxState.items[lightboxState.index] : null;
 
-  let projectCounter = 0;
+  const handleSelectTab = (tab: WorkTabId) => {
+    onTabChange(tab);
+    const dock = document.getElementById('portfolio-work');
+    if (dock && dock.getBoundingClientRect().top < 40) {
+      void scrollToElementById('portfolio-work', 64);
+    }
+  };
+
+  const handleSwitchTabAndScroll = (tab: WorkTabId, targetId: string) => {
+    onTabChange(tab);
+    window.setTimeout(() => {
+      void scrollToElementById(targetId, 124);
+    }, 60);
+  };
 
   return (
-    <section className="projects-masterpiece-wrap surface-grid-dark no-print">
-      <div className="container">
-        {/* Sticky Physical Rounded Folder-Tab Navigation */}
-        <div id="portfolio-nav-dock" className="sticky-nav-shell">
-          <nav className="folder-tab-bar" aria-label="Portfolio chapters">
-            {tabs.map((menuTab) => (
+    <section id="portfolio-work" className="projects-masterpiece-wrap no-print">
+      {/* Sticky Single-Row Discipline Filter Bar */}
+      <div id="portfolio-nav-dock" className="work-sticky-bar">
+        <div className="container">
+          <nav className="work-tabs-row" role="tablist" aria-label="Portfolio categories">
+            {tabList.map((tab) => (
               <button
-                key={menuTab}
+                key={tab.id}
                 type="button"
-                className={`folder-tab-btn ${activeTab === menuTab ? 'active' : ''}`}
-                aria-current={activeTab === menuTab ? 'true' : undefined}
-                onClick={() => scrollToSection(menuTab)}
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                className={`work-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+                onClick={() => handleSelectTab(tab.id)}
               >
-                {t(`projects.tabs.${menuTab}`)}
+                <span>{t(`projects.tabs.${tab.id}`)}</span>
+                <span className="work-tab-count tabular-nums">({tab.count})</span>
               </button>
             ))}
+
             {onOpenQuote && (
-              <>
-                <span className="folder-tab-divider" aria-hidden="true" />
-                <button
-                  type="button"
-                  className="folder-tab-btn quote-tab"
-                  onClick={() => scrollToSection('Services')}
-                >
-                  05 {t('projects.tabs.Pricing & Services')}
-                </button>
-              </>
+              <button
+                type="button"
+                className="work-tab-btn quote-tab"
+                onClick={() => onOpenQuote('section-Services', 64)}
+              >
+                {t('projects.tabs.Pricing & Services')}
+              </button>
             )}
           </nav>
         </div>
+      </div>
 
-        {/* Chapters & Case Studies */}
+      {/* Filtered Projects Stream (Zero 47,000px Marathon!) */}
+      <div className="container">
+        {activeChapter && (
+          <header className="work-chapter-intro" id={`section-${activeTab}`}>
+            <h2 className="editorial-chapter-title">{activeChapter.title}</h2>
+            <p className="editorial-chapter-subtitle">{activeChapter.subtitle}</p>
+          </header>
+        )}
+
         <div className="projects-container">
-          {tabs.map((tab) => {
-            const allTabProjects = projectsData.filter((p) => p.category === tab);
-            if (allTabProjects.length === 0) return null;
-            const chapter = chaptersCopy[tab];
-            const isCulinaryChapter = tab === 'Culinary';
-            const visibleTabProjects =
-              isCulinaryChapter && !showAllCulinary
-                ? allTabProjects.filter((p) => FEATURED_CULINARY_IDS.has(p.id))
-                : allTabProjects;
-            const hasHiddenCulinary =
-              isCulinaryChapter && allTabProjects.length > visibleTabProjects.length;
-
-            return (
-              <div
-                key={tab}
-                id={`section-${tab}`}
-                ref={(el) => {
-                  sectionRefs.current[tab] = el;
-                }}
-                className="category-section"
-              >
-                {chapter && (
-                  <header className="folder-chapter-divider">
-                    <div className="folder-chapter-tab">
-                      <span className="folder-tab-index">{chapter.index}</span>
-                      <span>{t(`projects.tabs.${tab}`).replace(/^\d+\s+/, '')}</span>
-                    </div>
-                    <div className="folder-chapter-body">
-                      <div>
-                        <h2 className="editorial-chapter-title">{chapter.title}</h2>
-                        <p className="editorial-chapter-subtitle">{chapter.subtitle}</p>
-                      </div>
-                    </div>
-                  </header>
-                )}
-
-                {visibleTabProjects.map((project: any) => {
-                  projectCounter += 1;
-                  const caseNum = String(projectCounter).padStart(2, '0');
-                  return (
-                    <ProjectGroup
-                      key={project.id}
-                      project={project}
-                      caseNumber={caseNum}
-                      onOpenLightbox={openLightbox}
-                      onOpenCvProfile={onOpenCvProfile}
-                      onOpenQuote={onOpenQuote}
-                    />
-                  );
-                })}
-
-                {(hasHiddenCulinary || (isCulinaryChapter && showAllCulinary)) && (
-                  <div className="culinary-expand-wrap">
-                    <button
-                      type="button"
-                      className="studio-btn-ghost"
-                      aria-expanded={showAllCulinary}
-                      onClick={() => setShowAllCulinary((prev) => !prev)}
-                    >
-                      {showAllCulinary
-                        ? t('projects.collapseCulinary')
-                        : t('projects.expandCulinary')}
-                    </button>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {visibleProjects.map((project: any, idx: number) => (
+            <ProjectGroup
+              key={project.id}
+              project={project}
+              caseNumber={String(idx + 1).padStart(2, '0')}
+              onOpenLightbox={openLightbox}
+              onOpenCvProfile={onOpenCvProfile}
+              onOpenQuote={onOpenQuote}
+              onSwitchTabAndScroll={handleSwitchTabAndScroll}
+            />
+          ))}
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Dialog */}
+      {/* Fullscreen Lightbox Dialog (Always browses 100% of project assets) */}
       <dialog
         ref={lightboxRef}
         {...({ closedby: 'any' } as any)}
@@ -1137,7 +1001,7 @@ export default function ProjectGrids({
               <div>
                 <h3 id={lightboxTitleId}>{activeLightboxItem.title}</h3>
                 <span className="lightbox-meta-sub">
-                  {activeLightboxItem.subtitle} • {activeLightboxItem.brand} (
+                  {activeLightboxItem.subtitle} · {activeLightboxItem.brand} (
                   {lightboxState!.index + 1}/{lightboxState!.items.length})
                 </span>
               </div>

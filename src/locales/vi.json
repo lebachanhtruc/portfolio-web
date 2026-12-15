@@ -4,7 +4,7 @@
     "agencyRole": "TYM PRODUCTION • STUDIO SÁNG TẠO & TĂNG TRƯỞNG",
     "scrollCue": "CUỘN XUỐNG KHÁM PHÁ",
     "scrollAria": "Cuộn xuống giới thiệu Studio & Dịch vụ",
-    "showreelCta": "Xem Showreel Tổng Hợp (46s)",
+    "showreelCta": "Xem Showreel (46s)",
     "showreelBadge": "REEL 2026",
     "showreelTitle": "Showreel Sáng Tạo & Hệ Thống AI 2026",
     "showreelSubtitle": "LXRandCo Luxury BTS · Ẩm Thực AI (+12% YoY) · Menu Động 4K · TV Mặt Tiền 55\" · Web Chuyển Đổi & In Ấn",
@@ -43,7 +43,7 @@
         "cta": "Xem Hồ Sơ In Ấn →"
       }
     ],
-    "navStory": "Câu Chuyện",
+    "navStory": "Hành Trình",
     "navWork": "Dự Án",
     "navServices": "Dịch Vụ",
     "navQuote": "Báo Giá",
@@ -68,7 +68,19 @@
     ],
     "displayTopAccent": "tuổi 25",
     "displayBottomAccent": "Canada",
-    "stickerFlight": "✈ SGN → YUL · 2017–2026 · GẦN 10 NĂM"
+    "stickerFlight": "✈ SGN → YUL · 2017–2026 · GẦN 10 NĂM",
+    "navReel": "Reel",
+    "editorialKicker": "MONTRÉAL, QC · CREATIVE & AI VISUAL LEAD",
+    "editorialName": "Ba Chanh Truc Le",
+    "editorialSubtitle": "Chỉ Đạo Luxury, Nhận Diện Thương Hiệu & Phim AI",
+    "editorialSummary": "Từ Sài Gòn tuổi 25 đến gần 10 năm làm nghề tại Montréal — kết hợp nhiếp ảnh studio thực chiến, chế bản in CMYK và sản xuất hình ảnh AI tạo chuyển đổi thật.",
+    "mosaicAria": "Các dự án tiêu biểu",
+    "mosaic1Tag": "Thời Trang 360°",
+    "mosaic2Tag": "Nhận Diện B2B",
+    "mosaic3Tag": "Studio Luxury",
+    "mosaic1Alt": "Atelier du Nord FW26 lookbook studio áo khoác cao cấp",
+    "mosaic2Alt": "Usinage Mécanique D.M.G. bộ nhận diện hàng không",
+    "mosaic3Alt": "LXRandCo Montréal chụp ảnh studio hàng hiệu Dior"
   },
   "about": {
     "modes": {
@@ -319,7 +331,8 @@
       ],
       "locationValue": "Longueuil / Montréal, QC · Công dân Canada (Remote CA / Hybrid MTL)",
       "linkedinLabel": "Hồ Sơ LinkedIn ↗",
-      "githubLabel": "GitHub ↗"
+      "githubLabel": "GitHub ↗",
+      "inspectArchLabel": "Xem chi tiết kiến trúc & QA (4) ▾"
     },
     "techStack": "Công Nghệ & Công Cụ",
     "coreCompetencies": "Năng Lực Cốt Lõi",
@@ -370,35 +383,41 @@
   },
   "projects": {
     "tabs": {
-      "Luxury": "01 Luxury",
-      "Web": "02 Hệ Thống Số",
-      "Culinary": "03 Ẩm Thực",
-      "Print": "04 In Ấn",
+      "Luxury": "Luxury",
+      "Web": "Brand & Web",
+      "Culinary": "Ẩm Thực & AI",
+      "Print": "In Ấn",
       "AI x Photography": "Nhiếp Ảnh AI",
       "Videography": "Video AI & Quay Phim",
       "Photography": "Nhiếp Ảnh",
-      "Pricing & Services": "Báo Giá"
+      "Pricing & Services": "Báo Giá",
+      "Featured": "Nổi Bật"
     },
     "chapters": {
       "Luxury": {
         "index": "01",
         "title": "Studio Hàng Hiệu & Chỉ Đạo Nghệ Thuật",
-        "subtitle": "Ánh sáng studio thực tế, chiến dịch thời trang cao cấp & kiểm soát chất lượng Bắc Mỹ cho Dior, Céline, Gucci, LV & Hermès."
+        "subtitle": "Ánh sáng studio thực tế, chiến dịch thời trang 360° và phim dọc 35mm cho các nhà mốt xa xỉ."
       },
       "Web": {
         "index": "02",
-        "title": "Nhận Diện Thương Hiệu, Ấn Phẩm, Web & Hệ Thống Số",
-        "subtitle": "Tái định vị thương hiệu B2B & ấn phẩm lưới Thụy Sĩ 12 cột (Illustrator, InDesign, Figma AI-Assisted Tokens), AI-Directed Web Prototyping & Visual QA (non-coder · GA4/Clarity CRO, Luật 25) + TYM Screen v2.0."
+        "title": "Nhận Diện Thương Hiệu, Web & Hệ Thống Số",
+        "subtitle": "Tái định vị B2B chuẩn Thụy Sĩ, thương hiệu địa phương 0→1, spec Figma hỗ trợ AI và màn hình TV."
       },
       "Culinary": {
         "index": "03",
         "title": "TVC Thương Mại AI, Ẩm Thực & Motion 4K",
-        "subtitle": "4 TVC 20s 9:16 Google Flow/VEO đã phát sóng (khóa First-Frame → Last-Frame), chụp món thực tế, bảng menu TV 4K & chuỗi video mặt tiền."
+        "subtitle": "4 TVC 9:16 Google Flow/VEO đã phát sóng, chụp món thực tế tại quán và menu động 4K."
       },
       "Print": {
         "index": "04",
         "title": "In Ấn Thương Mại, Chế Bản & Decal",
-        "subtitle": "Chế bản CMYK tại Montréal, bao bì song ngữ FR/EN, tách phim màu Pantone 101 C, in lụa vải & thiết kế menu thực tế."
+        "subtitle": "Chế bản CMYK tại Montréal, bao bì song ngữ OQLF, tách phim Pantone và decal kính mặt tiền."
+      },
+      "Featured": {
+        "index": "00",
+        "title": "Dự Án Tiêu Biểu",
+        "subtitle": "Sáu dự án chủ lực trải đều chỉ đạo hàng hiệu, nhận diện B2B, phim quảng cáo AI và chế bản in tại Montréal."
       }
     },
     "slider": {
@@ -611,7 +630,7 @@
         "tvc-xoi-ga-mam-nhi": "Xôi Gà Mắm Nhĩ · TVC AI 20s",
         "tvc-banh-bong-lan-trung-muoi": "Bông Lan Trứng Muối · TVC 20s",
         "tym-screen-player-preview": "TYM Screen v2.0 (TV v1.9.0) — Trình Phát TV Mặt Tiền Dọc 90° (9:16)",
-        "tvc-first-last-frame-pipeline": "Quy Trình Khóa Góc First-Frame → Last-Frame (Google Flow / VEO)",
+        "tvc-first-last-frame-pipeline": "Quy Trình Khóa Góc First→Last Frame",
         "menu-dong-demo": "Menu TV Động 4K (Animation)",
         "clip-influencer-demo": "Clip Influencer / Review Món",
         "Animated_Curry_Maison_720p": "Clip Quảng Cáo Món 20s (Curry Maison)",
@@ -626,13 +645,13 @@
         "menu-tinh-demo": "Menu Mặt Ngoài & Bảng Giá",
         "menu-tinh-trong": "Menu Mặt Trong Chi Tiết",
         "decal-kinh-demo": "Thi Công Decal Kính Mặt Tiền",
-        "lookbook_02_montreal_twilight_4x5": "02 · Kiến Trúc Old Montréal Hoàng Hôn — Đồng Nhất Gương Mặt Mẫu (4:5)",
-        "lookbook_03_studio_silhouette_4x5": "03 · Dáng Lưng 3/4 Studio & Phom Cổ Áo Gập (4:5)",
-        "lookbook_04_macro_callout_4x5": "04 · Macro Chất Liệu & Chi Tiết — Ve Áo 15 mm, Lót Satin & Nút Sừng (4:5)",
-        "atelier-du-nord-campaign-18s-9x16": "05 · Phim Chiến Dịch 18s Reels / TikTok (9:16 · Safe-Zone · -14 LUFS)",
-        "atelier-du-nord-campaign-18s-16x9": "06 · Phim Chiến Dịch 18s Web Hero & Màn Hình (16:9 · Diptych · Rec.709)",
-        "board_01_multiformat_5x_system": "07 · Bảng 1 SKU → 5 Định Dạng Sản Xuất (Safe-Zone, WCAG AAA & Bleed CMYK)",
-        "board_02_workflow_4step_pipeline": "08 · Quy Trình Sản Xuất 4 Bước & Kiểm Soát Chi Tiết Thật",
+        "lookbook_02_montreal_twilight_4x5": "02 · Lookbook Old Montréal Hoàng Hôn",
+        "lookbook_03_studio_silhouette_4x5": "03 · Dáng Lưng 3/4 & Phom Cổ Áo",
+        "lookbook_04_macro_callout_4x5": "04 · Macro Chất Liệu & Chi Tiết Thật",
+        "atelier-du-nord-campaign-18s-9x16": "05 · Phim Chiến Dịch 18s (9:16)",
+        "atelier-du-nord-campaign-18s-16x9": "06 · Phim Web Hero 18s (16:9)",
+        "board_01_multiformat_5x_system": "07 · Bảng 5 Định Dạng Đa Kênh",
+        "board_02_workflow_4step_pipeline": "08 · Quy Trình Sản Xuất 4 Bước",
         "lxr_bag_editorial_1": "LV Multicolore — Key Visual Tết Nguyên Đán",
         "lxr_bag_editorial_2": "LV Multicolore — Poster Tradition Réinventée",
         "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Menu Mùa Xuân — Chụp Thực Tế Tại Quán",
@@ -641,21 +660,21 @@
         "June_17_2023_-_SHUSHU_202607251244": "Shushu Gastronomy — Poster Ẩm Thực",
         "I_want_to_2k_202512192022": "Lime Griffintown — Poster Món Đặc Trưng",
         "Key_subject_nonnegotiable_2k_202512211347": "Lime Griffintown — Ghép Món Thật Bằng AI",
-        "dmg-board-01-before-after-identity": "01 · Kiểm Toán, Logotype Evolution M6, Lưới Quang Học, Bảng Màu CMYK 200% TAC & 8 Icon Vector",
-        "dmg-board-02-editorial-report-grid": "02 · Báo Cáo CMYK 10 Trang (Bleed 0.125\"), Lưới Thụy Sĩ 12 Cột Chuẩn & Biểu Đồ CNC/CMM",
-        "dmg-board-03-b2b-collateral-system": "03 · Standee Hội Chợ 33\"×80\" PDF/X-1a, LinkedIn Carousel 4:5 & Pitch Deck OEM Song Ngữ 16:9",
-        "dmg-board-04-figma-tokens-web-redesign": "04 · Figma Brand Tokens Live (14 Vars, 12 Components) & Tái Thiết Kế Hero dmg-inc.ca",
-        "patisserie-dzung-brand-system-2026": "Brand System (CMYK/Hex, Hệ Chữ) & Bộ Poster Thật TV 4K / Lễ 2026",
+        "dmg-board-01-before-after-identity": "01 · Kiểm Toán & Logotype Evolution M6",
+        "dmg-board-02-editorial-report-grid": "02 · Báo Cáo Năng Lực CMYK 10 Trang",
+        "dmg-board-03-b2b-collateral-system": "03 · Standee 33\"×80\", LinkedIn & Deck",
+        "dmg-board-04-figma-tokens-web-redesign": "04 · Figma Tokens Live & Giao Diện Web",
+        "patisserie-dzung-brand-system-2026": "Brand System & Poster TV 4K Thực Tế",
         "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Họ Component) & O2O QR",
         "patisserie-dzung-home": "Trang Chủ Hero Video & Đa Ngôn Ngữ",
         "patisserie-dzung-menu": "Thực Đơn Tương Tác 41 Món & Dị Ứng",
         "patisserie-dzung-catering": "Trang Đặt Tiệc Catering & Liên Hệ",
         "patisserie-dzung-instagram": "Instagram Business (@patisseriedzung) — Social Grid & Reels",
-        "print-taydo-trifold-mockup": "Menu Gấp 3 / 6 Mặt — Mockup 3D In Ấn (Montréal)",
-        "print-bilingual-packaging-prepress": "Bao Bì Song Ngữ FR/EN (NPN) & Voucher Vector",
-        "print-pure-marketing-workbook": "Tài Liệu Đào Tạo 21 Trang (InDesign CMYK)",
-        "print-prepress-imposition-bistro": "Bình Bản 12\"×18\" Đánh Số Nhảy & Menu Bistro 4 Trang",
-        "print-serigraphy-pantone-separation": "Tách Phim Pantone 101 C + Đen & In Lụa Vải (DEP Rosemont)",
+        "print-taydo-trifold-mockup": "Menu Gấp 6 Mặt (Montréal)",
+        "print-bilingual-packaging-prepress": "Bao Bì Song Ngữ FR/EN (NPN)",
+        "print-pure-marketing-workbook": "Sổ Tay Doanh Nghiệp 21 Trang (InDesign)",
+        "print-prepress-imposition-bistro": "Bình Bản 12\"×18\" & Menu Bistro",
+        "print-serigraphy-pantone-separation": "Tách Phim Pantone 101 C & In Lụa",
         "lxr-cny-dior-saddle": "Dior Saddle — Studio Tết",
         "lxr-cny-lady-dior-wallet": "Lady Dior — Sắc Đỏ & Vàng",
         "lxr-cny-lv-murakami": "LV Multicolore — Studio Tết",
@@ -664,10 +683,10 @@
         "lxr-hand-lv-damier-hermes": "LV Damier & Vòng Hermès",
         "lxr-hand-gucci-dionysus": "Gucci Dionysus — Chụp Tay",
         "lxr-hand-lv-graffiti": "LV Graffiti — Bóng Đổ",
-        "tym-screen-v2-studio-obsidian": "TYM Screen v2.0 Studio (Obsidian) — Trung Tâm Tác Vụ & Spotlight TV 4K",
-        "tym-screen-v2-daylight-mode": "Chế Độ Nền Sáng (Daylight) — Tối Ưu Cho Chủ Quán Ngoài Quầy Nhiều Nắng",
-        "tym-screen-v2-playlists-ai-tvcs": "Quản Lý Bộ Nội Dung 9:16 (4 TVC AI Đã Phát Sóng) & Tooltip Giải Thích Tức Thì",
-        "tym-screen-v2-promo-ai-qr": "AI Soạn Khuyến Mãi Song Ngữ FR/VI + Mã QR & Xem Trước Mặt TV Trực Tiếp"
+        "tym-screen-v2-studio-obsidian": "Cổng Chủ Quán Obsidian & Xem Trước 4K",
+        "tym-screen-v2-daylight-mode": "Chế Độ Nền Sáng (Daylight)",
+        "tym-screen-v2-playlists-ai-tvcs": "Quản Lý Playlist 9:16 (4 TVC AI)",
+        "tym-screen-v2-promo-ai-qr": "AI Soạn Khuyến Mãi Song Ngữ & QR"
       }
     },
     "lightbox": {
@@ -680,7 +699,47 @@
     "swipeToExplore": "Vuốt ngang để xem thêm",
     "expandCulinary": "Xem thêm 2 chiến dịch Ẩm Thực & TV +",
     "collapseCulinary": "Thu gọn phần nổi bật −",
-    "projectPrefix": "DỰ ÁN"
+    "projectPrefix": "DỰ ÁN",
+    "oneLiners": {
+      "AtelierDuNordFashion360": "1 áo khoác chụp tại nhà → lookbook khóa gương mặt mẫu, phim 18s (9:16 + 16:9), 5 format & poster 18\"×24\" CMYK.",
+      "DMGAerospaceRebrand2026": "Nhận diện hàng không Evolution M6, báo cáo song ngữ CMYK 10 trang (bleed 0.125\", ≥302 PPI) & hệ thống Figma live.",
+      "CaseStudyLXRStudio": "150–200 SKU hàng hiệu/tuần tại trụ sở Montréal — thăng chức Photography Lead Bắc Mỹ sau 14 tháng.",
+      "CaseStudyLXRLuxury": "Nâng packshot thật thành key visual chiến dịch + phim dọc 35mm Contact Sheet 28s (LXR · ROLL 05).",
+      "WebsiteDesignPatisserieDzung": "Brand kit Franco-Saigon 0→1, poster TV 4K & web 4 ngôn ngữ — Google 4.9★ (127 đánh giá) và 74.2% tương tác GA4.",
+      "TYMScreenRetailSignage": "Hệ thống trình chiếu TV 2 cổng qua AI (/studio & /admin) chạy thật trên màn hình dọc 4K ($0/tháng cloud nền).",
+      "AICommercialTVCsGoogleFlow": "4 TVC 20s 9:16 song ngữ khóa góc First→Last Frame (Google Flow/VEO) — đang phát trên Reels & TV 4K.",
+      "CaseStudyShushuGastronomy": "Chụp ảnh món thực tế & poster chiến dịch AI góp phần tăng +12% YoY đơn đặt hàng số (~$2.3M/năm).",
+      "CaseStudyLimeGriffintown": "Chụp ảnh món đặc trưng & ghép bối cảnh giữ nguyên món thật cho tại quán, Uber Eats và quảng cáo.",
+      "CaseStudySeasonalFineDining": "Chiến dịch Valentine, mùa lễ & tasting menu kết hợp chụp thật với ánh sáng AI tạo sinh.",
+      "DigitalMenu4KAndCommercialAds": "Bảng menu TV động 4K kết hợp clip giới thiệu món 20s và Reels trải nghiệm 30s.",
+      "Project9AigeneratedVideoforpublicScreenTV": "Chuỗi video mặt tiền TV 55\" chạy vòng lặp thu hút khách đi bộ ngoài phố.",
+      "CommercialPrintPrePressArchive": "Bao bì song ngữ FR/EN (NPN), sổ tay InDesign 21 trang, bình bản 12\"×18\" & tách phim Pantone 101 C.",
+      "MenuDesignAndStorefrontBranding": "Menu gấp 6 mặt và decal kính mặt tiền thiết kế, hoàn thiện thi công thực tế."
+    },
+    "ui": {
+      "caseNotesOpen": "Chi tiết dự án & thông số ▾",
+      "caseNotesClose": "Thu gọn chi tiết ▴",
+      "showMorePrefix": "+ Xem thêm",
+      "showMoreSuffix": "khung hình",
+      "showLess": "Thu gọn −",
+      "toolsLabel": "Kỹ năng & công cụ"
+    },
+    "pills": {
+      "AtelierDuNordFashion360": "THỜI TRANG 360°",
+      "CaseStudyLXRStudio": "STUDIO HÀNG HIỆU",
+      "CaseStudyLXRLuxury": "CHIẾN DỊCH EDITORIAL",
+      "AICommercialTVCsGoogleFlow": "TVC THƯƠNG MẠI AI",
+      "CaseStudyShushuGastronomy": "ẨM THỰC & AI",
+      "CaseStudyLimeGriffintown": "HÌNH ẢNH THƯƠNG HIỆU F&B",
+      "CaseStudySeasonalFineDining": "CHIẾN DỊCH MÙA LỄ",
+      "DigitalMenu4KAndCommercialAds": "MENU ĐỘNG 4K & REELS",
+      "Project9AigeneratedVideoforpublicScreenTV": "TV MẶT TIỀN",
+      "DMGAerospaceRebrand2026": "NHẬN DIỆN B2B & ẤN PHẨM",
+      "WebsiteDesignPatisserieDzung": "BRAND SYSTEM & WEB 0→1",
+      "TYMScreenRetailSignage": "TRÌNH CHIẾU TV BÁN LẺ",
+      "CommercialPrintPrePressArchive": "CHẾ BẢN CMYK & PANTONE",
+      "MenuDesignAndStorefrontBranding": "IN ẤN & DECAL KÍNH"
+    }
   },
   "footer": {
     "eyebrow": "MONTRÉAL · CHỈ ĐẠO SÁNG TẠO, WEB TĂNG TRƯỞNG & HỆ THỐNG AI",
@@ -689,12 +748,12 @@
     "rateCard": "Bảng Giá"
   },
   "story": {
-    "eyebrow": "00 / CÂU CHUYỆN CÁ NHÂN · SGN → YUL",
+    "eyebrow": "HÀNH TRÌNH · SÀI GÒN → MONTRÉAL",
     "greeting": "Chào, mình là Trực Lê.",
-    "headline": "Rời Sài Gòn năm 25 tuổi. Gần 10 năm lớn lên cùng Montréal.",
+    "headline": "Rời Sài Gòn năm 25 tuổi. Gần 10 năm làm nghề tại Montréal.",
     "paragraphs": [
-      "Gần mười năm trước, ở tuổi 25, mình rời nhịp sống rực lửa của Sài Gòn với tấm bằng Cử nhân Marketing trong hành lý để bắt đầu lại từ đầu tại Montréal. Ở thành phố tuyết trắng này, mình đi học lại từ gốc nghề Thiết kế Đồ họa & In ấn (DEP Rosemont), tự tay tách phim Pantone, rồi trở thành Photography Lead Bắc Mỹ cho các thương hiệu xa xỉ tại LXRandCo.",
-      "Từ phòng studio hàng hiệu, mình bước thẳng ra tiền tuyến vận hành chuỗi F&B quy mô $2.3M+/năm — để hiểu tận gốc từng tờ bill bếp, biên lợi nhuận và trải nghiệm khách hàng. Hôm nay, cùng TYM Production, mình gom trọn gần một thập kỷ ấy — con mắt nghệ thuật, kỷ luật chế bản, tư duy P&L và sức mạnh AI (Google Flow/VEO, Gemini, Antigravity) — để tạo nên những dự án đẹp đáng nhớ và bán được hàng."
+      "Năm 25 tuổi, mình rời Sài Gòn cùng tấm bằng Cử nhân Marketing để bắt đầu lại từ đầu ở Montréal — học lại bài bản nghề Đồ họa & In ấn (DEP Rosemont), tự tay tách phim Pantone, rồi vươn lên Photography Lead Bắc Mỹ tại LXRandCo.",
+      "Từ studio hàng hiệu đến vận hành chuỗi F&B $2.3M+/năm, mình hiểu rõ thẩm mỹ chỉ trọn vẹn khi tạo ra kết quả thật. Hôm nay, mình kết hợp tay nghề Adobe thực chiến cùng hệ thống AI (Google Flow/VEO, Gemini, Antigravity) để tạo nên những dự án sắc nét và bền vững."
     ],
     "boardingPass": {
       "label": "HÀNH TRÌNH ĐỊNH CƯ & SÁNG TẠO",
@@ -727,7 +786,7 @@
         "sub": "AI TVC · Web CRO · AI Ops · PSPO I"
       }
     ],
-    "photoStickerCaption": "ON-SET · LXR MONTRÉAL STUDIO",
+    "photoStickerCaption": "Hậu trường · Studio Hàng Hiệu LXRandCo Montréal",
     "storyCtaServices": "Xem Dịch Vụ Mình Cung Cấp ↓",
     "storyCtaCv": "Đọc Hồ Sơ & CV Chi Tiết →"
   },
@@ -838,9 +897,9 @@
     "ctaDirect": "Nhắn Tin / Gửi Email Trực Tiếp"
   },
   "outro": {
-    "eyebrow": "SẴN SÀNG CHO DỰ ÁN TIẾP THEO · MONTRÉAL & REMOTE",
-    "headline": "Biến ý tưởng thành hình ảnh khó quên và kết quả thật.",
-    "reelBtn": "▶ Xem Showreel 46s",
+    "eyebrow": "MONTRÉAL & REMOTE · SẴN SÀNG CHO VAI TRÒ IN-HOUSE & STUDIO",
+    "headline": "Cùng tạo nên hình ảnh đáng nhớ — và kết quả đo được.",
+    "reelBtn": "▶ Showreel 46s",
     "directLabel": "LIÊN HỆ TRỰC TIẾP"
   }
 }

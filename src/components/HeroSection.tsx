@@ -1,101 +1,100 @@
 import { useLanguage } from '../contexts/LanguageContext';
 import { scrollToElementById } from '../utils/scroll';
 
-export default function HeroSection({
-  onNavigatePillar,
-  onOpenShowreel,
+export type WorkTabId = 'Featured' | 'Luxury' | 'Web' | 'Culinary' | 'Print';
+
+export function SiteHeader({
+  profileMode,
+  onSelectHome,
+  onNavigateWork,
+  onNavigateStory,
   onOpenCvProfile,
+  onOpenShowreel,
+  onOpenServices,
   onOpenQuote
 }: {
-  onNavigatePillar?: (targetId: string) => void;
+  profileMode: 'agency' | 'cv';
+  onSelectHome: () => void;
+  onNavigateWork: () => void;
+  onNavigateStory: () => void;
+  onOpenCvProfile: () => void;
   onOpenShowreel?: () => void;
-  onOpenCvProfile?: () => void;
+  onOpenServices?: () => void;
   onOpenQuote?: () => void;
 }) {
-  const { language, setLanguage, t, translations } = useLanguage();
+  const { language, setLanguage, translations } = useLanguage();
   const heroExtra = (translations as any)?.hero || {};
-  const marqueeItems: string[] = Array.isArray(heroExtra.marquee)
-    ? heroExtra.marquee
-    : [
-        'SGN (25) → CANADA',
-        'TYM PRODUCTION',
-        'ART DIRECTION',
-        'LUXURY PHOTOGRAPHY',
-        'AI COMMERCIAL TVC',
-        'BRAND & WEB CRO',
-        'PRINT & PRE-PRESS'
-      ];
-
-  const handleJump = (targetId: string) => {
-    if (onNavigatePillar) {
-      onNavigatePillar(targetId);
-      return;
-    }
-    void scrollToElementById(targetId, 16);
-  };
 
   return (
-    <header className="hero-masterpiece surface-grid-dark" id="top">
-      {/* Top Minimal Studio Bar with Official TYM SVG Mark */}
-      <div className="hero-topbar no-print">
-        <a href="#top" className="hero-brand-mark" aria-label="TYM Production — Ba Chanh Truc Le">
+    <div className="site-header no-print">
+      <div className="container site-header-inner">
+        <button
+          type="button"
+          className="site-brand-btn"
+          onClick={onSelectHome}
+          aria-label="Ba Chanh Truc Le — Home"
+        >
           <img
             src="/favicon.svg"
             alt=""
-            width={30}
-            height={30}
-            className="hero-brand-logo"
+            width={26}
+            height={26}
+            className="site-brand-logo"
           />
-          <span className="hero-brand-text">TYM / TRUC LE</span>
-        </a>
+          <span>
+            Truc Le<span className="site-brand-full"> · TYM</span>
+          </span>
+        </button>
 
-        <nav className="hero-nav-links" aria-label="Primary navigation">
+        <nav className="site-nav" aria-label="Primary navigation">
           <button
             type="button"
-            className="hero-nav-btn"
-            onClick={() => void scrollToElementById('about-studio', 12)}
+            className={`site-nav-link ${profileMode === 'agency' ? 'active' : ''}`}
+            onClick={onNavigateWork}
+          >
+            {heroExtra.navWork || 'Work'}
+          </button>
+          <button
+            type="button"
+            className="site-nav-link site-nav-hide-mobile"
+            onClick={onNavigateStory}
           >
             {heroExtra.navStory || 'Story'}
           </button>
           <button
             type="button"
-            className="hero-nav-btn"
-            onClick={() => handleJump('section-Luxury')}
+            className={`site-nav-link ${profileMode === 'cv' ? 'active' : ''}`}
+            onClick={onOpenCvProfile}
           >
-            {heroExtra.navWork || 'Work'}
+            {heroExtra.navCv || 'CV'}
           </button>
-          {onOpenQuote && (
+          {onOpenServices && (
             <button
               type="button"
-              className="hero-nav-btn"
-              onClick={() => handleJump('section-Services')}
+              className="site-nav-link site-nav-hide-mobile"
+              onClick={onOpenServices}
             >
               {heroExtra.navServices || 'Services'}
             </button>
           )}
-          {onOpenCvProfile && (
-            <button type="button" className="hero-nav-btn" onClick={onOpenCvProfile}>
-              {heroExtra.navCv || 'CV'}
-            </button>
-          )}
           {onOpenQuote && (
             <button
               type="button"
-              className="hero-nav-btn"
-              onClick={() => onOpenQuote()}
+              className="site-nav-link"
+              onClick={onOpenQuote}
             >
               {heroExtra.navQuote || 'Rates'}
             </button>
           )}
         </nav>
 
-        <div className="hero-topbar-right">
-          <div className="hero-lang-pills" role="group" aria-label="Language switcher">
-            {(['vi', 'en', 'fr'] as const).map((code) => (
+        <div className="site-header-right">
+          <div className="site-lang-group" role="group" aria-label="Language switcher">
+            {(['en', 'fr', 'vi'] as const).map((code) => (
               <button
                 key={code}
                 type="button"
-                className={`hero-lang-btn ${language === code ? 'active' : ''}`}
+                className={`site-lang-btn ${language === code ? 'active' : ''}`}
                 aria-pressed={language === code}
                 onClick={() => setLanguage(code)}
               >
@@ -105,210 +104,175 @@ export default function HeroSection({
           </div>
 
           {onOpenShowreel && (
-            <button type="button" className="hero-topbar-reel" onClick={onOpenShowreel}>
+            <button type="button" className="site-reel-btn" onClick={onOpenShowreel}>
               <span aria-hidden="true">▶</span>
-              <span>REEL</span>
+              <span>{heroExtra.navReel || 'Reel'}</span>
             </button>
           )}
         </div>
       </div>
+    </div>
+  );
+}
 
-      {/* Main Story-Driven Flatlay Stage: Left = Saigon (Age 25) -> Right = Canada / Montréal Craft */}
-      <div className="hero-stage">
-        {/* Golden Flight-Path Bezier Arc: SGN (10.82° N) -> YUL (45.50° N) */}
-        <svg
-          className="hero-bezier-bg"
-          viewBox="0 0 1440 760"
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          <path
-            d="M 95 615 C 320 555, 450 225, 760 280 C 1020 326, 1170 215, 1365 110"
-            stroke="rgba(235,176,62,0.34)"
-            strokeWidth="1.5"
-            strokeDasharray="6 7"
-          />
-          {/* Departure Node: SGN */}
-          <circle cx="195" cy="575" r="5" fill="#EBB03E" />
-          <circle cx="195" cy="575" r="11" stroke="rgba(235,176,62,0.4)" strokeWidth="1" />
-          {/* Arrival Node: YUL */}
-          <circle cx="1235" cy="182" r="5" fill="#FFE3A3" />
-          <circle cx="1235" cy="182" r="11" stroke="rgba(255,227,163,0.4)" strokeWidth="1" />
-          {/* Minimalist Plane Vector climbing UP-RIGHT toward Montréal, Canada */}
-          <g transform="translate(1078, 250) rotate(-25)">
-            <path
-              d="M 10 0 L -8 -7 L -4 0 L -8 7 Z"
-              fill="#EBB03E"
-            />
-          </g>
-        </svg>
+export default function HeroSection({
+  onJumpToProject,
+  onOpenShowreel,
+  onOpenServices
+}: {
+  onJumpToProject?: (projectId: string, tab: WorkTabId) => void;
+  onOpenShowreel?: () => void;
+  onOpenServices?: () => void;
+}) {
+  const { t, translations } = useLanguage();
+  const heroExtra = (translations as any)?.hero || {};
+  const proofStats: { value: string; label: string }[] = Array.isArray(
+    (translations as any)?.about?.modes?.proofStats
+  )
+    ? (translations as any).about.modes.proofStats
+    : [];
 
-        {/* 4 Bespoke Saigon (Left) & Montréal (Right) Architectural Landmark Icons */}
-        <div className="hero-flatlay-layer" aria-hidden="true">
-          {/* LEFT: SAIGON ICONIC LANDMARKS */}
-          <figure className="hero-landmark hero-landmark-benthanh">
-            <img
-              src="/Media/hero-props/sgn-benthanh.webp"
-              alt=""
-              className="hero-landmark-img"
-              width={540}
-              height={474}
-              fetchPriority="high"
-              decoding="async"
-            />
-            <figcaption className="hero-landmark-tag">SGN · BẾN THÀNH</figcaption>
-          </figure>
+  const handleWorkJump = () => {
+    void scrollToElementById('portfolio-work', 64);
+  };
 
-          <figure className="hero-landmark hero-landmark-bitexco">
-            <img
-              src="/Media/hero-props/sgn-bitexco.webp"
-              alt=""
-              className="hero-landmark-img"
-              width={440}
-              height={709}
-              decoding="async"
-            />
-            <figcaption className="hero-landmark-tag">SGN · BITEXCO</figcaption>
-          </figure>
+  const handleTileClick = (projectId: string, tab: WorkTabId) => {
+    if (onJumpToProject) {
+      onJumpToProject(projectId, tab);
+      return;
+    }
+    void scrollToElementById(`project-${projectId}`, 124);
+  };
 
-          {/* RIGHT: MONTRÉAL ICONIC LANDMARKS */}
-          <figure className="hero-landmark hero-landmark-olympic">
-            <img
-              src="/Media/hero-props/yul-olympic.webp"
-              alt=""
-              className="hero-landmark-img"
-              width={560}
-              height={474}
-              fetchPriority="high"
-              decoding="async"
-            />
-            <figcaption className="hero-landmark-tag">YUL · STADE OLYMPIQUE</figcaption>
-          </figure>
-
-          <figure className="hero-landmark hero-landmark-biosphere">
-            <img
-              src="/Media/hero-props/yul-biosphere.webp"
-              alt=""
-              className="hero-landmark-img"
-              width={520}
-              height={484}
-              decoding="async"
-            />
-            <figcaption className="hero-landmark-tag">YUL · BIOSPHÈRE</figcaption>
-          </figure>
-        </div>
-
-        {/* Centerpiece Saigon -> Montréal Story Poster */}
-        <div className="hero-poster-center">
-          <div className="hero-meta-row">
-            <span className="hero-meta-pill">
-              <span className="hero-live-dot" aria-hidden="true" />
-              {heroExtra.kickerLeft || 'DEPARTED · SAIGON (AGE 25)'}
-            </span>
-            <span className="hero-meta-dest">
-              {heroExtra.kickerRight || 'CANADA · ~10 YRS HOME'}
-            </span>
-          </div>
-
-          <div className="hero-vector-frame">
-            <span className="vector-node tl" aria-hidden="true" />
-            <span className="vector-node tr" aria-hidden="true" />
-            <span className="vector-node bl" aria-hidden="true" />
-            <span className="vector-node br" aria-hidden="true" />
-            <span className="hero-serif-stamp" aria-hidden="true">
-              10.82° N → 45.50° N
-            </span>
-            <span className="hero-dim-stamp" aria-hidden="true">
-              SGN · 2017 — YUL · 2026
+  return (
+    <header className="hero-editorial" id="top">
+      <div className="container">
+        <div className="hero-split-grid">
+          {/* Left Column: Crisp 3-Second Editorial Positioning */}
+          <div className="hero-copy-col">
+            <span className="hero-kicker">
+              {heroExtra.editorialKicker || 'MONTRÉAL, QC · CREATIVE & AI VISUAL LEAD'}
             </span>
 
-            <h1 className="hero-display-stack">
-              <span className="hero-display-line">
-                <span className="hero-display-word">
-                  {heroExtra.displayTop || 'Saigon'}
-                </span>
-                <span className="hero-display-italic">
-                  {heroExtra.displayTopAccent || 'at 25'}
-                </span>
+            <h1 className="hero-title">
+              <span className="hero-name-display">
+                {heroExtra.editorialName || 'Ba Chanh Truc Le'}
               </span>
-
-              <span className="hero-name-sticker">
-                <span className="sticker-flight-code">
-                  {heroExtra.stickerFlight || '✈ SGN → YUL · A 10-YEAR JOURNEY'}
-                </span>
-                <span className="sticker-name-main">
-                  {heroExtra.stickerName || 'BA CHANH TRUC LE'}
-                </span>
-                <span className="sticker-name-sub">
-                  {heroExtra.stickerRole || 'TYM PRODUCTION · CREATIVE PORTFOLIO'}
-                </span>
-              </span>
-
-              <span className="hero-display-line line-bottom">
-                <span className="hero-display-word">
-                  {heroExtra.displayBottom || 'Montréal'}
-                </span>
-                <span className="hero-display-italic">
-                  {heroExtra.displayBottomAccent || 'Canada'}
-                </span>
+              <span className="hero-role-serif">
+                {heroExtra.editorialSubtitle || 'Luxury Direction, Brand Systems & AI Film'}
               </span>
             </h1>
-          </div>
 
-          <p className="hero-lead-caption">
-            {heroExtra.captionLine ||
-              'Left Saigon at 25 for Canada — nearly 10 years growing from Montréal printmaking and LXR luxury studio lead to TYM Production & AI systems.'}
-          </p>
+            <p className="hero-summary">
+              {heroExtra.editorialSummary ||
+                'From Saigon at 25 to nearly 10 years in Montréal — pairing hands-on studio photography, CMYK print craft, and AI-directed production for work built to convert.'}
+            </p>
 
-          <div className="hero-cta-row">
-            <button
-              type="button"
-              className="studio-btn-primary"
-              onClick={() => handleJump('section-Luxury')}
-            >
-              {heroExtra.ctaWork || 'Explore Selected Work ↓'}
-            </button>
-            {onOpenQuote ? (
+            <div className="hero-cta-row">
               <button
                 type="button"
-                className="studio-btn-ghost"
-                onClick={() => handleJump('section-Services')}
+                className="studio-btn-primary"
+                onClick={handleWorkJump}
               >
-                {heroExtra.ctaServices || 'Services & Rate Card →'}
+                {heroExtra.ctaWork || 'Explore Selected Work ↓'}
               </button>
-            ) : (
-              onOpenCvProfile && (
+
+              {onOpenShowreel && (
                 <button
                   type="button"
                   className="studio-btn-ghost"
-                  onClick={onOpenCvProfile}
+                  onClick={onOpenShowreel}
                 >
-                  {t('about.modes.cv')} →
+                  <span aria-hidden="true">▶</span>
+                  <span>{t('hero.showreelCta')}</span>
                 </button>
-              )
-            )}
-            {onOpenShowreel && (
-              <button type="button" className="studio-btn-ghost" onClick={onOpenShowreel}>
-                ▶ {t('hero.showreelCta')}
-              </button>
-            )}
+              )}
+
+              {onOpenServices && (
+                <button
+                  type="button"
+                  className="hero-inline-link"
+                  onClick={onOpenServices}
+                >
+                  {heroExtra.ctaServices || 'Services & Rate Card →'}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: Real Shipped Work Mosaic (Zero AI Decorative Monuments) */}
+          <div className="hero-visual-mosaic" aria-label={heroExtra.mosaicAria || 'Selected flagship projects'}>
+            <button
+              type="button"
+              className="hero-mosaic-tile hero-mosaic-primary"
+              onClick={() => handleTileClick('AtelierDuNordFashion360', 'Featured')}
+            >
+              <img
+                src="/Media/atelier-du-nord/after_studio_hero_4x5.webp"
+                alt={heroExtra.mosaic1Alt || 'Atelier du Nord FW26 luxury outerwear studio lookbook'}
+                width={800}
+                height={1000}
+                fetchPriority="high"
+                decoding="async"
+                className="hero-mosaic-img"
+              />
+              <span className="hero-mosaic-caption">
+                <span className="hero-mosaic-label">Atelier du Nord</span>
+                <span className="hero-mosaic-tag">{heroExtra.mosaic1Tag || 'Fashion 360°'}</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="hero-mosaic-tile hero-mosaic-secondary tile-board"
+              onClick={() => handleTileClick('DMGAerospaceRebrand2026', 'Featured')}
+            >
+              <img
+                src="/Media/dmg-rebrand/dmg-board-01-before-after-identity.webp"
+                alt={heroExtra.mosaic2Alt || 'Usinage Mécanique D.M.G. aerospace corporate brand identity system'}
+                width={960}
+                height={600}
+                decoding="async"
+                className="hero-mosaic-img"
+              />
+              <span className="hero-mosaic-caption">
+                <span className="hero-mosaic-label">Usinage D.M.G.</span>
+                <span className="hero-mosaic-tag">{heroExtra.mosaic2Tag || 'Brand Identity'}</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="hero-mosaic-tile hero-mosaic-secondary"
+              onClick={() => handleTileClick('CaseStudyLXRStudio', 'Featured')}
+            >
+              <img
+                src="/Media/lxr-editorial/lxr-cny-lady-dior-wallet.webp"
+                alt={heroExtra.mosaic3Alt || 'LXRandCo Montréal luxury studio photography for Dior'}
+                width={800}
+                height={1000}
+                decoding="async"
+                className="hero-mosaic-img tile-lxr-center"
+              />
+              <span className="hero-mosaic-caption">
+                <span className="hero-mosaic-label">LXRandCo Studio</span>
+                <span className="hero-mosaic-tag">{heroExtra.mosaic3Tag || 'Luxury Photo'}</span>
+              </span>
+            </button>
           </div>
         </div>
-      </div>
 
-      {/* Full-Bleed Kinetic Marquee Powered by Official TYM 45° Growth Arrow */}
-      <div className="hero-marquee-bar" aria-hidden="true">
-        {[0, 1].map((loopIdx) => (
-          <div key={loopIdx} className="hero-marquee-track">
-            {marqueeItems.map((item, idx) => (
-              <span key={`${loopIdx}-${idx}`} className="marquee-item">
-                <span className="marquee-spark">↗</span>
-                <span>{item}</span>
-              </span>
+        {/* Quiet 4-Metric Proof Strip (Hairline-Separated, Zero Heavy Cards) */}
+        {proofStats.length > 0 && (
+          <div className="hero-proof-strip" aria-label="Verified career metrics">
+            {proofStats.map((stat, idx) => (
+              <div key={idx} className="hero-proof-item">
+                <span className="hero-proof-val tabular-nums">{stat.value}</span>
+                <span className="hero-proof-label">{stat.label}</span>
+              </div>
             ))}
           </div>
-        ))}
+        )}
       </div>
     </header>
   );
