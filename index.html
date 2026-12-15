@@ -78,13 +78,132 @@
         ]
       }
     </script>
+    <style>
+      @media screen {
+        html,
+        body {
+          margin: 0;
+          background-color: #111110;
+          color: #f4f1ea;
+        }
+      }
+      html.js-booting #root > .seo-boot-shell {
+        display: none;
+      }
+      .seo-boot-shell {
+        min-height: 100svh;
+        background-color: #111110;
+        color: #f4f1ea;
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.62;
+      }
+      .seo-boot-skip {
+        position: fixed;
+        top: 10px;
+        left: 12px;
+        z-index: 200;
+        padding: 0.65rem 1.15rem;
+        border-radius: 999px;
+        background: #ebb03e;
+        color: #111110;
+        font-size: 0.84rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .seo-boot-skip:where(:not(:focus-visible, :active)) {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        white-space: nowrap;
+      }
+      .seo-boot-skip:focus-visible {
+        transform: translateY(0);
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+      }
+      .seo-boot-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1.1rem 1.5rem;
+        border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+        font-size: 0.86rem;
+      }
+      .seo-boot-brand {
+        font-weight: 700;
+        color: #f4f1ea;
+      }
+      .seo-boot-meta {
+        color: #bcb7ac;
+      }
+      .seo-boot-main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+      }
+      .seo-boot-main h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+      }
+      .seo-boot-main p {
+        margin: 0 0 1rem;
+        color: #bcb7ac;
+        max-width: 68ch;
+      }
+      .seo-boot-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        font-size: 0.92rem;
+      }
+      .seo-boot-links a {
+        color: #ffe3a3;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js-booting');
+        document.addEventListener('DOMContentLoaded', function () {
+          if (root.classList.contains('js-booting')) {
+            root.classList.remove('js-booting');
+          }
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root">
-      <main style="background:#111110;color:#F2EFE9;font-family:system-ui,-apple-system,sans-serif;padding:48px 24px;max-width:960px;margin:0 auto;">
-        <h1>Ba Chanh Truc Le — Creative &amp; AI Visual Lead (Montréal, QC)</h1>
-        <p>Multidisciplinary portfolio of Ba Chanh Truc Le (Lê Bá Chánh Trực) in Montréal, Québec: Luxury Outerwear 360° Spec Campaign (Atelier du Nord FW26), LXRandCo North America Luxury Studio (150–200 SKUs/wk) &amp; 35mm Film, Aerospace Corporate Brand Identity (Usinage Mécanique D.M.G. Concept Study), Pâtisserie Dzung 0→1 Brand System &amp; 4-Language Storefront, TYM Screen 9:16 TV Signage, Google Flow / VEO AI Commercial TVCs, and Québec CMYK Pre-Press.</p>
-      </main>
+      <div class="seo-boot-shell">
+        <a href="#main-content" class="skip-link seo-boot-skip">Skip to main content</a>
+        <header class="seo-boot-header">
+          <span class="seo-boot-brand">Truc Le · TYM</span>
+          <span class="seo-boot-meta">Montréal, QC · EN / FR / VI</span>
+        </header>
+        <main id="main-content" class="seo-boot-main" tabindex="-1">
+          <h1>Ba Chanh Truc Le — Creative &amp; AI Visual Lead (Montréal, QC)</h1>
+          <p>Multidisciplinary portfolio of Ba Chanh Truc Le (Lê Bá Chánh Trực) in Montréal, Québec: Luxury Outerwear 360° Spec Campaign (Atelier du Nord FW26), LXRandCo North America Luxury Studio (150–200 SKUs/wk) &amp; 35mm Film, Aerospace Corporate Brand Identity (Usinage Mécanique D.M.G. Concept Study), Pâtisserie Dzung 0→1 Brand System &amp; 4-Language Storefront, TYM Screen 9:16 TV Signage, Google Flow / VEO AI Commercial TVCs, and Québec CMYK Pre-Press.</p>
+          <p class="seo-boot-links">
+            <a href="mailto:lebachanhtruc@gmail.com">lebachanhtruc@gmail.com</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/lebachanhtruc/" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </main>
+      </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
