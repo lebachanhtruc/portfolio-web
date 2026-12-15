@@ -155,6 +155,26 @@
     ]
   },
   {
+    "id": "DMGAerospaceRebrand2026",
+    "title": "DMG Aerospace — Brand Identity & 10-Page Editorial",
+    "category": "Web",
+    "brand": "Usinage Mécanique D.M.G. Inc. (Unofficial Concept Study)",
+    "brandShowcase": true,
+    "landscapeShowcase": true,
+    "containMedia": true,
+    "liveUrl": "/Media/dmg-rebrand/DMG_Capabilities_Report_2026_10p_Bilingual.pdf",
+    "figmaUrl": "https://www.figma.com/design/faArKccBrvovOGb1Yx9YgY",
+    "sourceUrl": "https://www.dmg-inc.ca/",
+    "pairs": [],
+    "standalone": [
+      "/Media/dmg-rebrand/dmg-board-01-before-after-identity.webp",
+      "/Media/dmg-rebrand/dmg-board-02-editorial-report-grid.webp",
+      "/Media/dmg-rebrand/dmg-board-03-b2b-collateral-system.webp",
+      "/Media/dmg-rebrand/dmg-board-04-figma-tokens-web-redesign.webp"
+    ],
+    "disableAnimation": true
+  },
+  {
     "id": "WebsiteDesignPatisserieDzung",
     "title": "Website Design & Ordering",
     "category": "Web",

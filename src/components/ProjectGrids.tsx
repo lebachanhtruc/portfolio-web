@@ -65,6 +65,11 @@ const CASE_STUDY_META: Record<string, CaseMeta> = {
     tools: ['Pr', 'Veo', '55"', 'TV'],
     swatches: ['#161615', '#D9921F', '#D9A14A', '#F4F1EA']
   },
+  DMGAerospaceRebrand2026: {
+    pill: 'BRAND IDENTITY & EDITORIAL',
+    tools: ['Ai', 'Id', 'Fg', 'CMYK'],
+    swatches: ['#0E1116', '#C83219', '#1D4ED8', '#F4F5F7']
+  },
   WebsiteDesignPatisserieDzung: {
     pill: 'BRAND SYSTEM & WEB 0→1',
     tools: ['Ai', 'Id', 'Fg', 'GA4'],
@@ -171,11 +176,15 @@ function ProjectGroup({
 
   const isWebsiteShowcase = Boolean(project.websiteShowcase);
   const isPlatformShowcase = Boolean(project.platformShowcase);
+  const isBrandShowcase = Boolean(project.brandShowcase);
   const showcaseData = isWebsiteShowcase
     ? (translations as any)?.projects?.websiteShowcase
     : null;
   const platformShowcaseData = isPlatformShowcase
     ? (translations as any)?.projects?.tymScreenShowcase
+    : null;
+  const brandShowcaseData = isBrandShowcase
+    ? (translations as any)?.projects?.dmgShowcase
     : null;
   const caseBrief = (translations as any)?.projects?.caseBriefs?.[project.id] as
     | { challenge: string; workflow: string; deliverables: string; outcome: string }
@@ -186,14 +195,18 @@ function ProjectGroup({
     deliverables: '03 / DELIVERABLES',
     outcome: '04 / OUTCOME'
   }) as { challenge: string; workflow: string; deliverables: string; outcome: string };
-  const localizedCategory = isWebsiteShowcase
-    ? t('projects.websiteShowcase.cardCategory')
-    : isPlatformShowcase
-      ? t('projects.tymScreenShowcase.cardCategory')
-      : t(`projects.tabs.${project.category}`);
+  const localizedCategory = isBrandShowcase
+    ? t('projects.dmgShowcase.cardCategory')
+    : isWebsiteShowcase
+      ? t('projects.websiteShowcase.cardCategory')
+      : isPlatformShowcase
+        ? t('projects.tymScreenShowcase.cardCategory')
+        : t(`projects.tabs.${project.category}`);
 
   const groupImpactBadge =
-    project.id === 'AICommercialTVCsGoogleFlow'
+    project.id === 'DMGAerospaceRebrand2026'
+      ? t('projects.slider.impactDmgRebrand')
+      : project.id === 'AICommercialTVCsGoogleFlow'
       ? t('projects.slider.impactAiTvcs')
       : project.id === 'CaseStudyLimeGriffintown' || project.id === 'CaseStudyShushuGastronomy'
         ? t('projects.slider.impactCulinary')
@@ -329,9 +342,9 @@ function ProjectGroup({
             </span>
           </div>
           <h3 className="project-group-title">{t(`projects.titles.${project.title}`)}</h3>
-          {(showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
+          {(brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
             <p className="case-desc-copy">
-              {showcaseData?.subtitle || platformShowcaseData?.subtitle}
+              {brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle}
             </p>
           )}
         </div>
@@ -387,6 +400,51 @@ function ProjectGroup({
             <dd className="case-brief-text">{caseBrief.outcome}</dd>
           </div>
         </dl>
+      )}
+
+      {/* Live Links & Print/Figma Actions for DMG Aerospace Concept Study */}
+      {brandShowcaseData && (
+        <div className="website-showcase-intro">
+          <div className="website-showcase-tags">
+            {(brandShowcaseData.tags as string[]).map((tag, i) => (
+              <span key={i} className="website-showcase-tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="website-showcase-actions">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-showcase-live-btn"
+              >
+                {brandShowcaseData.pdfCta}
+              </a>
+            )}
+            {project.figmaUrl && brandShowcaseData.figmaCta && (
+              <a
+                href={project.figmaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-showcase-quote-btn website-showcase-figma-btn"
+              >
+                {brandShowcaseData.figmaCta}
+              </a>
+            )}
+            {project.sourceUrl && brandShowcaseData.sourceCta && (
+              <a
+                href={project.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-showcase-quote-btn"
+              >
+                {brandShowcaseData.sourceCta}
+              </a>
+            )}
+          </div>
+        </div>
       )}
 
       {/* Live Links & Architecture Actions for Patisserie Dzung */}

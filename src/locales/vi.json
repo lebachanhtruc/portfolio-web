@@ -386,8 +386,8 @@
       },
       "Web": {
         "index": "02",
-        "title": "Website, App Trình Chiếu TV & Hệ Thống Số",
-        "subtitle": "AI-Directed Web Prototyping & Visual QA đa ngôn ngữ 0→1 (non-coder · Google 4.9★, Figma AI-Assisted 49-Var Spec, GA4/Clarity CRO, Luật 25) + nền tảng trình chiếu TV TYM Screen v2.0."
+        "title": "Nhận Diện Thương Hiệu, Ấn Phẩm, Web & Hệ Thống Số",
+        "subtitle": "Tái định vị thương hiệu B2B & ấn phẩm lưới Thụy Sĩ 12 cột (Illustrator, InDesign, Figma AI-Assisted Tokens), AI-Directed Web Prototyping & Visual QA (non-coder · GA4/Clarity CRO, Luật 25) + TYM Screen v2.0."
       },
       "Culinary": {
         "index": "03",
@@ -406,6 +406,7 @@
       "retouch": "Kéo So Sánh Trước / Sau",
       "expand": "Phóng to",
       "ariaLabel": "Thanh kéo so sánh ảnh gốc và ảnh AI",
+      "impactDmgRebrand": "Dự Án Tái Định Vị Giả Định (Non-Commissioned) · Logotype Evolution M6 · Báo Cáo Song Ngữ 10 Trang (Lưới 12 Cột) · Figma Tokens Live",
       "impactAiTvcs": "4 TVC 20s 9:16 AI Song Ngữ Đã Phát Sóng · Khóa First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Chạy Live Trên TYM Screen",
       "impactCulinary": "Nâng Cấp Hình Ảnh Menu → +12% Đơn Đặt Hàng Số YoY (Quy mô ~$2.3M/năm)",
       "impactLuxury": "150–200 SKUs/tuần (lxrco.com) · Lên Photo Lead sau 14 tháng · 2 MTL + 2 Mỹ + Lead Nhật",
@@ -433,6 +434,12 @@
         "deliverables": "Key visual Trước/Sau (9:16 & 4:5) + phim hoàn chỉnh 28s phong cách Contact Sheet 35mm (LXR · ROLL 05).",
         "outcome": "Chứng minh khả năng kiểm soát sản phẩm thật trọn vẹn từ đèn studio đến poster chiến dịch & phim dọc có âm thanh."
       },
+      "DMGAerospaceRebrand2026": {
+        "challenge": "Nhà máy gia công hàng không thật tại Montréal-Nord (Est. 1972 · 14 máy CNC, Airbus A220 & Bombardier) đang dùng song song 2 logo lệch chuẩn, web thiếu tương phản & chữ AS9100C cũ lệch badge AS9100D.",
+        "workflow": "Dự án Concept Độc Lập (Không Ủy Quyền): kiểm toán thương hiệu & tổng hợp 7 sách thiết kế kinh điển (Airey, Peters, Müller, Adams) → vẽ vector Evolution M6, 8 icon & 2 biểu đồ CNC/CMM (Illustrator), dàn trang song ngữ 12 cột (InDesign), Figma (AI-Assisted 14-Var Tokens & Web/Social Templates) + ảnh công nghiệp Google AI Studio.",
+        "deliverables": "Bộ nhận diện vector Evolution M6 D·[Flight-M]·G, báo cáo năng lực PDF 10 trang FR/EN (bleed 0.125\" + script .jsx), banner 33\"×80\", LinkedIn carousel 4 slide, pitch deck 16:9 & file Figma sống.",
+        "outcome": "Chứng minh trọn vẹn năng lực Graphic Design thuần B2B (nhận diện, typography lưới Thụy Sĩ, chế bản song ngữ OQLF, WCAG AA/AAA & bàn giao Figma) ngoài mảng F&B."
+      },
       "WebsiteDesignPatisserieDzung": {
         "challenge": "Xây thương hiệu bánh & ẩm thực Việt tại Brossard từ 0→1 đồng bộ trên in ấn, TV 4K tại tiệm, social, QR bao bì & web 4 ngôn ngữ.",
         "workflow": "Trực tiếp thiết kế nhận diện, poster song ngữ & typography (Illustrator, InDesign, Lightroom, Photoshop); Figma (AI-Assisted 49-Var Spec) + AI-Directed Web Prototyping & Visual QA (non-coder).",
@@ -459,6 +466,7 @@
       }
     },
     "titles": {
+      "DMG Aerospace — Brand Identity & 10-Page Editorial": "Usinage Mécanique D.M.G. — Nhận Diện Hàng Không & Báo Cáo 10 Trang",
       "AI Commercial TVCs (Google Flow / VEO)": "TVC Thương Mại AI (9:16 · Google Flow / VEO)",
       "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Trình Chiếu TV & Studio Cloud",
       "Sensory Experience": "Trải Nghiệm Đa Giác Quan",
@@ -475,6 +483,21 @@
       "LXR Studio Campaigns": "Bộ Ảnh Chiến Dịch Studio Hàng Hiệu",
       "Still Life Essence": "Tĩnh Vật & Nghệ Thuật Đô Thị",
       "Cinematic Motion": "Chuyển Động Điện Ảnh"
+    },
+    "dmgShowcase": {
+      "subtitle": "Dự Án Concept Tái Định Vị Độc Lập (Không Ủy Quyền & Không Liên Kết với Usinage Mécanique D.M.G. Inc.): chuẩn hóa hình ảnh cho xưởng gia công hàng không 54 năm tại Montréal-Nord (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 chứng chỉ BAPS/QD) qua logotype đặt riêng Evolution M6 D·[Flight-M]·G, báo cáo năng lực song ngữ 10 trang lưới 12 cột, bộ ấn phẩm B2B đa định dạng & hệ thống Figma sống.",
+      "tags": [
+        "Concept Study Độc Lập · Non-Commissioned",
+        "Logotype Vector Evolution M6 · D·[Flight-M]·G",
+        "Báo Cáo PDF Song Ngữ 10 Trang (Lưới 12 Cột)",
+        "Figma (AI-Assisted 14 Vars · 13 Components)",
+        "Banner 33\"×80\" + LinkedIn 4:5 + Deck 16:9",
+        "WCAG AA/AAA · OQLF FR/EN · 0% Lorem Ipsum"
+      ],
+      "pdfCta": "Đọc Báo Cáo PDF 10 Trang ↗",
+      "figmaCta": "Mở File Figma Hệ Thống Live ↗",
+      "sourceCta": "Xem dmg-inc.ca Gốc (Trước) ↗",
+      "cardCategory": "Nhận Diện B2B & Ấn Phẩm Biên Tập"
     },
     "websiteShowcase": {
       "subtitle": "Định hướng 0→1 cho Pâtisserie Dzung (spec sáng tạo & visual QA, non-coder): Figma (AI-Assisted 49-Var Spec, 9 họ Auto-Layout), Google Business 4.9★ (127 đánh giá), web 4 ngôn ngữ qua AI (SEO /menu, /desserts), QR bao bì O2O, A/B Test GA4 + Clarity & chuẩn Luật 25 Québec.",
@@ -577,6 +600,10 @@
         "menu-tinh-demo": "Menu Mặt Ngoài & Bảng Giá",
         "menu-tinh-trong": "Menu Mặt Trong Chi Tiết",
         "decal-kinh-demo": "Thi Công Decal Kính Mặt Tiền",
+        "dmg-board-01-before-after-identity": "01 · Kiểm Toán, Logotype Evolution M6, Lưới Quang Học, Bảng Màu CMYK WCAG & 8 Icon Vector",
+        "dmg-board-02-editorial-report-grid": "02 · Báo Cáo Năng Lực 10 Trang FR/EN, Lưới Thụy Sĩ 12 Cột & Biểu Đồ CNC/CMM",
+        "dmg-board-03-b2b-collateral-system": "03 · Standee Hội Chợ 33\"×80\", LinkedIn Carousel 4:5 & Pitch Deck B2B 16:9",
+        "dmg-board-04-figma-tokens-web-redesign": "04 · Figma Brand Tokens Live (14 Vars, 13 Components) & Tái Thiết Kế Hero dmg-inc.ca",
         "patisserie-dzung-brand-system-2026": "Brand System (CMYK/Hex, Hệ Chữ) & Bộ Poster Thật TV 4K / Lễ 2026",
         "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Họ Component) & O2O QR",
         "patisserie-dzung-home": "Trang Chủ Hero Video & Đa Ngôn Ngữ",

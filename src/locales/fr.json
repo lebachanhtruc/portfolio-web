@@ -386,8 +386,8 @@
       },
       "Web": {
         "index": "02",
-        "title": "Sites Web, Affichage TV & Systèmes Digitaux",
-        "subtitle": "Prototypage web multilingue 0→1 dirigé par IA & QA visuel (non-codeur · Google 4,9★, Figma Spec 49 Vars Assistée IA, GA4/Clarity CRO, Loi 25) + plateforme d’affichage TV TYM Screen v2.0."
+        "title": "Identité de Marque, Éditorial, Web & Systèmes",
+        "subtitle": "Refonte corporative B2B & édition suisse 12 colonnes (Illustrator, InDesign, Figma Tokens Assistés IA), prototypage web 0→1 & QA visuel (non-codeur · GA4/Clarity CRO, Loi 25) + TYM Screen v2.0."
       },
       "Culinary": {
         "index": "03",
@@ -406,6 +406,7 @@
       "retouch": "Comparaison Avant / Après",
       "expand": "Agrandir",
       "ariaLabel": "Curseur de comparaison avant et après",
+      "impactDmgRebrand": "Étude de Concept Non Commanditée · Logotype Evolution M6 · Rapport Bilingue 10 Pages (Grille Suisse 12 Col.) · Tokens Figma Live",
       "impactAiTvcs": "4 TVC 20s 9:16 IA Bilingues Livrés · First-Frame → Last-Frame Verrouillés (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · En Direct sur TYM Screen",
       "impactCulinary": "Refonte Visuelle Menu → +12 % Commandes Digitales YoY (~2,3 M$/an d'opérations)",
       "impactLuxury": "150–200 SKUs/sem. (lxrco.com) · Promu Photo Lead en 14 mois · 2 MTL + 2 É.-U. + Lead Japon",
@@ -433,6 +434,12 @@
         "deliverables": "Visuels éditoriaux Avant/Après (9:16 & 4:5) + film 28s Planche Contact 35mm (LXR · ROLL 05).",
         "outcome": "Démontre la maîtrise complète du produit réel, de l'éclairage studio jusqu'à l'affiche et la vidéo verticale mixée."
       },
+      "DMGAerospaceRebrand2026": {
+        "challenge": "Manufacturier aérospatial réel à Montréal-Nord (Est. 1972 · 14 CNC, Airbus A220 & Bombardier) pénalisé par 2 logos incohérents, un en-tête à faible contraste et un texte AS9100C obsolète face au badge AS9100D.",
+        "workflow": "Étude de Concept Non Commanditée : audit de marque & synthèse de 7 ouvrages (Airey, Peters, Müller, Adams) → logotype vectoriel Evolution M6, 8 icônes & 2 graphiques CNC/CMM (Illustrator), édition bilingue 12 colonnes (InDesign), Figma (Tokens 14 Vars & Maquettes Assistés IA) + visuels industriels Google AI Studio.",
+        "deliverables": "Identité vectorielle Evolution M6 D·[Flight-M]·G, rapport PDF FR/EN 10 pages (fond perdu 0,125\" + script .jsx), bannière 33\"×80\", carrousel LinkedIn 4 vues, pitch deck 16:9 et fichier Figma en direct.",
+        "outcome": "Démontre la maîtrise complète d'un système corporatif B2B suisse, la typographie éditoriale bilingue OQLF, la gouvernance WCAG AA/AAA et le transfert numérique hors restauration."
+      },
       "WebsiteDesignPatisserieDzung": {
         "challenge": "Créer de 0→1 l'identité d'une pâtisserie/street-food à Brossard sur imprimés, TV 4K en boutique, réseaux sociaux, QR emballage et site 4 langues.",
         "workflow": "Charte graphique, affiches bilingues et typographie (Illustrator, InDesign, Lightroom, Photoshop) ; Figma (Spec 49 Vars Assistée IA) + prototypage web dirigé par IA & QA visuel (non-codeur).",
@@ -459,6 +466,7 @@
       }
     },
     "titles": {
+      "DMG Aerospace — Brand Identity & 10-Page Editorial": "Usinage Mécanique D.M.G. — Identité Aérospatiale & Rapport 10 Pages",
       "AI Commercial TVCs (Google Flow / VEO)": "TVC Commerciaux IA (9:16 · Google Flow / VEO)",
       "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Affichage TV & Studio Cloud",
       "Sensory Experience": "Expérience Sensorielle",
@@ -475,6 +483,21 @@
       "LXR Studio Campaigns": "Campagnes Studio Créatives Luxe",
       "Still Life Essence": "Nature Morte & Étude Urbaine",
       "Cinematic Motion": "Mouvement Cinématographique"
+    },
+    "dmgShowcase": {
+      "subtitle": "Refonte Conceptuelle Non Commanditée (Sans affiliation avec Usinage Mécanique D.M.G. Inc.) : unification d'un « Speed Shop » aérospatial de Montréal-Nord établi depuis 1972 (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 BAPS/QD) via le logotype sur mesure Evolution M6 D·[Flight-M]·G, un rapport de capacités bilingue 10 pages sur grille 12 colonnes, des imprimés/sociaux B2B et un système Figma en direct.",
+      "tags": [
+        "Étude Conceptuelle Non Commanditée",
+        "Logotype Vectoriel Evolution M6 · D·[M]·G",
+        "PDF Bilingue 10 Pages (Grille Suisse 12 Col.)",
+        "Figma (14 Variables · 13 Composants IA)",
+        "Bannière 33\"×80\" + LinkedIn 4:5 + Deck 16:9",
+        "WCAG AA/AAA · OQLF FR/EN · Zéro Lorem Ipsum"
+      ],
+      "pdfCta": "Lire le Rapport PDF 10 Pages ↗",
+      "figmaCta": "Ouvrir le Système Figma Live ↗",
+      "sourceCta": "Site dmg-inc.ca Actuel (Avant) ↗",
+      "cardCategory": "Identité Corporative & Éditorial"
     },
     "websiteShowcase": {
       "subtitle": "Piloté de 0→1 pour Pâtisserie Dzung (specs créatives & QA visuel, non-codeur) : Figma (Spec 49 Vars Assistée IA, 9 familles Auto-Layout), fiche Google 4,9★ (127 avis), site vitrine 4 langues dirigé par IA (SEO /menu, /desserts), QR O2O, tests A/B GA4 + Clarity & conformité Loi 25.",
@@ -577,6 +600,10 @@
         "menu-tinh-demo": "Maquette Menu Extérieur",
         "menu-tinh-trong": "Maquette Menu Intérieur",
         "decal-kinh-demo": "Pose de Décalque sur Vitrine",
+        "dmg-board-01-before-after-identity": "01 · Audit, Logotype Evolution M6, Grille Optique, Palette CMJN WCAG & 8 Icônes Vectorielles",
+        "dmg-board-02-editorial-report-grid": "02 · Rapport Bilingue 10 Pages, Grille Suisse 12 Colonnes & Graphiques CNC/CMM",
+        "dmg-board-03-b2b-collateral-system": "03 · Bannière Salon 33\"×80\", Carrousel LinkedIn 4:5 & Pitch Deck OEM 16:9",
+        "dmg-board-04-figma-tokens-web-redesign": "04 · Tokens Figma Live (14 Vars, 13 Composants) & Refonte Hero dmg-inc.ca Avant/Après",
         "patisserie-dzung-brand-system-2026": "Charte Graphique (CMJN/Hex, Typo) & Affiches Réelles TV 4K / Fêtes",
         "patisserie-dzung-figma-uxui": "Figma (Spec 49 Vars Assistée IA, 9 Composants) & QR O2O",
         "patisserie-dzung-home": "Hero Vidéo & Changement de Langue",

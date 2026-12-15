@@ -386,8 +386,8 @@
       },
       "Web": {
         "index": "02",
-        "title": "Websites, TV Signage Apps & Digital Systems",
-        "subtitle": "AI-directed 0→1 multilingual websites & visual QA (non-coder · 4.9★ GBP, Figma AI-Assisted 49-Var Spec, GA4/Clarity CRO, Law 25) + TYM Screen v2.0 retail TV display platform."
+        "title": "Brand Identity, Editorial, Web & Digital Systems",
+        "subtitle": "Corporate B2B rebranding & 12-col Swiss editorial print (Illustrator, InDesign, Figma AI-Assisted Tokens), 0→1 multilingual websites & visual QA (non-coder · GA4/Clarity CRO, Law 25) + TYM Screen v2.0."
       },
       "Culinary": {
         "index": "03",
@@ -406,6 +406,7 @@
       "retouch": "Before & After Retouch",
       "expand": "Expand",
       "ariaLabel": "Before and after comparison slider",
+      "impactDmgRebrand": "Unofficial Rebrand / Concept Study · Evolution M6 Logotype · 10-Page Bilingual Editorial (12-Col Swiss Grid) · Live Figma Tokens",
       "impactAiTvcs": "4 Shipped 20s Bilingual 9:16 AI TVCs · Locked First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Live on TYM Screen",
       "impactCulinary": "Visual Merchandising Overhaul → +12% YoY Digital Booked Orders (~$2.3M/yr ops)",
       "impactLuxury": "150–200 SKUs/wk (lxrco.com) · Promoted to Photo Lead in 14m · 2 MTL + 2 US + Japan Lead",
@@ -433,6 +434,12 @@
         "deliverables": "Before/After editorial key visuals (9:16 & 4:5) + finished 28s 35mm Contact Sheet campaign film (LXR · ROLL 05).",
         "outcome": "Proves end-to-end luxury fidelity from live camera lighting to composited campaign artwork & audio-mixed vertical motion."
       },
+      "DMGAerospaceRebrand2026": {
+        "challenge": "Real Montréal-Nord aerospace manufacturer (Est. 1972 · 14 CNC, Airbus A220 & Bombardier) runs 2 conflicting legacy logos, low-contrast web nav, and stale AS9100C copy vs live AS9100D badge.",
+        "workflow": "Unofficial Concept Study (Non-Commissioned): brand audit & 7-book synthesis (Airey, Peters, Müller, Adams) → custom vector Evolution M6 logotype, 8 icons & 2 CNC/CMM charts (Illustrator), 12-col bilingual editorial (InDesign), Figma (AI-Assisted 14-Var Tokens & Web/Social Templates) + Google AI Studio industrial imagery.",
+        "deliverables": "Evolution M6 D·[Flight-M]·G vector identity kit, 10-page FR/EN Capabilities PDF (0.125\" bleed + .jsx setup), 33\"×80\" banner, 4-slide LinkedIn carousel, 16:9 OEM pitch deck & live Figma system.",
+        "outcome": "Demonstrates end-to-end B2B Swiss corporate branding, OQLF bilingual editorial typography, WCAG AA/AAA governance & digital handoff outside F&B."
+      },
       "WebsiteDesignPatisserieDzung": {
         "challenge": "Build a Brossard bakery & street-food brand from 0→1 across print, in-store 4K TV signage, social, packaging QR & 4-language ordering.",
         "workflow": "Hands-on brand kit, bilingual posters & typography (Illustrator, InDesign, Lightroom, Photoshop); Figma (AI-Assisted 49-Var Spec) + AI-directed web prototyping & visual QA (non-coder).",
@@ -459,6 +466,7 @@
       }
     },
     "titles": {
+      "DMG Aerospace — Brand Identity & 10-Page Editorial": "Usinage Mécanique D.M.G. — Aerospace Brand Identity & 10-Page Editorial",
       "AI Commercial TVCs (Google Flow / VEO)": "AI Commercial TVCs (9:16 · Google Flow / VEO)",
       "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Retail TV Signage & Studio",
       "Sensory Experience": "Sensory Experience",
@@ -475,6 +483,21 @@
       "LXR Studio Campaigns": "Luxury Creative Studio Campaigns",
       "Still Life Essence": "Still Life & Street Study",
       "Cinematic Motion": "Cinematic Motion"
+    },
+    "dmgShowcase": {
+      "subtitle": "Unofficial Rebrand / Concept Study (Non-Commissioned & Not Affiliated with Usinage Mécanique D.M.G. Inc.): unifying a 54-year Montréal-Nord aerospace Speed Shop (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 BAPS/QD) through the bespoke Evolution M6 D·[Flight-M]·G logotype, a 10-page 12-column bilingual capabilities report, multi-format B2B print/social collateral, and a live Figma token & web redesign system.",
+      "tags": [
+        "Unofficial Concept Study · Non-Commissioned",
+        "Evolution M6 · D·[Flight-M]·G Vector Mark",
+        "10-Page FR/EN PDF (12-Col Swiss Grid)",
+        "Figma (AI-Assisted 14 Vars · 13 Components)",
+        "33\"×80\" Print + LinkedIn 4:5 + 16:9 Deck",
+        "WCAG AA/AAA · OQLF FR/EN · Zero Lorem Ipsum"
+      ],
+      "pdfCta": "Read 10-Page Bilingual PDF ↗",
+      "figmaCta": "Open Live Figma System ↗",
+      "sourceCta": "Original dmg-inc.ca (Before) ↗",
+      "cardCategory": "Corporate Brand Identity & Editorial"
     },
     "websiteShowcase": {
       "subtitle": "Directed 0→1 for Pâtisserie Dzung (creative specs & visual QA, non-coder): Figma (AI-Assisted 49-Var Spec, 9 Auto-Layout families), 4.9★ Google profile (127 reviews), AI-directed 4-language storefront (/menu, /desserts SEO), O2O QR, GA4 + Clarity A/B testing & Québec Law 25.",
@@ -577,6 +600,10 @@
         "menu-tinh-demo": "Printed & TV Menu Front Layout",
         "menu-tinh-trong": "Printed & TV Menu Inside Layout",
         "decal-kinh-demo": "Storefront Window Decal Install",
+        "dmg-board-01-before-after-identity": "01 · Brand Audit, Evolution M6 Logotype, Optical Grid, WCAG CMYK Palette & 8 Vector Icons",
+        "dmg-board-02-editorial-report-grid": "02 · 10-Page Bilingual Capabilities Report, 12-Column Swiss Grid Overlay & CNC/CMM Charts",
+        "dmg-board-03-b2b-collateral-system": "03 · 33\"×80\" Trade-Show Pull-Up Banner, LinkedIn 4:5 Carousel & 16:9 OEM Pitch Deck",
+        "dmg-board-04-figma-tokens-web-redesign": "04 · Live Figma Brand Tokens (14 Vars, 13 Components) & Before/After dmg-inc.ca Web Hero",
         "patisserie-dzung-brand-system-2026": "Brand Identity Sheet (CMYK/Hex, Typography) & Live 4K TV / Holiday Posters",
         "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Components) & O2O QR",
         "patisserie-dzung-home": "Hero Cinema Video & 4-Language Switcher",
