@@ -55,7 +55,7 @@
     "stickerName": "BA CHANH TRUC LE",
     "stickerRole": "TYM PRODUCTION · CREATIVE PORTFOLIO",
     "captionLine": "Left Saigon at 25 for Canada — nearly 10 years growing from Montréal printmaking and LXR luxury studio lead to TYM Production & AI systems.",
-    "ctaWork": "Explore Selected Work ↓",
+    "ctaWork": "Selected Work ↓",
     "ctaServices": "Services & Rates →",
     "marquee": [
       "SGN (25) → CANADA",
@@ -196,12 +196,12 @@
           {
             "tag": "Live CRO",
             "title": "50/50 Hero CTA A/B Experiment",
-            "desc": "Built a persistent client-side split test (Call-First vs. Menu-First) assigning users via localStorage and segmenting outcomes through GA4 user property ab_hero_cta & Clarity custom tags."
+            "desc": "Directed a persistent client-side split test (Call-First vs. Menu-First) assigning users via localStorage and segmenting outcomes through GA4 user property ab_hero_cta & Clarity custom tags."
           },
           {
             "tag": "Local SEO & O2O",
             "title": "4.9★ GBP (127 Reviews), IG Business & UTMs",
-            "desc": "Built Google Business Profile from 0 to 4.9★ (127 reviews), shipped a 15-item Native GBP Menu & static SEO catalog routes (/menu, /desserts), optimized Instagram Business, O2O packaging QR (/goi-bo), GSC & 5 branded UTMs (/maps, /ig, /fb, /qr)."
+            "desc": "Grew Google Business Profile from 0 to 4.9★ (127 reviews), shipped a 15-item Native GBP Menu & static SEO catalog routes (/menu, /desserts), optimized Instagram Business, O2O packaging QR (/goi-bo), GSC & 5 branded UTMs (/maps, /ig, /fb, /qr)."
           },
           {
             "tag": "Law 25",

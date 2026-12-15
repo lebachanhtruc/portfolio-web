@@ -32,7 +32,7 @@ export default function Footer({
       <div className="container">
         <div className="footer-outro-center">
           <div className="footer-brand-row">
-            <img src="/favicon.svg" alt="" width={36} height={36} className="footer-logo-img" />
+            <img src="/favicon.svg?v=2" alt="" width={36} height={36} className="footer-logo-img" />
             <span className="footer-editorial-eyebrow">
               {outro.eyebrow || t('footer.eyebrow')}
             </span>

@@ -1061,7 +1061,7 @@ export default function ProjectGrids({
                   </>
                 )}
                 <form method="dialog">
-                  <button type="submit" className="dialog-close-btn">
+                  <button type="submit" autoFocus className="dialog-close-btn">
                     ✕ {t('projects.lightbox.close')}
                   </button>
                 </form>

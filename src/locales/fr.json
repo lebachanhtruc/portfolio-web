@@ -4,17 +4,17 @@
     "agencyRole": "TYM PRODUCTION • STUDIO CRÉATIF & CROISSANCE",
     "scrollCue": "DÉFILER POUR EXPLORER",
     "scrollAria": "Défiler vers Studio & Services",
-    "showreelCta": "Voir le Reel (46s)",
-    "showreelBadge": "REEL 2026",
-    "showreelTitle": "Showreel Créatif & Systèmes IA 2026",
-    "showreelSubtitle": "LXRandCo Luxe BTS · Culinaire IA (+12 % YoY) · Menus 4K · TV Vitrine 55\" · Web Conversion & Print",
+    "showreelCta": "Bande démo (46s)",
+    "showreelBadge": "DÉMO 2026",
+    "showreelTitle": "Bande Démo Créative & Systèmes IA 2026",
+    "showreelSubtitle": "LXRandCo Luxe BTS · Culinaire IA (+12 % a/a) · Menus 4K · TV Vitrine 55\" · Web Conversion & Imprimé",
     "showreelClose": "Fermer",
     "showreelChapters": [
       "01 E-Com Luxe (LXR)",
-      "02 Culinaire IA (+12 % YoY)",
+      "02 Culinaire IA (+12 % a/a)",
       "03 Menus Animés 4K",
       "04 TV Vitrine & Reels",
-      "05 Web Conversion & Print"
+      "05 Web Conversion & Imprimé"
     ],
     "kilnAria": "Piliers créatifs en vedette",
     "kiln": [
@@ -33,14 +33,14 @@
       {
         "eyebrow": "03 / CULINAIRE & VIDÉO IA",
         "title": "Culinaire IA.",
-        "desc": "4 TVC 20s 9:16 Google Flow/VEO livrés, shooting sur place & motion 4K (+12 % commandes YoY).",
+        "desc": "4 TVC 20s 9:16 Google Flow/VEO livrés, shooting sur place & motion 4K (+12 % commandes a/a).",
         "cta": "Voir 4 TVC IA & Avant/Après →"
       },
       {
-        "eyebrow": "04 / PRINT",
-        "title": "Print & Ops.",
+        "eyebrow": "04 / IMPRIMÉ",
+        "title": "Imprimé & Ops.",
         "desc": "Prépresse CMJN Montréal, emballage bilingue FR/EN, cahier 21 pages InDesign & menus.",
-        "cta": "Voir l'Archive Print →"
+        "cta": "Voir l'Archive Imprimée →"
       }
     ],
     "navStory": "Parcours",
@@ -55,7 +55,7 @@
     "stickerName": "BA CHANH TRUC LE",
     "stickerRole": "TYM PRODUCTION · PORTFOLIO CRÉATIF",
     "captionLine": "Parti de Saïgon à 25 ans pour le Canada — près de 10 ans bâtis à Montréal, de l’imprimerie DEP et du luxe LXR à TYM Production & l’IA.",
-    "ctaWork": "Explorer les Projets ↓",
+    "ctaWork": "Voir les Projets ↓",
     "ctaServices": "Services & Tarifs →",
     "marquee": [
       "SGN (25) → CANADA",
@@ -64,12 +64,12 @@
       "PHOTOGRAPHIE LUXE",
       "TVC COMMERCIAL IA",
       "WEB & CRO",
-      "PRINT & PRÉPRESSE"
+      "IMPRIMÉ & PRÉPRESSE"
     ],
     "displayTopAccent": "à 25 ans",
     "displayBottomAccent": "Canada",
     "stickerFlight": "✈ SGN → YUL · 2017–2026 · PRÈS DE 10 ANS",
-    "navReel": "Reel",
+    "navReel": "Démo",
     "editorialKicker": "MONTRÉAL, QC · LEAD CRÉATIF & VISUELS IA",
     "editorialName": "Ba Chanh Truc Le",
     "editorialSubtitle": "Direction Luxe, Identité de Marque & Film IA",
@@ -93,7 +93,7 @@
       "ctaSwitchAgency": "← Retour au Studio & Projets",
       "ctaExpandStudio": "Découvrir le Studio & BTS ↓",
       "ctaCollapseStudio": "Masquer le Studio ↑",
-      "teaserSummary": "Photo Lead LXR (150–200 SKUs/sem.) · 4 TVC IA 9:16 Livrés · TYM Screen v2.0 (TV v1.9.0) · +12 % YoY (~2,3 M$) · FR / EN / VI",
+      "teaserSummary": "Photo Lead LXR (150–200 SKUs/sem.) · 4 TVC IA 9:16 Livrés · TYM Screen v2.0 (TV v1.9.0) · +12 % a/a (~2,3 M$) · FR / EN / VI",
       "agencyHeadline": "Un savoir-faire visuel pensé pour la croissance commerciale",
       "agencyLead": "De la direction photo luxe en Amérique du Nord chez LXR aux marques culinaires de Montréal — combinant photographie studio, vidéo commerciale IA Google Flow / VEO, sites web CRO multilingues, affichage TV cloud (TYM Screen) et prépresse CMJN sous un même toit.",
       "btsCaption": "EN STUDIO · MONTRÉAL",
@@ -107,8 +107,8 @@
           "label": "20s 9:16 Google Flow/VEO"
         },
         {
-          "value": "+12%",
-          "label": "Commandes YoY (~2,3 M$)"
+          "value": "+12 %",
+          "label": "Commandes a/a (~2,3 M$)"
         },
         {
           "value": "4,9★",
@@ -155,13 +155,13 @@
     },
     "builder": {
       "headline": "Marketing, Opérations Créatives & Systèmes IA — Ancrés dans le P&L",
-      "lead": "Diplômé en Marketing (B.A.), Infographiste formé à Montréal (DEP) et ex-Photography Lead chez LXRandCo (150–200 SKUs/sem., 2 MTL + 2 É.-U. + alignement Japon), combinant Adobe Lightroom, Illustrator & InDesign en pratique directe (plus Photoshop & Premiere Pro) sur 3,5 ans de production imprimée, signalétique, menus & photo (~2,3 M$/an, +12 % YoY) avec GA4/Clarity CRO, Figma (Spec 49 Vars Assistée IA) et prototypage web dirigé par IA & QA visuel (non-codeur · PSPO I).",
+      "lead": "Diplômé en Marketing (B.A.), Infographiste formé à Montréal (DEP) et ex-Photography Lead chez LXRandCo (150–200 SKUs/sem., 2 MTL + 2 É.-U. + alignement Japon), combinant Adobe Lightroom, Illustrator & InDesign en pratique directe (plus Photoshop & Premiere Pro) sur 3,5 ans de production imprimée, signalétique, menus & photo (~2,3 M$/an, +12 % a/a) avec GA4/Clarity CRO, Figma (Spec 49 Vars Assistée IA) et prototypage web dirigé par IA & QA visuel (non-codeur · PSPO I).",
       "approachLabel": "Méthode IA Honnête (Sans Prétention)",
       "approachText": "Non-codeur (zéro code manuel) : je pilote la direction créative, les specs visuelles, la télémétrie CRO, les règles métier et le QA d'acceptation — en dirigeant Google AI Studio & Google Antigravity sous discipline Backlog/DoD (PSPO I), en séparant le LLM des calculs déterministes et en vérifiant chaque rendu en direct.",
       "metrics": [
         {
-          "value": "+12%",
-          "label": "Commandes digitales YoY",
+          "value": "+12 %",
+          "label": "Commandes digitales a/a",
           "sub": "Optimisation pub ROI & refonte photo menu sur 2,3 M$+ de revenus"
         },
         {
@@ -283,7 +283,7 @@
             "Microsoft Clarity Heatmaps & Enregistrements",
             "Tests A/B 50/50 & Attribution UTM Courte",
             "Google Search Console, Schémas SEO & Loi 25",
-            "ROI Publicitaire (+12 % YoY) & QR O2O",
+            "ROI Publicitaire (+12 % a/a) & QR O2O",
             "Suite Adobe (pratique directe) : Lr, Ai, Id (fort) · Ps, Pr (production) · Ae (base)"
           ]
         },
@@ -292,7 +292,7 @@
           "badge": "Opérations · PSPO I",
           "items": [
             "Direction Photo Am. du Nord — 2 MTL + 2 É.-U. + Lead Japon (LXR, 150–200 SKUs/sem.)",
-            "Print, Signalétique, Menus, TV & Ops Multi-Sites (~2,3 M$ · 20 500+ Commandes)",
+            "Impression, Signalétique, Menus, TV & Ops Multi-Sites (~2,3 M$ · 20 500+ Commandes)",
             "Pilotage Google AI Studio & Google Antigravity",
             "Product Backlog, Critères d'Acceptation & DoD (PSPO I — 91,3 %)",
             "APIs POS & Livraison (Lightspeed MEV-WEB, UberEats, ALCE)",
@@ -357,11 +357,11 @@
     "timeline": {
       "t1": {
         "role": "Designer Multimédia & Visuel IA Senior (Temps partiel 2019–2025 · Temps plein 01/2026–Présent · Indépendant / Contrat)",
-        "desc": "Livraison de 4 TVC 20s 9:16 IA multilingues via paires First-Frame → Last-Frame verrouillées (1440×2560) sous Midjourney & Google AI Studio, animées avec Google Flow / VEO et finalisées dans Photoshop & Premiere Pro. Direction créative, specs visuelles et QA d'acceptation pour Pâtisserie Dzung 0→1 (01/2026–Présent : Figma Spec 49 Vars Assistée IA, site 4 langues dirigé par IA avec routes SEO /menu & /desserts, QR O2O, test A/B 50/50, GA4/Clarity/Looker Studio, Loi 25, Google 4,9★ / 127 avis), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + showreel 46s, et Lime Payroll Enterprise (02/2026, via Google AI Studio & Google Antigravity — specs & QA d'acceptation, non-codeur, -85 % temps de paie, 4h+ → 30 min, 20+ employés). Mandats sélectifs à temps partiel (2019–2025), incluant la conception d’affichage TV vitrine pour Somii Sushi Bar."
+        "desc": "Livraison de 4 TVC 20s 9:16 IA multilingues via paires First-Frame → Last-Frame verrouillées (1440×2560) sous Midjourney & Google AI Studio, animées avec Google Flow / VEO et finalisées dans Photoshop & Premiere Pro. Direction créative, specs visuelles et QA d'acceptation pour Pâtisserie Dzung 0→1 (01/2026–Présent : Figma Spec 49 Vars Assistée IA, site 4 langues dirigé par IA avec routes SEO /menu & /desserts, QR O2O, test A/B 50/50, GA4/Clarity/Looker Studio, Loi 25, Google 4,9★ / 127 avis), TYM Screen v2.0 (TV v1.9.0), lebachanhtruc.ca + bande démo 46s, et Lime Payroll Enterprise (02/2026, via Google AI Studio & Google Antigravity — specs & QA d'acceptation, non-codeur, -85 % temps de paie, 4h+ → 30 min, 20+ employés). Mandats sélectifs à temps partiel (2019–2025), incluant la conception d’affichage TV vitrine pour Somii Sushi Bar."
       },
       "t2": {
-        "role": "Responsable Opérations — Design Visuel Interne, Production Print & Croissance Digitale",
-        "desc": "Pilotage de 4 volets visuels sur les deux bannières (~2,3 M$/an, 20 500+ commandes) : (1) stylisme, photo culinaire & refonte visuelle complète des menus (Lightroom/Photoshop), générant +12 % YoY de commandes UberEats (~50 % du revenu) ; (2) gestion imprimée de bout en bout avec imprimeurs externes (menus salle, pour emporter, extérieurs, affiches vitrine grand format & bannières — fonds perdus, couleurs, épreuves) ; (3) création de décalques vitrine (Illustrator/Photoshop) avec pose sur place ; (4) diaporamas/menus TV en salle et mises à jour visuelles/menus sur les sites web existants des restaurants. Formation de 20+ employés (SOP/QA photo), intégration UberEats/ALCE vers Lightspeed K-Series, résolution MEV-WEB Revenu Québec au coût fournisseur (~187h & 3 150 $+/an économisés)."
+        "role": "Responsable Opérations — Design Visuel Interne, Production Imprimée & Croissance Digitale",
+        "desc": "Pilotage de 4 volets visuels sur les deux bannières (~2,3 M$/an, 20 500+ commandes) : (1) stylisme, photo culinaire & refonte visuelle complète des menus (Lightroom/Photoshop), générant +12 % a/a de commandes UberEats (~50 % du revenu) ; (2) gestion imprimée de bout en bout avec imprimeurs externes (menus salle, pour emporter, extérieurs, affiches vitrine grand format & bannières — fonds perdus, couleurs, épreuves) ; (3) création de décalques vitrine (Illustrator/Photoshop) avec pose sur place ; (4) diaporamas/menus TV en salle et mises à jour visuelles/menus sur les sites web existants des restaurants. Formation de 20+ employés (SOP/QA photo), intégration UberEats/ALCE vers Lightspeed K-Series, résolution MEV-WEB Revenu Québec au coût fournisseur (~187h & 3 150 $+/an économisés)."
       },
       "t3": {
         "role": "Photography Lead – Amérique du Nord (01/2022–06/2022) & Photographe (10/2020–01/2022)",
@@ -386,7 +386,7 @@
       "Luxury": "Luxe",
       "Web": "Marque & Web",
       "Culinary": "Culinaire & IA",
-      "Print": "Print",
+      "Print": "Imprimé",
       "AI x Photography": "Photographie IA",
       "Videography": "Vidéo IA & Motion",
       "Photography": "Photographie",
@@ -429,7 +429,7 @@
       "impactFashion360": "Étude Conceptuelle Non Commanditée · 1 Manteau Photographié Maison → Lookbook IA Verrouillé, Films 18s (9:16 + 16:9), 5 Formats & Affiche 18\"×24\" CMJN .AI/PDF",
       "impactDmgRebrand": "Étude de Concept Non Commanditée · Logotype Evolution M6 · Rapport CMJN 10 Pages (Fond Perdu 0,125\", ≥302 PPP) · Jetons Figma en direct",
       "impactAiTvcs": "4 TVC 20s 9:16 IA Bilingues Livrés · First-Frame → Last-Frame Verrouillés (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · En Direct sur TYM Screen",
-      "impactCulinary": "Refonte Visuelle Menu → +12 % Commandes Digitales YoY (~2,3 M$/an d'opérations)",
+      "impactCulinary": "Refonte Visuelle Menu → +12 % Commandes Digitales a/a (~2,3 M$/an d'opérations)",
       "impactLuxury": "150–200 SKUs/sem. (lxrco.com) · Promu Photo Lead en 14 mois · 2 MTL + 2 É.-U. + Lead Japon",
       "impactCampaign": "Shooting sur Place + Éclairage IA Générative · Prêt pour Campagne",
       "impactPrint": "Prépresse CMJN · Fonds Perdus & Découpes · Écrans 4K/55\" · DEP Imprimerie",
@@ -499,7 +499,7 @@
       "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Affichage TV & Studio Cloud",
       "Sensory Experience": "Expérience Sensorielle",
       "Broadcast Vision": "TV Vitrine & Boucles Vidéo",
-      "Website Design & Ordering": "Identité de Marque, Print/QR & Site 4 Langues",
+      "Website Design & Ordering": "Identité de Marque, Imprimé/QR & Site 4 Langues",
       "Digital Menu 4K & Ad Reels": "Menus Animés 4K & Vidéos Pub IA",
       "Menu Design & Signage": "Menus Imprimés & Décalques",
       "Commercial Print & Pre-Press": "Imprimerie Commerciale, Emballage & Prépresse",
@@ -520,10 +520,10 @@
         "Vrai SKU Maison → Fidélité 1:1",
         "Identité Mannequin Verrouillée (4× 4:5)",
         "Films 18s (9:16 & 16:9 · -14 LUFS · Kit Flow)",
-        "5 Formats Production (Zones Sûres + Bleed)",
+        "5 Formats Production (Zones Sûres + Fond Perdu)",
         "Natif 18\"×24\" 300 DPI CMJN .AI + PDF"
       ],
-      "pdfCta": "Télécharger le PDF Print 18\"×24\" CMJN ↗",
+      "pdfCta": "Télécharger le PDF Imprimé 18\"×24\" CMJN ↗",
       "tokensCta": "Inspecter les Tokens W3C JSON ↗",
       "cardCategory": "Étude Conceptuelle Mode Luxe 360°"
     },
@@ -708,7 +708,7 @@
       "WebsiteDesignPatisserieDzung": "Charte Franco-Saigon 0→1, affiches TV 4K & site 4 langues — Google 4,9★ (127 avis) et 74,2 % d’engagement GA4.",
       "TYMScreenRetailSignage": "Affichage TV double portail dirigé par IA (/studio & /admin) déployé en direct sur écrans 4K 90° (0 $/mois cloud).",
       "AICommercialTVCsGoogleFlow": "4 spots 20s 9:16 bilingues verrouillés First→Last Frame (Google Flow/VEO) — en direct sur Reels et TV 4K.",
-      "CaseStudyShushuGastronomy": "Photographie culinaire sur place et affiches IA générant +12 % de commandes digitales YoY (~2,3 M$/an).",
+      "CaseStudyShushuGastronomy": "Photographie culinaire sur place et affiches IA générant +12 % de commandes digitales a/a (~2,3 M$/an).",
       "CaseStudyLimeGriffintown": "Photographie de plats signatures et compositing IA fidèle pour la salle, Uber Eats et campagnes.",
       "CaseStudySeasonalFineDining": "Visuels Saint-Valentin, Fêtes et dégustation alliant shootings réels et éclairage génératif.",
       "DigitalMenu4KAndCommercialAds": "Tableaux de menu TV 4K animés accompagnés de clips 20s et Reels dégustation 30s.",
@@ -772,7 +772,7 @@
       },
       {
         "year": "2019 · YUL",
-        "title": "DEP Infographie & Print",
+        "title": "DEP Infographie & Impression",
         "sub": "Rosemont · CMJN & Pantone"
       },
       {
@@ -851,9 +851,9 @@
       },
       {
         "index": "04",
-        "category": "AFFICHAGE & PRINT",
-        "title": "TV Vitrine TYM Screen & Print CMJN",
-        "price": "450 $ Combo TV · 200 $ Print",
+        "category": "AFFICHAGE & IMPRIMÉ",
+        "title": "TV Vitrine TYM Screen & Imprimé CMJN",
+        "price": "450 $ Combo TV · 200 $ Imprimé",
         "desc": "Installation clé en main TV 55\"/65\" en vitrine avec boucle cloud TYM Screen + 3 clips vitrine ; mise en page CMJN de menus imprimés et lettrage vinyle.",
         "deliverables": [
           "Combo TV 55\" + 3 Clips Loop",
@@ -864,7 +864,7 @@
           "Ai",
           "Id",
           "TV",
-          "CMYK"
+          "CMJN"
         ]
       }
     ],
@@ -899,7 +899,7 @@
   "outro": {
     "eyebrow": "MONTRÉAL & À DISTANCE · DISPONIBLE POUR RÔLES EN ENTREPRISE & STUDIO",
     "headline": "Créons un univers visuel durable — et mesurable.",
-    "reelBtn": "▶ Showreel 46s",
+    "reelBtn": "▶ Bande démo 46s",
     "directLabel": "CONTACT DIRECT"
   }
 }

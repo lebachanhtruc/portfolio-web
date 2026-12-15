@@ -109,12 +109,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       document.documentElement.lang = language;
       const seoByLang: Record<Language, { title: string; desc: string }> = {
         en: {
-          title: 'Ba Chanh Truc Le | Visual, Print & AI Creative Director',
-          desc: 'Montréal Creative & AI Visual Lead (ex-LXR Photo Lead). Luxury studio art direction, AI lookbooks & films, print pre-press, brand systems & web CRO.'
+          title: 'Ba Chanh Truc Le | Creative & AI Visual Lead — Montréal',
+          desc: 'Ba Chanh Truc Le — Creative & AI Visual Lead in Montréal: Luxury Fashion, AI Video (Flow/VEO), Brand Identity, CMYK Pre-Press & Growth Web Systems.'
         },
         fr: {
-          title: 'Ba Chanh Truc Le | Direction Visuelle, Print & IA',
-          desc: 'Directeur Visuel & IA à Montréal (ex-Lead Photo LXR). Direction artistique luxe, films IA, prépresse CMJN, identité de marque et systèmes web CRO.'
+          title: 'Ba Chanh Truc Le | Lead Créatif & Visuels IA — Montréal',
+          desc: 'Lead Créatif & Visuels IA à Montréal (ex-Lead Photo LXR). Direction artistique luxe, films IA, prépresse CMJN, identité de marque et systèmes web CRO.'
         },
         vi: {
           title: 'Lê Bá Chánh Trực | Chỉ Đạo Hình Ảnh, In Ấn & AI',

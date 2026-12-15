@@ -474,14 +474,25 @@
   padding: 2rem 0.95rem 0.78rem;
   background: linear-gradient(
     to top,
-    rgba(17, 17, 16, 0.94) 0%,
-    rgba(17, 17, 16, 0.62) 52%,
+    rgba(17, 17, 16, 0.95) 0%,
+    rgba(17, 17, 16, 0.65) 54%,
     transparent 100%
   );
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+.hero-mosaic-tile.tile-board .hero-mosaic-caption {
+  padding-top: 2.4rem;
+  background: linear-gradient(
+    to top,
+    rgba(17, 17, 16, 0.98) 0%,
+    rgba(17, 17, 16, 0.88) 54%,
+    rgba(17, 17, 16, 0.35) 82%,
+    transparent 100%
+  );
 }
 
 .hero-mosaic-label {
@@ -1186,6 +1197,13 @@
   gap: 0.7rem;
   width: 100%;
   max-width: 100%;
+}
+
+.portfolio-lightbox-dialog:focus,
+.portfolio-lightbox-dialog:focus-visible,
+.showreel-dialog:focus,
+.showreel-dialog:focus-visible {
+  outline: none;
 }
 
 .portfolio-lightbox-dialog .portfolio-lightbox-stage {

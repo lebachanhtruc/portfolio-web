@@ -35,7 +35,7 @@ export function SiteHeader({
           aria-label="Ba Chanh Truc Le — Home"
         >
           <img
-            src="/favicon.svg"
+            src="/favicon.svg?v=2"
             alt=""
             width={26}
             height={26}
