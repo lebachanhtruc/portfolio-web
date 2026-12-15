@@ -405,7 +405,7 @@ const copyText = {
     item6Title: '3. Multilingual Conversion Website — 3 Flexible Tiers',
     item6Subtitle: 'Core essentials guaranteed at every tier: Mobile 390px, FR/EN, Clean SEO, GA4 & Law 25 (Ref: patisseriedzung.ca)',
     item6TabHome: '🌐 Live Hero View',
-    item6TabMenu: '🍽️ 44+ Dish Menu & Filters',
+    item6TabMenu: '🍽️ 41-Dish Menu & Filters',
     item6LiveLabel: '🌐 View live example: patisseriedzung.ca ↗',
     item6Bullets: [
       'Tier 1 · Starter ($900 — Core Essentials): Crisp single-page Mobile-First 390px site, bilingual FR/EN (Québec OQLF), clear menu/pricing, 1-tap Call/Directions/Order CTAs, clean Technical SEO (H1, Schema, clean sitemap), GA4 (Consent Mode v2) & Law 25 Cookie/Privacy compliance.',
@@ -639,7 +639,7 @@ const copyText = {
     item6Title: '3. Site Web de Conversion Multilingue — 3 Niveaux Flexibles',
     item6Subtitle: 'Essentiels garantis à chaque niveau : Mobile 390px, FR/EN, SEO propre, GA4 & Loi 25 (Réf. : patisseriedzung.ca)',
     item6TabHome: '🌐 Accueil en direct',
-    item6TabMenu: '🍽️ Menu 44+ plats & Filtres',
+    item6TabMenu: '🍽️ Menu 41 plats & Filtres',
     item6LiveLabel: '🌐 Voir le site réel : patisseriedzung.ca ↗',
     item6Bullets: [
       'Niveau 1 · Starter (900 $ — Essentiel complet) : Site 1 page Mobile-First 390px, bilingue FR/EN conforme OQLF, menu/tarifs clairs, boutons Appel/Itinéraire/Commande en 1 clic, SEO technique propre (H1, Schema, Sitemap sain), GA4 (Consent Mode v2) & bannière Loi 25 Québec.',
@@ -1474,7 +1474,12 @@ export default function InteractiveQuoteSection({
   const mediaMenuStatic = '/Media/quote-showcase/menu-tinh-demo.webp';
   const mediaDecalStorefront = '/Media/quote-showcase/decal-kinh-demo.jpg';
   const mediaRealTV = '/Media/quote-showcase/real-tv-demo.mp4';
-  const mediaSampleLoopClip = '/Media/quote-showcase/sample-loop-clip.mp4';
+  const mediaSampleLoopClip = encodeMediaPath(
+    '/Media/videography and editing/Project 9 - Ai generated Video for public Screen TV/House Grill Vermicelli Chicken 720p.mp4'
+  );
+  const mediaSampleLoopPoster = encodeMediaPath(
+    '/Media/posters/House Grill Vermicelli Chicken 720p.jpg'
+  );
   const mediaBasicClip = encodeMediaPath(
     '/Media/videography and editing/Project 9 - Ai generated Video for public Screen TV/Animated_Curry_Maison_720p.mp4'
   );
@@ -1484,7 +1489,9 @@ export default function InteractiveQuoteSection({
   const mediaWebsiteMenu = '/Media/quote-showcase/patisserie-dzung-menu.jpg';
   const mediaDeliveryHero = '/Media/posters/Pho_Soupe_720p.jpg';
   const mediaPhotoBts = '/Media/posters/studio-bts-food-closeup.jpg';
-  const mediaPhotoFood = encodeMediaPath('/Media/posters/House Grill Rice Pork 720p.jpg');
+  const mediaPhotoFood = encodeMediaPath(
+    '/Media/AI Graphic Design and Photo Shoot/Project 4 - food photography and ai poster create/2025 Nov 06 - SHUSHUTO Spring Menu Set0229.jpg'
+  );
   const mediaCareGrowth = '/Media/quote-showcase/patisserie-dzung-instagram.jpg';
 
   const defaultDynamicPresets: QuotePresetOption[] = [
@@ -1971,7 +1978,7 @@ export default function InteractiveQuoteSection({
                   poster={
                     tvMediaTab === 'realtv'
                       ? '/Media/posters/real-tv-demo.jpg'
-                      : '/Media/posters/sample-loop-clip.jpg'
+                      : mediaSampleLoopPoster
                   }
                   width={640}
                   height={400}
