@@ -25,6 +25,11 @@ interface CaseMeta {
 }
 
 const CASE_STUDY_META: Record<string, CaseMeta> = {
+  AtelierDuNordFashion360: {
+    pill: 'FASHION 360° SPEC',
+    tools: ['Ai', 'Ps', 'Veo', 'CMYK'],
+    swatches: ['#111110', '#3B3128', '#C9A46A', '#F2EFE9']
+  },
   CaseStudyLXRStudio: {
     pill: 'LUXURY STUDIO',
     tools: ['Lr', 'Ps', 'Studio', 'QC'],
@@ -104,6 +109,8 @@ const getPosterPath = (videoPath: string): string | undefined => {
   if (filename.startsWith('House Grill Vermicelli Chicken')) return '/Media/posters/House Grill Vermicelli Chicken 720p.jpg';
   if (filename.startsWith('Pho_Soupe_720p')) return '/Media/posters/Pho_Soupe_720p.jpg';
   if (filename.startsWith('lxr-mothers-day-contact-sheet')) return '/Media/posters/lxr-mothers-day-contact-sheet.jpg';
+  if (filename.startsWith('atelier-du-nord-campaign-18s-9x16')) return '/Media/atelier-du-nord/atelier-du-nord-9x16-poster.jpg';
+  if (filename.startsWith('atelier-du-nord-campaign-18s-16x9')) return '/Media/atelier-du-nord/atelier-du-nord-16x9-poster.jpg';
   if (filename.includes('Mother day')) return '/Media/posters/lxr-bts.jpg';
   if (filename.startsWith('IMG_4950')) return '/Media/posters/IMG_4950_web.jpg';
   if (filename.startsWith('IMG_4955')) return '/Media/posters/IMG_4955_web.jpg';
@@ -177,6 +184,7 @@ function ProjectGroup({
   const isWebsiteShowcase = Boolean(project.websiteShowcase);
   const isPlatformShowcase = Boolean(project.platformShowcase);
   const isBrandShowcase = Boolean(project.brandShowcase);
+  const isFashion360Showcase = Boolean(project.fashion360Showcase);
   const showcaseData = isWebsiteShowcase
     ? (translations as any)?.projects?.websiteShowcase
     : null;
@@ -185,6 +193,9 @@ function ProjectGroup({
     : null;
   const brandShowcaseData = isBrandShowcase
     ? (translations as any)?.projects?.dmgShowcase
+    : null;
+  const fashion360Data = isFashion360Showcase
+    ? (translations as any)?.projects?.fashion360Showcase
     : null;
   const caseBrief = (translations as any)?.projects?.caseBriefs?.[project.id] as
     | { challenge: string; workflow: string; deliverables: string; outcome: string }
@@ -195,16 +206,20 @@ function ProjectGroup({
     deliverables: '03 / DELIVERABLES',
     outcome: '04 / OUTCOME'
   }) as { challenge: string; workflow: string; deliverables: string; outcome: string };
-  const localizedCategory = isBrandShowcase
-    ? t('projects.dmgShowcase.cardCategory')
-    : isWebsiteShowcase
-      ? t('projects.websiteShowcase.cardCategory')
-      : isPlatformShowcase
-        ? t('projects.tymScreenShowcase.cardCategory')
-        : t(`projects.tabs.${project.category}`);
+  const localizedCategory = isFashion360Showcase
+    ? t('projects.fashion360Showcase.cardCategory')
+    : isBrandShowcase
+      ? t('projects.dmgShowcase.cardCategory')
+      : isWebsiteShowcase
+        ? t('projects.websiteShowcase.cardCategory')
+        : isPlatformShowcase
+          ? t('projects.tymScreenShowcase.cardCategory')
+          : t(`projects.tabs.${project.category}`);
 
   const groupImpactBadge =
-    project.id === 'DMGAerospaceRebrand2026'
+    project.id === 'AtelierDuNordFashion360'
+      ? t('projects.slider.impactFashion360')
+      : project.id === 'DMGAerospaceRebrand2026'
       ? t('projects.slider.impactDmgRebrand')
       : project.id === 'AICommercialTVCsGoogleFlow'
       ? t('projects.slider.impactAiTvcs')
@@ -255,10 +270,26 @@ function ProjectGroup({
         subtitle: localizedCategory,
         brand: project.brand
       };
-    })
+    }),
+    ...(project.motionPair || []).map((src: string) => ({
+      kind: 'video' as const,
+      src: encodeMediaPath(src),
+      title: getLocalizedCardTitle(src),
+      subtitle: localizedCategory,
+      brand: project.brand
+    })),
+    ...(project.systemBoards || []).map((src: string) => ({
+      kind: 'image' as const,
+      src: encodeMediaPath(src),
+      title: getLocalizedCardTitle(src),
+      subtitle: localizedCategory,
+      brand: project.brand
+    }))
   ];
 
   const pairCount = project.pairs?.length || 0;
+  const standaloneCount = project.standalone?.length || 0;
+  const motionPairCount = project.motionPair?.length || 0;
   const itemCount = pairCount + (project.standalone?.length || 0);
 
   let gridClass = 'grid-4-col';
@@ -342,9 +373,9 @@ function ProjectGroup({
             </span>
           </div>
           <h3 className="project-group-title">{t(`projects.titles.${project.title}`)}</h3>
-          {(brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
+          {(fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle) && (
             <p className="case-desc-copy">
-              {brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle}
+              {fashion360Data?.subtitle || brandShowcaseData?.subtitle || showcaseData?.subtitle || platformShowcaseData?.subtitle}
             </p>
           )}
         </div>
@@ -400,6 +431,41 @@ function ProjectGroup({
             <dd className="case-brief-text">{caseBrief.outcome}</dd>
           </div>
         </dl>
+      )}
+
+      {/* Live Links & Pre-Press PDF / Tokens Actions for Atelier du Nord 360° Spec Study */}
+      {fashion360Data && (
+        <div className="website-showcase-intro">
+          <div className="website-showcase-tags">
+            {(fashion360Data.tags as string[]).map((tag, i) => (
+              <span key={i} className="website-showcase-tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="website-showcase-actions">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-showcase-live-btn"
+              >
+                {fashion360Data.pdfCta}
+              </a>
+            )}
+            {project.tokensUrl && fashion360Data.tokensCta && (
+              <a
+                href={project.tokensUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-showcase-quote-btn"
+              >
+                {fashion360Data.tokensCta}
+              </a>
+            )}
+          </div>
+        </div>
       )}
 
       {/* Live Links & Print/Figma Actions for DMG Aerospace Concept Study */}
@@ -738,6 +804,89 @@ function ProjectGroup({
             );
           })}
       </div>
+
+      {/* Fashion 360° Row 2: Equal-Height 9:16 Reel + 16:9 Hero Campaign Films */}
+      {project.motionPair && project.motionPair.length > 0 && (
+        <div className="fashion-360-motion-grid">
+          {project.motionPair.map((src: string, idx: number) => {
+            const galleryIndex = pairCount + standaloneCount + idx;
+            const isReel = src.includes('9x16');
+            const rawPoster = getPosterPath(src);
+            return (
+              <div
+                key={`motion-${idx}`}
+                className={`project-card ${isReel ? 'fashion-360-reel-card' : 'fashion-360-hero-video-card'}`}
+              >
+                <div className="card-inner">
+                  <button
+                    type="button"
+                    className="media-wrapper project-media-trigger"
+                    onClick={() => onOpenLightbox(galleryItems, galleryIndex)}
+                    aria-label={`${getLocalizedCardTitle(src)} — ${t('projects.slider.expand')}`}
+                  >
+                    <ViewportVideo
+                      src={encodeMediaPath(src)}
+                      poster={rawPoster ? encodeMediaPath(rawPoster) : undefined}
+                      width={isReel ? 1080 : 1920}
+                      height={isReel ? 1920 : 1080}
+                      className="project-video"
+                    />
+                    <span className="card-zoom-hint" aria-hidden="true">
+                      ⤢
+                    </span>
+                  </button>
+                  <div className="card-info">
+                    <div className="card-info-left">
+                      <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
+                      <p className="card-subtitle">{localizedCategory}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Fashion 360° Row 3: 5-Format Omnichannel Spec Sheet & 4-Step Workflow Boards */}
+      {project.systemBoards && project.systemBoards.length > 0 && (
+        <div className="projects-grid landscape-showcase-grid fashion-360-boards-grid">
+          {project.systemBoards.map((src: string, idx: number) => {
+            const galleryIndex = pairCount + standaloneCount + motionPairCount + idx;
+            return (
+              <div key={`board-${idx}`} className="project-card">
+                <div className="card-inner">
+                  <button
+                    type="button"
+                    className="media-wrapper project-media-trigger contain-media"
+                    onClick={() => onOpenLightbox(galleryItems, galleryIndex)}
+                    aria-label={`${getLocalizedCardTitle(src)} — ${t('projects.slider.expand')}`}
+                  >
+                    <img
+                      src={encodeMediaPath(src)}
+                      alt={getLocalizedCardTitle(src)}
+                      loading="lazy"
+                      decoding="async"
+                      width={1920}
+                      height={1200}
+                      className="project-img"
+                    />
+                    <span className="card-zoom-hint" aria-hidden="true">
+                      ⤢
+                    </span>
+                  </button>
+                  <div className="card-info">
+                    <div className="card-info-left">
+                      <h4 className="card-title">{getLocalizedCardTitle(src)}</h4>
+                      <p className="card-subtitle">{localizedCategory}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </article>
   );
 }

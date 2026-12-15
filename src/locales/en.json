@@ -21,8 +21,8 @@
       {
         "eyebrow": "01 / LUXURY",
         "title": "Luxury Studio.",
-        "desc": "In-camera studio lighting & 28s Mother's Day 35mm film for Dior, Céline, Gucci, LV, Prada & Hermès at LXR.",
-        "cta": "Explore LXR Lookbook →"
+        "desc": "1 SKU → 360° outerwear spec campaign (Atelier du Nord) + LXR studio photography & 28s 35mm film for Dior, Céline, Gucci, LV & Hermès.",
+        "cta": "Explore Luxury & 360° Spec →"
       },
       {
         "eyebrow": "02 / WEB & PLATFORMS",
@@ -406,6 +406,7 @@
       "retouch": "Before & After Retouch",
       "expand": "Expand",
       "ariaLabel": "Before and after comparison slider",
+      "impactFashion360": "Unofficial Spec Study · 1 Real Home-Captured Jacket → Locked-Face AI Lookbook, 18s Dual-Ratio Films (9:16 + 16:9), 5 Safe-Zone Formats & 18\"×24\" CMYK .AI/PDF",
       "impactDmgRebrand": "Unofficial Rebrand / Concept Study · Evolution M6 Logotype · 10-Page Bilingual Editorial (12-Col Swiss Grid) · Live Figma Tokens",
       "impactAiTvcs": "4 Shipped 20s Bilingual 9:16 AI TVCs · Locked First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Live on TYM Screen",
       "impactCulinary": "Visual Merchandising Overhaul → +12% YoY Digital Booked Orders (~$2.3M/yr ops)",
@@ -422,6 +423,12 @@
       "outcome": "04 / OUTCOME"
     },
     "caseBriefs": {
+      "AtelierDuNordFashion360": {
+        "challenge": "Turn 1 unbranded dark espresso shearling jacket photographed on a plastic hanger at home (11 real iPhone angles) into a cohesive Montréal Quiet-Luxury FW26 campaign without AI hallucinating zippers or morphing lapel geometry.",
+        "workflow": "Unofficial Spec / Concept Study (Non-Commissioned): 6 physical garment anchors locked (tight-curl espresso shearling, 15 mm parallel inset lapel top-stitch, 4-hole matte horn button, bronze diagonal-twill lining, zero zippers) → locked Montréal model identity (Google Gemini / AI Studio / Midjourney / Photoshop) → First→Last Frame 18s motion (9:16 + 16:9, Rec.709, -14 LUFS + Google Flow/VEO Prompt Kit) → native Adobe Illustrator CMYK prepress.",
+        "deliverables": "Raw-to-Editorial Before/After slider, 4:5 identity-locked Lookbook (studio, Old Montréal twilight, silhouette, macro callout), dual-ratio 18s films (9:16 & 16:9), 5-format omnichannel spec sheet, W3C tokens JSON & 18\"×24\" 300 DPI CMYK .AI/PDF (0.125\" bleed, 200% TAC).",
+        "outcome": "Proves end-to-end commercial garment fidelity, multi-channel production resizing & Québec offset prepress discipline under Audit Gate v2.0."
+      },
       "CaseStudyLXRStudio": {
         "challenge": "Maintain editorial lighting, true leather grain & color accuracy at 150–200 luxury SKUs/week across multi-city studios.",
         "workflow": "Hands-on studio strobe setups & batch color QC in Lightroom + Photoshop (0% AI); led 2 Montréal teammates, directed 2 US contractors & aligned specs with Japan Lead.",
@@ -466,6 +473,7 @@
       }
     },
     "titles": {
+      "Atelier du Nord — 1 SKU → 360° Luxury Campaign": "Atelier du Nord — 1 SKU → 360° Luxury Outerwear Campaign",
       "DMG Aerospace — Brand Identity & 10-Page Editorial": "Usinage Mécanique D.M.G. — Aerospace Brand Identity & 10-Page Editorial",
       "AI Commercial TVCs (Google Flow / VEO)": "AI Commercial TVCs (9:16 · Google Flow / VEO)",
       "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Retail TV Signage & Studio",
@@ -483,6 +491,20 @@
       "LXR Studio Campaigns": "Luxury Creative Studio Campaigns",
       "Still Life Essence": "Still Life & Street Study",
       "Cinematic Motion": "Cinematic Motion"
+    },
+    "fashion360Showcase": {
+      "subtitle": "Unofficial Spec / Concept Study (Non-Commissioned): proving end-to-end commercial product fidelity from 11 real iPhone home captures of a cropped espresso shearling jacket (inner tag cleanly unbranded) → locked-identity AI Lookbook, 18s dual-ratio films (9:16 + 16:9 · Rec.709 · -14 LUFS) + Google Flow/VEO Prompt Kit, 5 omnichannel production formats, and native Illustrator 18\"×24\" CMYK pre-press.",
+      "tags": [
+        "Unofficial Spec Study · Non-Commissioned",
+        "Real Home SKU → 1:1 Garment Fidelity",
+        "Locked Model Identity (4× 4:5 Frames)",
+        "18s Films (9:16 & 16:9 · -14 LUFS · Flow Kit)",
+        "5 Production Formats (Safe-Zones + Bleed)",
+        "Native 18\"×24\" 300 DPI CMYK .AI + PDF"
+      ],
+      "pdfCta": "Download 18\"×24\" CMYK Print PDF ↗",
+      "tokensCta": "Inspect W3C Design Tokens JSON ↗",
+      "cardCategory": "Luxury Outerwear 360° Spec Study"
     },
     "dmgShowcase": {
       "subtitle": "Unofficial Rebrand / Concept Study (Non-Commissioned & Not Affiliated with Usinage Mécanique D.M.G. Inc.): unifying a 54-year Montréal-Nord aerospace Speed Shop (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 BAPS/QD) through the bespoke Evolution M6 D·[Flight-M]·G logotype, a 10-page 12-column bilingual capabilities report, multi-format B2B print/social collateral, and a live Figma token & web redesign system.",
@@ -600,6 +622,13 @@
         "menu-tinh-demo": "Printed & TV Menu Front Layout",
         "menu-tinh-trong": "Printed & TV Menu Inside Layout",
         "decal-kinh-demo": "Storefront Window Decal Install",
+        "lookbook_02_montreal_twilight_4x5": "02 · Old Montréal Limestone Twilight — Locked Model Identity (4:5)",
+        "lookbook_03_studio_silhouette_4x5": "03 · Studio 3/4 Back-Turn Silhouette & Folded Collar Drape (4:5)",
+        "lookbook_04_macro_callout_4x5": "04 · Macro Material & Hardware Callout — 15 mm Lapel, Twill & Horn Button (4:5)",
+        "atelier-du-nord-campaign-18s-9x16": "05 · 18s Reels / TikTok Campaign Film (9:16 · Safe-Zone · -14 LUFS)",
+        "atelier-du-nord-campaign-18s-16x9": "06 · 18s Web Hero & Storefront Campaign Film (16:9 · Diptych · Rec.709)",
+        "board_01_multiformat_5x_system": "07 · 1 SKU → 5 Production Formats Spec Sheet (Safe-Zones, WCAG AAA & CMYK Bleed)",
+        "board_02_workflow_4step_pipeline": "08 · 4-Step Anti-AI-Slop Production Pipeline & Physical Fidelity Audit",
         "dmg-board-01-before-after-identity": "01 · Brand Audit, Evolution M6 Logotype, Optical Grid, WCAG CMYK Palette & 8 Vector Icons",
         "dmg-board-02-editorial-report-grid": "02 · 10-Page Bilingual Capabilities Report, 12-Column Swiss Grid Overlay & CNC/CMM Charts",
         "dmg-board-03-b2b-collateral-system": "03 · 33\"×80\" Trade-Show Pull-Up Banner, LinkedIn 4:5 Carousel & 16:9 OEM Pitch Deck",

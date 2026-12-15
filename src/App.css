@@ -1870,6 +1870,30 @@
   grid-column: 1 / -1;
 }
 
+/* Fashion 360° Equal-Height Motion Row (9:16 left + 16:9 right -> 81:256 exact equal height) */
+.fashion-360-motion-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 81fr) minmax(0, 256fr);
+  gap: 1.15rem;
+  margin-top: 1.15rem;
+}
+
+.fashion-360-reel-card .media-wrapper,
+.fashion-360-reel-card .media-wrapper:has(.project-video) {
+  aspect-ratio: 9 / 16;
+  background: #0c0c0b;
+}
+
+.fashion-360-hero-video-card .media-wrapper,
+.fashion-360-hero-video-card .media-wrapper:has(.project-video) {
+  aspect-ratio: 16 / 9;
+  background: #0c0c0b;
+}
+
+.fashion-360-boards-grid {
+  margin-top: 1.15rem;
+}
+
 /* Media Cards */
 .project-card {
   min-width: 0;
@@ -2883,7 +2907,8 @@
   .grid-2-col,
   .featured-landscape-grid,
   .landscape-showcase-grid,
-  .website-showcase-grid {
+  .website-showcase-grid,
+  .fashion-360-motion-grid {
     grid-template-columns: 1fr;
   }
   .diecut-photo-frame {

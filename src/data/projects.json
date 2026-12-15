@@ -1,5 +1,35 @@
 [
   {
+    "id": "AtelierDuNordFashion360",
+    "title": "Atelier du Nord — 1 SKU → 360° Luxury Campaign",
+    "category": "Luxury",
+    "brand": "Atelier du Nord · FW26 (Unofficial Spec Study)",
+    "fashion360Showcase": true,
+    "portraitShowcase": true,
+    "liveUrl": "/Media/atelier-du-nord/AtelierDuNord_WindowPoster_18x24_PrintReady_CMYK.pdf",
+    "tokensUrl": "/Media/atelier-du-nord/atelier_du_nord_tokens.json",
+    "disableAnimation": true,
+    "pairs": [
+      {
+        "original": "/Media/atelier-du-nord/before_raw_home_4x5.webp",
+        "edited": "/Media/atelier-du-nord/after_studio_hero_4x5.webp"
+      }
+    ],
+    "standalone": [
+      "/Media/atelier-du-nord/lookbook_02_montreal_twilight_4x5.webp",
+      "/Media/atelier-du-nord/lookbook_03_studio_silhouette_4x5.webp",
+      "/Media/atelier-du-nord/lookbook_04_macro_callout_4x5.webp"
+    ],
+    "motionPair": [
+      "/Media/atelier-du-nord/atelier-du-nord-campaign-18s-9x16.mp4",
+      "/Media/atelier-du-nord/atelier-du-nord-campaign-18s-16x9.mp4"
+    ],
+    "systemBoards": [
+      "/Media/atelier-du-nord/board_01_multiformat_5x_system.webp",
+      "/Media/atelier-du-nord/board_02_workflow_4step_pipeline.webp"
+    ]
+  },
+  {
     "id": "CaseStudyLXRStudio",
     "title": "LXR Studio Campaigns",
     "category": "Luxury",

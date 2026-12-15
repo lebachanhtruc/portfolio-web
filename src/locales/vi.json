@@ -21,8 +21,8 @@
       {
         "eyebrow": "01 / LUXURY",
         "title": "Studio Luxury.",
-        "desc": "Chỉ đạo ảnh studio & phim 35mm Mother's Day (28s) cho Dior, Céline, Gucci, LV, Prada & Hermès tại LXR.",
-        "cta": "Xem Bộ Ảnh LXR →"
+        "desc": "Chiến dịch mẫu 1 SKU → 360° (Atelier du Nord) + chỉ đạo ảnh studio LXR & phim 35mm 28s cho Dior, Céline, Gucci, LV & Hermès.",
+        "cta": "Xem Luxury & Dự Án 360° →"
       },
       {
         "eyebrow": "02 / WEB & NỀN TẢNG",
@@ -406,6 +406,7 @@
       "retouch": "Kéo So Sánh Trước / Sau",
       "expand": "Phóng to",
       "ariaLabel": "Thanh kéo so sánh ảnh gốc và ảnh AI",
+      "impactFashion360": "Spec Study Độc Lập (Non-Commissioned) · 1 Áo Khoác Thật Chụp Tại Nhà → Lookbook AI Khóa Mặt, Phim 18s (9:16 + 16:9), 5 Format & Poster 18\"×24\" CMYK .AI/PDF",
       "impactDmgRebrand": "Dự Án Tái Định Vị Giả Định (Non-Commissioned) · Logotype Evolution M6 · Báo Cáo Song Ngữ 10 Trang (Lưới 12 Cột) · Figma Tokens Live",
       "impactAiTvcs": "4 TVC 20s 9:16 AI Song Ngữ Đã Phát Sóng · Khóa First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Chạy Live Trên TYM Screen",
       "impactCulinary": "Nâng Cấp Hình Ảnh Menu → +12% Đơn Đặt Hàng Số YoY (Quy mô ~$2.3M/năm)",
@@ -422,6 +423,12 @@
       "outcome": "04 / KẾT QUẢ"
     },
     "caseBriefs": {
+      "AtelierDuNordFashion360": {
+        "challenge": "Biến 1 chiếc áo khoác lông cừu nâu espresso chụp thực tế trên móc nhựa tại nhà (11 góc iPhone) thành chiến dịch Montréal Quiet-Luxury FW26 đồng bộ mà không để AI bịa khóa kéo hay méo ve áo.",
+        "workflow": "Spec Study Độc Lập (Không Ủy Quyền): khóa 6 mỏ neo vật lý thật (lông cừu xoăn espresso, ve áo diễu chỉ 15 mm, nút sừng 4 lỗ, lót satin chéo nâu đồng, 0 khóa kéo) → khóa 1 gương mặt mẫu Montréal (Google Gemini / AI Studio / Midjourney / Photoshop) → phim 18s First→Last Frame (9:16 + 16:9, Rec.709, -14 LUFS + Prompt Kit Google Flow/VEO) → chế bản CMYK thật bằng Adobe Illustrator.",
+        "deliverables": "Thanh kéo Trước/Sau ảnh gốc→Editorial, Lookbook 4:5 (studio, Old Montréal, dáng lưng, macro spec), 2 phim 18s (9:16 & 16:9), bảng 5 định dạng đa kênh, W3C tokens JSON & poster in 18\"×24\" 300 DPI CMYK .AI/PDF (bleed 0.125\", TAC 200%).",
+        "outcome": "Chứng minh năng lực giữ nguyên bản sản phẩm thật xuyên suốt từ chụp thực tế đến lookbook AI, đa kênh & chế bản in Québec qua cổng kiểm định Audit Gate v2.0."
+      },
       "CaseStudyLXRStudio": {
         "challenge": "Giữ đồng đều ánh sáng editorial, bề mặt da thật và độ chuẩn màu ở công suất 150–200 SKU hàng hiệu/tuần xuyên nhiều studio.",
         "workflow": "Trực tiếp set đèn studio & QC màu hàng loạt bằng Lightroom + Photoshop (0% AI); quản lý 2 nhân sự Montréal, điều phối 2 contractor Mỹ & thống nhất chuẩn cùng Lead Nhật.",
@@ -466,6 +473,7 @@
       }
     },
     "titles": {
+      "Atelier du Nord — 1 SKU → 360° Luxury Campaign": "Atelier du Nord — Chiến Dịch Thời Trang 1 SKU → 360°",
       "DMG Aerospace — Brand Identity & 10-Page Editorial": "Usinage Mécanique D.M.G. — Nhận Diện Hàng Không & Báo Cáo 10 Trang",
       "AI Commercial TVCs (Google Flow / VEO)": "TVC Thương Mại AI (9:16 · Google Flow / VEO)",
       "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Trình Chiếu TV & Studio Cloud",
@@ -483,6 +491,20 @@
       "LXR Studio Campaigns": "Bộ Ảnh Chiến Dịch Studio Hàng Hiệu",
       "Still Life Essence": "Tĩnh Vật & Nghệ Thuật Đô Thị",
       "Cinematic Motion": "Chuyển Động Điện Ảnh"
+    },
+    "fashion360Showcase": {
+      "subtitle": "Dự Án Mẫu Độc Lập (Unofficial Spec / Concept Study — Non-Commissioned): chứng minh khả năng giữ nguyên bản sản phẩm thật từ 11 góc chụp iPhone tại nhà của 1 áo khoác lông cừu espresso (đã xử lý bỏ nhãn trong cổ) → Lookbook AI đồng nhất gương mặt, 2 phim chiến dịch 18s (9:16 + 16:9 · Rec.709 · -14 LUFS) + Prompt Kit Google Flow/VEO, bộ 5 định dạng đa kênh và file in Illustrator 18\"×24\" CMYK thật.",
+      "tags": [
+        "Unofficial Spec Study · Non-Commissioned",
+        "Áo Thật Chụp Nhà → Giữ Nguyên Phom 1:1",
+        "Khóa Gương Mặt Mẫu AI (4 Khung 4:5)",
+        "2 Phim 18s (9:16 & 16:9 · -14 LUFS · Flow Kit)",
+        "5 Định Dạng Sản Xuất (Safe-Zone + Bleed)",
+        "File In 18\"×24\" 300 DPI CMYK .AI + PDF"
+      ],
+      "pdfCta": "Tải Poster In 18\"×24\" CMYK PDF ↗",
+      "tokensCta": "Xem File W3C Design Tokens JSON ↗",
+      "cardCategory": "Chiến Dịch Thời Trang Luxury 360° (Spec)"
     },
     "dmgShowcase": {
       "subtitle": "Dự Án Concept Tái Định Vị Độc Lập (Không Ủy Quyền & Không Liên Kết với Usinage Mécanique D.M.G. Inc.): chuẩn hóa hình ảnh cho xưởng gia công hàng không 54 năm tại Montréal-Nord (Airbus A220 & Bombardier, ISO 9001 / AS9100D, 12 chứng chỉ BAPS/QD) qua logotype đặt riêng Evolution M6 D·[Flight-M]·G, báo cáo năng lực song ngữ 10 trang lưới 12 cột, bộ ấn phẩm B2B đa định dạng & hệ thống Figma sống.",
@@ -600,6 +622,13 @@
         "menu-tinh-demo": "Menu Mặt Ngoài & Bảng Giá",
         "menu-tinh-trong": "Menu Mặt Trong Chi Tiết",
         "decal-kinh-demo": "Thi Công Decal Kính Mặt Tiền",
+        "lookbook_02_montreal_twilight_4x5": "02 · Kiến Trúc Old Montréal Hoàng Hôn — Đồng Nhất Gương Mặt Mẫu (4:5)",
+        "lookbook_03_studio_silhouette_4x5": "03 · Dáng Lưng 3/4 Studio & Phom Cổ Áo Gập (4:5)",
+        "lookbook_04_macro_callout_4x5": "04 · Macro Chất Liệu & Chi Tiết — Ve Áo 15 mm, Lót Satin & Nút Sừng (4:5)",
+        "atelier-du-nord-campaign-18s-9x16": "05 · Phim Chiến Dịch 18s Reels / TikTok (9:16 · Safe-Zone · -14 LUFS)",
+        "atelier-du-nord-campaign-18s-16x9": "06 · Phim Chiến Dịch 18s Web Hero & Màn Hình (16:9 · Diptych · Rec.709)",
+        "board_01_multiformat_5x_system": "07 · Bảng 1 SKU → 5 Định Dạng Sản Xuất (Safe-Zone, WCAG AAA & Bleed CMYK)",
+        "board_02_workflow_4step_pipeline": "08 · Quy Trình 4 Bước Anti-AI-Slop & Kiểm Soát Chi Tiết Thật",
         "dmg-board-01-before-after-identity": "01 · Kiểm Toán, Logotype Evolution M6, Lưới Quang Học, Bảng Màu CMYK WCAG & 8 Icon Vector",
         "dmg-board-02-editorial-report-grid": "02 · Báo Cáo Năng Lực 10 Trang FR/EN, Lưới Thụy Sĩ 12 Cột & Biểu Đồ CNC/CMM",
         "dmg-board-03-b2b-collateral-system": "03 · Standee Hội Chợ 33\"×80\", LinkedIn Carousel 4:5 & Pitch Deck B2B 16:9",

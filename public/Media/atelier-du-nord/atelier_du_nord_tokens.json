@@ -1,0 +1,62 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": "Atelier du Nord — Capsule 01 (FW26)",
+  "status": "Unofficial Spec / Concept Study — Non-Commissioned",
+  "note": "W3C Design Tokens ready for 1-click Figma Variables import (Figma Starter MCP call quota reached during session; see 3-part transparency closeout).",
+  "color": {
+    "obsidianVoid": {
+      "$value": "#111110",
+      "$type": "color",
+      "cmyk": "C40 M30 Y30 K100",
+      "tacPercent": 200,
+      "role": "Primary dark studio canvas & coated/uncoated safe Rich Black"
+    },
+    "charcoalPlaster": {
+      "$value": "#1E1D1B",
+      "$type": "color",
+      "cmyk": "C35 M30 Y32 K85",
+      "tacPercent": 182,
+      "role": "Elevated surface & architectural studio backdrop"
+    },
+    "espressoPeat": {
+      "$value": "#3B3128",
+      "$type": "color",
+      "cmyk": "C35 M45 Y55 K60",
+      "tacPercent": 195,
+      "role": "Signature shearling garment colorway anchor"
+    },
+    "champagneBronze": {
+      "$value": "#C9A46A",
+      "$type": "color",
+      "cmyk": "C18 M30 Y56 K6",
+      "tacPercent": 110,
+      "role": "Editorial hairline accent, foil stamp & quiet-luxury highlight (7.8:1 AAA on Obsidian)"
+    },
+    "limestoneAlabaster": {
+      "$value": "#F2EFE9",
+      "$type": "color",
+      "cmyk": "C4 M4 Y8 K0",
+      "tacPercent": 16,
+      "role": "Primary high-contrast display typography on dark (16.4:1 AAA on Obsidian)"
+    },
+    "pureTechnicalInk": {
+      "$value": "#000000",
+      "$type": "color",
+      "cmyk": "C0 M0 Y0 K100",
+      "tacPercent": 100,
+      "role": "100% K pure black for small print text (<= 14pt) and fine hairlines"
+    }
+  },
+  "typography": {
+    "display": { "family": "Playfair Display", "weights": [400, 700], "tracking": "0.14em" },
+    "ui": { "family": "IBM Plex Sans", "weights": [400, 500, 600, 700] },
+    "monoSpec": { "family": "IBM Plex Mono", "weights": [400, 500, 600], "tracking": "0.16em" }
+  },
+  "formats": {
+    "reelStory9x16": { "widthPx": 1080, "heightPx": 1920, "safeZone": { "x": [120, 888], "y": [288, 1248] } },
+    "igPaidSocial4x5": { "widthPx": 1080, "heightPx": 1350, "marginPx": 72 },
+    "webHero16x9": { "widthPx": 1920, "heightPx": 1080, "negativeSpaceLeftPct": 48 },
+    "crmEmailHeader": { "widthPx": 600, "heightPx": 750, "mobilePreviewPx": 375, "wcagMinRatio": 4.5 },
+    "printWindowPoster": { "trimInches": [18, 24], "bleedInches": 0.125, "safetyInches": 0.5, "dpi": 300, "colorSpace": "CMYK", "maxTacPercent": 200 }
+  }
+}
