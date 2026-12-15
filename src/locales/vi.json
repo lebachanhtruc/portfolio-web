@@ -27,7 +27,7 @@
       {
         "eyebrow": "02 / WEB & NỀN TẢNG",
         "title": "Web & CRO.",
-        "desc": "Pâtisserie Dzung 0→1 (Google 4.9★, spec Figma 49 vars hỗ trợ AI, GA4/Clarity) + nền tảng TV mặt tiền TYM Screen.",
+        "desc": "Nhận diện B2B & báo cáo CMYK 10 trang Usinage Mécanique D.M.G., Pâtisserie Dzung 0→1 (Google 4.9★, spec Figma 49 vars, GA4/Clarity) + nền tảng TV TYM Screen.",
         "cta": "Xem Hệ Thống Live →"
       },
       {
@@ -408,7 +408,7 @@
       "expand": "Phóng to",
       "ariaLabel": "Thanh kéo so sánh ảnh gốc và ảnh AI",
       "impactFashion360": "Spec Study Độc Lập (Non-Commissioned) · 1 Áo Khoác Thật Chụp Tại Nhà → Lookbook AI Khóa Mặt, Phim 18s (9:16 + 16:9), 5 Format & Poster 18\"×24\" CMYK .AI/PDF",
-      "impactDmgRebrand": "Dự Án Tái Định Vị Giả Định (Non-Commissioned) · Logotype Evolution M6 · Báo Cáo Song Ngữ 10 Trang (Lưới 12 Cột) · Figma Tokens Live",
+      "impactDmgRebrand": "Dự Án Concept Độc Lập (Non-Commissioned) · Logotype Evolution M6 · Báo Cáo CMYK 10 Trang (Bleed 0.125\", ≥302 PPI) · Figma Tokens Live",
       "impactAiTvcs": "4 TVC 20s 9:16 AI Song Ngữ Đã Phát Sóng · Khóa First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Chạy Live Trên TYM Screen",
       "impactCulinary": "Nâng Cấp Hình Ảnh Menu → +12% Đơn Đặt Hàng Số YoY (Quy mô ~$2.3M/năm)",
       "impactLuxury": "150–200 SKUs/tuần (lxrco.com) · Lên Photo Lead sau 14 tháng · 2 MTL + 2 Mỹ + Lead Nhật",
@@ -443,10 +443,10 @@
         "outcome": "Chứng minh khả năng kiểm soát sản phẩm thật trọn vẹn từ đèn studio đến poster chiến dịch & phim dọc có âm thanh."
       },
       "DMGAerospaceRebrand2026": {
-        "challenge": "Nhà máy gia công hàng không thật tại Montréal-Nord (Est. 1972 · 14 máy CNC, Airbus A220 & Bombardier) đang dùng song song 2 logo lệch chuẩn, web thiếu tương phản & chữ AS9100C cũ lệch badge AS9100D.",
-        "workflow": "Dự án Concept Độc Lập (Không Ủy Quyền): kiểm toán thương hiệu & nguyên lý nhận diện B2B Thụy Sĩ (khắc laser 1 màu, lưới 1972, neo màu QA hàng không thật) → vẽ vector Evolution M6, 8 icon & 2 biểu đồ CNC/CMM (Illustrator), dàn trang song ngữ 12 cột (InDesign), Figma (AI-Assisted 14-Var Tokens & Web/Social Templates) + ảnh công nghiệp Google AI Studio.",
-        "deliverables": "Bộ nhận diện vector Evolution M6 D·[Flight-M]·G, báo cáo năng lực PDF 10 trang FR/EN (bleed 0.125\" + script .jsx), banner 33\"×80\", LinkedIn carousel 4 slide, pitch deck 16:9 & file Figma sống.",
-        "outcome": "Chứng minh trọn vẹn năng lực Graphic Design thuần B2B (nhận diện, typography lưới Thụy Sĩ, chế bản song ngữ OQLF, WCAG AA/AAA & bàn giao Figma) ngoài mảng F&B."
+        "challenge": "Nhà máy gia công hàng không thật tại Montréal-Nord (thành lập 1972 · 14 máy CNC, Airbus A220 & Bombardier) đang dùng song song 2 logo lệch chuẩn, web thiếu tương phản & chữ AS9100C cũ lệch badge AS9100D.",
+        "workflow": "Dự án Concept Độc Lập (Không Ủy Quyền): kiểm toán thương hiệu thật & nguyên lý nhận diện B2B Thụy Sĩ (cầu khắc 4.2u siêu nhỏ, lưới Thụy Sĩ 12 cột, neo màu đỏ QA BAPS 175-005 trên linh kiện thật) → 11 file gốc CMYK .AI (Illustrator), báo cáo song ngữ CMYK 10 trang (bleed 0.125\" + script .jsx InDesign), Figma (Spec Hỗ Trợ AI · 14 Variables · 12 Components) + ảnh công nghiệp Google AI Studio.",
+        "deliverables": "Bộ nhận diện vector Evolution M6 D·[Flight-M]·G (11 .AI CMYK, TAC 200%), báo cáo năng lực PDF CMYK 10 trang FR/EN (bleed 0.125\", ≥302 PPI + .jsx), banner 33\"×80\" PDF/X-1a, LinkedIn carousel 4 slide, bộ trình chiếu OEM song ngữ 16:9 & file Figma sống.",
+        "outcome": "Chứng minh trọn vẹn năng lực Graphic Design thuần B2B (nhận diện, chế bản CMYK lưới Thụy Sĩ, song ngữ OQLF, WCAG AA/AAA & bàn giao Figma) ngoài mảng F&B."
       },
       "WebsiteDesignPatisserieDzung": {
         "challenge": "Xây thương hiệu bánh & ẩm thực Việt tại Brossard từ 0→1 đồng bộ trên in ấn, TV 4K tại tiệm, social, QR bao bì & web 4 ngôn ngữ.",
@@ -514,15 +514,16 @@
       "tags": [
         "Concept Study Độc Lập · Non-Commissioned",
         "Logotype Vector Evolution M6 · D·[Flight-M]·G",
-        "Báo Cáo PDF Song Ngữ 10 Trang (Lưới 12 Cột)",
-        "Figma (AI-Assisted 14 Vars · 13 Components)",
-        "Banner 33\"×80\" + LinkedIn 4:5 + Deck 16:9",
+        "Báo Cáo PDF CMYK Song Ngữ 10 Trang (Bleed 0.125\")",
+        "Figma (Spec Hỗ Trợ AI · 14 Vars · 12 Components)",
+        "Banner 33\"×80\" PDF/X-1a + LinkedIn 4:5 + Deck 16:9",
         "WCAG AA/AAA · OQLF FR/EN · 0% Lorem Ipsum"
       ],
       "pdfCta": "Đọc Báo Cáo PDF 10 Trang ↗",
       "figmaCta": "Mở File Figma Hệ Thống Live ↗",
       "sourceCta": "Xem dmg-inc.ca Gốc (Trước) ↗",
-      "cardCategory": "Nhận Diện B2B & Ấn Phẩm Biên Tập"
+      "cardCategory": "Nhận Diện B2B & Ấn Phẩm Biên Tập",
+      "pill": "NHẬN DIỆN B2B & ẤN PHẨM"
     },
     "websiteShowcase": {
       "subtitle": "Định hướng 0→1 cho Pâtisserie Dzung (spec sáng tạo & visual QA, non-coder): Figma (AI-Assisted 49-Var Spec, 9 họ Auto-Layout), Google Business 4.9★ (127 đánh giá), web 4 ngôn ngữ qua AI (SEO /menu, /desserts), QR bao bì O2O, A/B Test GA4 + Clarity & chuẩn Luật 25 Québec.",
@@ -640,10 +641,10 @@
         "June_17_2023_-_SHUSHU_202607251244": "Shushu Gastronomy — Poster Ẩm Thực",
         "I_want_to_2k_202512192022": "Lime Griffintown — Poster Món Đặc Trưng",
         "Key_subject_nonnegotiable_2k_202512211347": "Lime Griffintown — Ghép Món Thật Bằng AI",
-        "dmg-board-01-before-after-identity": "01 · Kiểm Toán, Logotype Evolution M6, Lưới Quang Học, Bảng Màu CMYK WCAG & 8 Icon Vector",
-        "dmg-board-02-editorial-report-grid": "02 · Báo Cáo Năng Lực 10 Trang FR/EN, Lưới Thụy Sĩ 12 Cột & Biểu Đồ CNC/CMM",
-        "dmg-board-03-b2b-collateral-system": "03 · Standee Hội Chợ 33\"×80\", LinkedIn Carousel 4:5 & Pitch Deck B2B 16:9",
-        "dmg-board-04-figma-tokens-web-redesign": "04 · Figma Brand Tokens Live (14 Vars, 13 Components) & Tái Thiết Kế Hero dmg-inc.ca",
+        "dmg-board-01-before-after-identity": "01 · Kiểm Toán, Logotype Evolution M6, Lưới Quang Học, Bảng Màu CMYK 200% TAC & 8 Icon Vector",
+        "dmg-board-02-editorial-report-grid": "02 · Báo Cáo CMYK 10 Trang (Bleed 0.125\"), Lưới Thụy Sĩ 12 Cột Chuẩn & Biểu Đồ CNC/CMM",
+        "dmg-board-03-b2b-collateral-system": "03 · Standee Hội Chợ 33\"×80\" PDF/X-1a, LinkedIn Carousel 4:5 & Pitch Deck OEM Song Ngữ 16:9",
+        "dmg-board-04-figma-tokens-web-redesign": "04 · Figma Brand Tokens Live (14 Vars, 12 Components) & Tái Thiết Kế Hero dmg-inc.ca",
         "patisserie-dzung-brand-system-2026": "Brand System (CMYK/Hex, Hệ Chữ) & Bộ Poster Thật TV 4K / Lễ 2026",
         "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Họ Component) & O2O QR",
         "patisserie-dzung-home": "Trang Chủ Hero Video & Đa Ngôn Ngữ",
@@ -678,7 +679,8 @@
     },
     "swipeToExplore": "Vuốt ngang để xem thêm",
     "expandCulinary": "Xem thêm 2 chiến dịch Ẩm Thực & TV +",
-    "collapseCulinary": "Thu gọn phần nổi bật −"
+    "collapseCulinary": "Thu gọn phần nổi bật −",
+    "projectPrefix": "DỰ ÁN"
   },
   "footer": {
     "eyebrow": "MONTRÉAL · CHỈ ĐẠO SÁNG TẠO, WEB TĂNG TRƯỞNG & HỆ THỐNG AI",

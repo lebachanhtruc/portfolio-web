@@ -330,26 +330,30 @@ function ProjectGroup({
         loading="lazy"
         decoding="async"
         width={
-          isWebsiteShowcase
-            ? 1280
-            : isFeaturedVideo
-              ? 1920
-              : project.landscapeShowcase
-                ? 1200
-                : project.portraitShowcase
-                  ? 800
-                  : 540
+          isBrandShowcase
+            ? 1920
+            : isWebsiteShowcase
+              ? 1280
+              : isFeaturedVideo
+                ? 1920
+                : project.landscapeShowcase
+                  ? 1200
+                  : project.portraitShowcase
+                    ? 800
+                    : 540
         }
         height={
-          isWebsiteShowcase
-            ? 800
-            : isFeaturedVideo
-              ? 1080
-              : project.landscapeShowcase
-                ? 800
-                : project.portraitShowcase
-                  ? 1000
-                  : 960
+          isBrandShowcase
+            ? 1200
+            : isWebsiteShowcase
+              ? 800
+              : isFeaturedVideo
+                ? 1080
+                : project.landscapeShowcase
+                  ? 800
+                  : project.portraitShowcase
+                    ? 1000
+                    : 960
         }
         className="project-img"
         style={position ? { objectPosition: position } : undefined}
@@ -363,9 +367,9 @@ function ProjectGroup({
       <div className="case-header-grid">
         <div>
           <div className="case-pill-row">
-            <span className="case-category-pill">{meta.pill}</span>
+            <span className="case-category-pill">{brandShowcaseData?.pill || meta.pill}</span>
             <span className="case-index-label">
-              PROJECT {caseNumber} / {project.brand}
+              {((translations as any)?.projects?.projectPrefix || 'PROJECT')} {caseNumber} / {project.brand}
               {(fashion360Data?.studyBadge || brandShowcaseData?.studyBadge)
                 ? ` · ${fashion360Data?.studyBadge || brandShowcaseData?.studyBadge}`
                 : ''}
@@ -411,8 +415,8 @@ function ProjectGroup({
         </div>
       </div>
 
-      {/* Mini Case-Study Brief (Senior GD + AI Process Breakdown) */}
-      {caseBrief && (
+      {/* Mini Case-Study Brief (rendered above grid for standard projects; below flagship boards for DMG so artwork hits viewport immediately) */}
+      {caseBrief && !isBrandShowcase && (
         <dl className="case-brief-grid" aria-label="Case study summary">
           <div className="case-brief-cell">
             <dt className="case-brief-label">{briefLabels.challenge}</dt>
@@ -776,6 +780,28 @@ function ProjectGroup({
             );
           })}
       </div>
+
+      {/* Mini Case-Study Brief below flagship boards for DMG Brand System so visual identity leads the first screen */}
+      {caseBrief && isBrandShowcase && (
+        <dl className="case-brief-grid" aria-label="Case study summary" style={{ marginTop: '1.5rem' }}>
+          <div className="case-brief-cell">
+            <dt className="case-brief-label">{briefLabels.challenge}</dt>
+            <dd className="case-brief-text">{caseBrief.challenge}</dd>
+          </div>
+          <div className="case-brief-cell">
+            <dt className="case-brief-label">{briefLabels.workflow}</dt>
+            <dd className="case-brief-text">{caseBrief.workflow}</dd>
+          </div>
+          <div className="case-brief-cell">
+            <dt className="case-brief-label">{briefLabels.deliverables}</dt>
+            <dd className="case-brief-text">{caseBrief.deliverables}</dd>
+          </div>
+          <div className="case-brief-cell case-brief-outcome">
+            <dt className="case-brief-label">{briefLabels.outcome}</dt>
+            <dd className="case-brief-text">{caseBrief.outcome}</dd>
+          </div>
+        </dl>
+      )}
 
       {/* Fashion 360° Row 2: Equal-Height 9:16 Reel + 16:9 Hero Campaign Films */}
       {project.motionPair && project.motionPair.length > 0 && (

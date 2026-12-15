@@ -27,7 +27,7 @@
       {
         "eyebrow": "02 / WEB & PLATEFORMES",
         "title": "Web & CRO.",
-        "desc": "Pâtisserie Dzung 0→1 (Google 4,9★, spec Figma 49 vars assistée IA, GA4/Clarity) + plateforme TV vitrine TYM Screen.",
+        "desc": "Identité B2B et rapport CMJN 10p Usinage Mécanique D.M.G., Pâtisserie Dzung 0→1 (Google 4,9★, spec Figma 49 vars, GA4/Clarity) + plateforme TV TYM Screen.",
         "cta": "Voir les Systèmes Live →"
       },
       {
@@ -408,7 +408,7 @@
       "expand": "Agrandir",
       "ariaLabel": "Curseur de comparaison avant et après",
       "impactFashion360": "Étude Conceptuelle Non Commanditée · 1 Manteau Photographié Maison → Lookbook IA Verrouillé, Films 18s (9:16 + 16:9), 5 Formats & Affiche 18\"×24\" CMJN .AI/PDF",
-      "impactDmgRebrand": "Étude de Concept Non Commanditée · Logotype Evolution M6 · Rapport Bilingue 10 Pages (Grille Suisse 12 Col.) · Tokens Figma Live",
+      "impactDmgRebrand": "Étude de Concept Non Commanditée · Logotype Evolution M6 · Rapport CMJN 10 Pages (Fond Perdu 0,125\", ≥302 PPP) · Tokens Figma en direct",
       "impactAiTvcs": "4 TVC 20s 9:16 IA Bilingues Livrés · First-Frame → Last-Frame Verrouillés (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · En Direct sur TYM Screen",
       "impactCulinary": "Refonte Visuelle Menu → +12 % Commandes Digitales YoY (~2,3 M$/an d'opérations)",
       "impactLuxury": "150–200 SKUs/sem. (lxrco.com) · Promu Photo Lead en 14 mois · 2 MTL + 2 É.-U. + Lead Japon",
@@ -443,10 +443,10 @@
         "outcome": "Démontre la maîtrise complète du produit réel, de l'éclairage studio jusqu'à l'affiche et la vidéo verticale mixée."
       },
       "DMGAerospaceRebrand2026": {
-        "challenge": "Manufacturier aérospatial réel à Montréal-Nord (Est. 1972 · 14 CNC, Airbus A220 & Bombardier) pénalisé par 2 logos incohérents, un en-tête à faible contraste et un texte AS9100C obsolète face au badge AS9100D.",
-        "workflow": "Étude de Concept Non Commanditée : audit de marque et principes d'identité suisse (gravure 1 couleur, grille 1972, ancrage couleur QA aérospatial) → logotype vectoriel Evolution M6, 8 icônes & 2 graphiques CNC/CMM (Illustrator), édition bilingue 12 colonnes (InDesign), Figma (Tokens 14 Vars & Maquettes Assistés IA) + visuels industriels Google AI Studio.",
-        "deliverables": "Identité vectorielle Evolution M6 D·[Flight-M]·G, rapport PDF FR/EN 10 pages (fond perdu 0,125\" + script .jsx), bannière 33\"×80\", carrousel LinkedIn 4 vues, pitch deck 16:9 et fichier Figma en direct.",
-        "outcome": "Démontre la maîtrise complète d'un système corporatif B2B suisse, la typographie éditoriale bilingue OQLF, la gouvernance WCAG AA/AAA et le transfert numérique hors restauration."
+        "challenge": "Fabricant aérospatial réel à Montréal-Nord (fondé en 1972 · 14 CNC, Airbus A220 et Bombardier) pénalisé par 2 logos incohérents, un en-tête à faible contraste et un texte AS9100C obsolète face au badge AS9100D.",
+        "workflow": "Étude de concept non commanditée : audit de marque réel et principes d'identité industrielle suisse (pont de gravure 4,2 u, grille suisse 12 colonnes, ancrage couleur sur scellement QA BAPS 175-005 réel) → 11 maîtres vectoriels CMJN .AI (Illustrator), rapport éditorial bilingue CMJN 10 pages (fond perdu 0,125\" + script .jsx InDesign), Figma (Spec Assistée IA · 14 Variables · 12 Composants) + visuels industriels Google AI Studio.",
+        "deliverables": "Identité vectorielle Evolution M6 D·[Flight-M]·G (11 .AI CMJN, TAC 200 %), rapport PDF CMJN FR/EN 10 pages (fond perdu 0,125\", ≥302 PPP + .jsx), bannière 33\"×80\" PDF/X-1a, carrousel LinkedIn 4 vues, présentation OEM bilingue 16:9 et fichier Figma en direct.",
+        "outcome": "Démontre la maîtrise complète d'un système corporatif B2B suisse, du prépresse éditorial bilingue OQLF, de la gouvernance WCAG AA/AAA et du transfert numérique hors restauration."
       },
       "WebsiteDesignPatisserieDzung": {
         "challenge": "Créer de 0→1 l'identité d'une pâtisserie/street-food à Brossard sur imprimés, TV 4K en boutique, réseaux sociaux, QR emballage et site 4 langues.",
@@ -514,15 +514,16 @@
       "tags": [
         "Étude Conceptuelle Non Commanditée",
         "Logotype Vectoriel Evolution M6 · D·[M]·G",
-        "PDF Bilingue 10 Pages (Grille Suisse 12 Col.)",
-        "Figma (14 Variables · 13 Composants IA)",
-        "Bannière 33\"×80\" + LinkedIn 4:5 + Deck 16:9",
+        "PDF CMJN Bilingue 10 Pages (Fond Perdu 0,125\")",
+        "Figma (Spec Assistée IA · 14 Variables · 12 Composants)",
+        "Bannière 33\"×80\" PDF/X-1a + LinkedIn 4:5 + Présentation 16:9",
         "WCAG AA/AAA · OQLF FR/EN · Zéro Lorem Ipsum"
       ],
       "pdfCta": "Lire le Rapport PDF 10 Pages ↗",
-      "figmaCta": "Ouvrir le Système Figma Live ↗",
+      "figmaCta": "Ouvrir le Système Figma en direct ↗",
       "sourceCta": "Site dmg-inc.ca Actuel (Avant) ↗",
-      "cardCategory": "Identité Corporative & Éditorial"
+      "cardCategory": "Identité Corporative & Éditorial",
+      "pill": "IDENTITÉ DE MARQUE & ÉDITION"
     },
     "websiteShowcase": {
       "subtitle": "Piloté de 0→1 pour Pâtisserie Dzung (specs créatives & QA visuel, non-codeur) : Figma (Spec 49 Vars Assistée IA, 9 familles Auto-Layout), fiche Google 4,9★ (127 avis), site vitrine 4 langues dirigé par IA (SEO /menu, /desserts), QR O2O, tests A/B GA4 + Clarity & conformité Loi 25.",
@@ -640,10 +641,10 @@
         "June_17_2023_-_SHUSHU_202607251244": "Shushu Gastronomie — Affiche Éditoriale",
         "I_want_to_2k_202512192022": "Lime Griffintown — Affiche Plat Signature",
         "Key_subject_nonnegotiable_2k_202512211347": "Lime Griffintown — Compositing Produit Réel IA",
-        "dmg-board-01-before-after-identity": "01 · Audit, Logotype Evolution M6, Grille Optique, Palette CMJN WCAG & 8 Icônes Vectorielles",
-        "dmg-board-02-editorial-report-grid": "02 · Rapport Bilingue 10 Pages, Grille Suisse 12 Colonnes & Graphiques CNC/CMM",
-        "dmg-board-03-b2b-collateral-system": "03 · Bannière Salon 33\"×80\", Carrousel LinkedIn 4:5 & Pitch Deck OEM 16:9",
-        "dmg-board-04-figma-tokens-web-redesign": "04 · Tokens Figma Live (14 Vars, 13 Composants) & Refonte Hero dmg-inc.ca Avant/Après",
+        "dmg-board-01-before-after-identity": "01 · Audit, Logotype Evolution M6, Grille Optique, Palette CMJN 200 % TAC et 8 Icônes Vectorielles",
+        "dmg-board-02-editorial-report-grid": "02 · Rapport CMJN 10 Pages (Fond Perdu 0,125\"), Grille Suisse 12 Colonnes et Graphiques CNC/CMM",
+        "dmg-board-03-b2b-collateral-system": "03 · Bannière Salon 33\"×80\" PDF/X-1a, Carrousel LinkedIn 4:5 et Présentation OEM Bilingue 16:9",
+        "dmg-board-04-figma-tokens-web-redesign": "04 · Tokens Figma en direct (14 Vars, 12 Composants) et Refonte Héros dmg-inc.ca Avant/Après",
         "patisserie-dzung-brand-system-2026": "Charte Graphique (CMJN/Hex, Typo) & Affiches Réelles TV 4K / Fêtes",
         "patisserie-dzung-figma-uxui": "Figma (Spec 49 Vars Assistée IA, 9 Composants) & QR O2O",
         "patisserie-dzung-home": "Hero Vidéo & Changement de Langue",
@@ -678,7 +679,8 @@
     },
     "swipeToExplore": "Balayez pour explorer",
     "expandCulinary": "Voir 2 autres campagnes Culinaire & TV +",
-    "collapseCulinary": "Afficher la sélection principale −"
+    "collapseCulinary": "Afficher la sélection principale −",
+    "projectPrefix": "PROJET"
   },
   "footer": {
     "eyebrow": "MONTRÉAL · DIRECTION CRÉATIVE, WEB & SYSTÈMES IA",
