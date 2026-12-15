@@ -72,8 +72,8 @@
     "navReel": "Démo",
     "editorialKicker": "MONTRÉAL, QC · LEAD CRÉATIF & VISUELS IA",
     "editorialName": "Ba Chanh Truc Le",
-    "editorialSubtitle": "Direction Luxe, Identité de Marque & Film IA",
-    "editorialSummary": "De Saïgon à 25 ans à près de 10 ans à Montréal — unissant photo studio, prépresse CMJN et production visuelle dirigée par IA axée sur les résultats.",
+    "editorialSubtitle": "Direction Produit Réel, Systèmes de Marque & Film IA",
+    "editorialSummary": "Pratique indépendante à Montréal sous TYM Production (ouvert aux rôles en entreprise et studio) — unissant photo studio, prépresse CMJN et production visuelle dirigée par IA axée sur les résultats.",
     "mosaicAria": "Projets phares sélectionnés",
     "mosaic1Tag": "Mode 360°",
     "mosaic2Tag": "Identité B2B",
@@ -157,7 +157,7 @@
       "headline": "Marketing, Opérations Créatives & Systèmes IA — Ancrés dans le P&L",
       "lead": "Diplômé en Marketing (B.A.), Infographiste formé à Montréal (DEP) et ex-Photography Lead chez LXRandCo (150–200 SKUs/sem., 2 MTL + 2 É.-U. + alignement Japon), combinant Adobe Lightroom, Illustrator & InDesign en pratique directe (plus Photoshop & Premiere Pro) sur 3,5 ans de production imprimée, signalétique, menus & photo (~2,3 M$/an, +12 % a/a) avec GA4/Clarity CRO, Figma (Spec 49 Vars Assistée IA) et prototypage web dirigé par IA & QA visuel (non-codeur · PSPO I).",
       "approachLabel": "Méthode IA Honnête (Sans Prétention)",
-      "approachText": "Non-codeur (zéro code manuel) : je pilote la direction créative, les specs visuelles, la télémétrie CRO, les règles métier et le QA d'acceptation — en dirigeant Google AI Studio & Google Antigravity sous discipline Backlog/DoD (PSPO I), en séparant le LLM des calculs déterministes et en vérifiant chaque rendu en direct.",
+      "approachText": "Non-codeur (zéro code manuel) : je pilote la direction créative, les specs visuelles, la télémétrie CRO, les règles métier et le QA d'acceptation — en dirigeant Google AI Studio & Google Antigravity sous discipline Backlog/DoD (PSPO I), en séparant le LLM des calculs déterministes, en protégeant la propriété intellectuelle et la confidentialité client (aucun actif confidentiel dans l'entraînement public) et en vérifiant chaque rendu en direct.",
       "metrics": [
         {
           "value": "+12 %",
@@ -165,12 +165,12 @@
           "sub": "Optimisation pub ROI & refonte photo menu sur 2,3 M$+ de revenus"
         },
         {
-          "value": "85%",
+          "value": "85 %",
           "label": "Temps de paie réduit",
           "sub": "De plus de 4h de réconciliation POS CSV à 30 min via outil interne IA"
         },
         {
-          "value": "91,3%",
+          "value": "91,3 %",
           "label": "Rigueur PSPO I (Scrum.org)",
           "sub": "Certifié Scrum.org · ~187h et 3 150 $+/an économisés par modélisation"
         }
@@ -332,7 +332,8 @@
       "locationValue": "Longueuil / Montréal, QC · Citoyen canadien (Télétravail CA / Hybride MTL)",
       "linkedinLabel": "Profil LinkedIn ↗",
       "githubLabel": "GitHub ↗",
-      "inspectArchLabel": "Voir les détails d’architecture & QA (4) ▾"
+      "inspectArchLabel": "Voir les détails d’architecture & QA (4) ▾",
+      "flagshipHeading": "Systèmes Phares & Études de Cas"
     },
     "techStack": "Pile Technologique",
     "coreCompetencies": "Compétences Clés",
@@ -340,9 +341,9 @@
     "contact": "CONTACT",
     "textMe": "TEXTO",
     "sendSms": "Envoyer un SMS",
-    "sendEmail": "Envoyer un Email",
+    "sendEmail": "Envoyer un courriel",
     "copiedPhone": "Téléphone copié !",
-    "copiedEmail": "Email copié !",
+    "copiedEmail": "Courriel copié !",
     "copyBtn": "Copier",
     "education": "ÉDUCATION & CERTIFS",
     "tools": "OUTILS",
@@ -431,7 +432,7 @@
       "impactAiTvcs": "4 TVC 20s 9:16 IA Bilingues Livrés · First-Frame → Last-Frame Verrouillés (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · En Direct sur TYM Screen",
       "impactCulinary": "Refonte Visuelle Menu → +12 % Commandes Digitales a/a (~2,3 M$/an d'opérations)",
       "impactLuxury": "150–200 SKUs/sem. (lxrco.com) · Promu Photo Lead en 14 mois · 2 MTL + 2 É.-U. + Lead Japon",
-      "impactCampaign": "Shooting sur Place + Éclairage IA Générative · Prêt pour Campagne",
+      "impactCampaign": "Prise de vue sur place + Éclairage IA Générative · Prêt pour Campagne",
       "impactPrint": "Prépresse CMJN · Fonds Perdus & Découpes · Écrans 4K/55\" · DEP Imprimerie",
       "impactPrintShop": "Production Imprimerie Montréal · Emballage FR/EN, Cahier 21p InDesign, Imposition 12\"×18\" & Films Pantone 101 C",
       "impactLuxuryStudio": "Direction Artistique & Éclairage Studio Luxe · Dior · Céline · Gucci · Louis Vuitton · Hermès"
@@ -490,6 +491,42 @@
         "workflow": "Vecteur, mise en page et contrôle en amont directs sous Adobe Illustrator & InDesign (+ retouche Photoshop) : fonds perdus, traits de coupe, découpes, impositions 12\"×18\" et films Pantone.",
         "deliverables": "Emballage santé bilingue FR/EN (NPN), cahier corporatif 21 pages, menus dépliants 6 faces, imposition 8-up numérotée et films Pantone 101 C.",
         "outcome": "Livrés directement avec les pressiers chez Imprimerie St Amand & De Feuilles en Feuilles (DEP Infographie & Impression, Montréal)."
+      },
+      "CaseStudyShushuGastronomy": {
+        "challenge": "Refondre une banque photo culinaire vieillissante sur des opérations à fort volume (~2,3 M$/an) sans interrompre le service en cuisine.",
+        "workflow": "Stylisme et prise de vue au flash sur place (Lightroom/Photoshop) combinés à un raffinement d'arrière-plan contrôlé (Midjourney/Photoshop) préservant 100 % du plat réel.",
+        "deliverables": "Banque photo complète Uber Eats et salle, visuels clés de campagnes saisonnières et captations coulisses d'éclairage.",
+        "outcome": "A contribué à +12 % a/a de commandes digitales sur ~2,3 M$/an d'opérations multi-sites (~50 % de part livraison)."
+      },
+      "CaseStudyLimeGriffintown": {
+        "challenge": "Distinguer les plats signatures vietnamiens en salle, sur Uber Eats et en campagnes sociales avec un éclairage et un dressage fidèles.",
+        "workflow": "Prise de vue réelle au restaurant (Lightroom/Photoshop) associée au compositing d'éclairage et décor IA sans altérer les ingrédients réels.",
+        "deliverables": "Visuels Avant/Après, affiches plats signatures et vignettes livraison harmonisées.",
+        "outcome": "A éliminé les commandes à l'aveugle sur les plateformes de livraison tout en unifiant imprimés, menus et réseaux sociaux."
+      },
+      "CaseStudySeasonalFineDining": {
+        "challenge": "Livrer rapidement des visuels Saint-Valentin, Fêtes et menus dégustation à budget maîtrisé sans location de studio lourd.",
+        "workflow": "Photographie de plats sur place combinée à un éclairage génératif et étalonnage éditorial sous Photoshop et Lightroom.",
+        "deliverables": "Affiches dégustation 4K, visuels clés saisonniers et comparatifs Avant/Après.",
+        "outcome": "A permis de déployer chaque temps fort saisonnier à temps en salle, en vitrine et sur les réseaux sociaux."
+      },
+      "DigitalMenu4KAndCommercialAds": {
+        "challenge": "Remplacer les affiches fixes au comptoir par des menus animés 4K lisibles et des Reels verticaux courts.",
+        "workflow": "Direction stylisme et rythme à partir de plats réels, montage des tableaux 4K et formats 9:16 20–30 s sous Premiere Pro et Photoshop.",
+        "deliverables": "Tableau menu TV 4K animé, clip plat vedette 20 s (Curry Maison) et Reel dégustation 30 s.",
+        "outcome": "Actifs prêts à diffuser sur écrans 4K et Reels 9:16 pour stimuler le choix au comptoir."
+      },
+      "Project9AigeneratedVideoforpublicScreenTV": {
+        "challenge": "Capter les passants devant une vitrine sur rue sans reflets gênants, prix coupés ni surcharge de texte.",
+        "workflow": "Assemblage de plats réels avec boucles vidéo IA maîtrisées et typographie fort contraste sous Premiere Pro pour écrans vitrine 55 po.",
+        "deliverables": "Boucles vitrine en continu (Soupe Phở, Grillade Vietnamienne) et preuve d'installation réelle en vitrine 55 po.",
+        "outcome": "Diffusé en continu sur téléviseur vitrine pour attirer le trafic piéton."
+      },
+      "MenuDesignAndStorefrontBranding": {
+        "challenge": "Produire des menus bilingues durables et des décalques vitrine lisibles de la rue tout en respectant les tolérances presse.",
+        "workflow": "Mise en page directe, prépresse CMJN (fonds perdus, plis, lignes de coupe) et vecteurs vinyle sous Adobe Illustrator, InDesign et Photoshop (0 % IA), avec suivi imprimeur et pose sur place.",
+        "deliverables": "Menu dépliant 6 faces (Somii Sushi), maquettes salle recto/verso et décalques vinyle sur vitrine.",
+        "outcome": "Imprimés sans reprise technique sur plusieurs établissements montréalais."
       }
     },
     "titles": {
@@ -503,7 +540,7 @@
       "Digital Menu 4K & Ad Reels": "Menus Animés 4K & Vidéos Pub IA",
       "Menu Design & Signage": "Menus Imprimés & Décalques",
       "Commercial Print & Pre-Press": "Imprimerie Commerciale, Emballage & Prépresse",
-      "Shushu Group Culinary & AI": "Shooting Culinaire & Affiches IA",
+      "Shushu Group Culinary & AI": "Photo Culinaire & Affiches IA",
       "Lime Griffintown Shoot & AI": "Gastronomie & Création IA",
       "Seasonal & Fine-Dining Campaigns": "Campagnes Saisonnières & Gastronomie",
       "The Culinary Art": "L'Art Culinaire",
@@ -623,7 +660,7 @@
       ],
       "bts": "Coulisses du Tournage",
       "btsSub": "Processus Créatif",
-      "behindScenesTag": "Coulisses",
+      "behindScenesTag": "Photo + Coulisses",
       "showcaseMap": {
         "tvc-lau-thai-tom-yum": "Fondue Tom-Yum · TVC IA 20s",
         "tvc-bap-xao-tom-kho": "Maïs Beurre · TVC IA 20s",
@@ -710,7 +747,7 @@
       "AICommercialTVCsGoogleFlow": "4 spots 20s 9:16 bilingues verrouillés First→Last Frame (Google Flow/VEO) — en direct sur Reels et TV 4K.",
       "CaseStudyShushuGastronomy": "Photographie culinaire sur place et affiches IA générant +12 % de commandes digitales a/a (~2,3 M$/an).",
       "CaseStudyLimeGriffintown": "Photographie de plats signatures et compositing IA fidèle pour la salle, Uber Eats et campagnes.",
-      "CaseStudySeasonalFineDining": "Visuels Saint-Valentin, Fêtes et dégustation alliant shootings réels et éclairage génératif.",
+      "CaseStudySeasonalFineDining": "Visuels Saint-Valentin, Fêtes et dégustation alliant prises de vue réelles et éclairage génératif.",
       "DigitalMenu4KAndCommercialAds": "Tableaux de menu TV 4K animés accompagnés de clips 20s et Reels dégustation 30s.",
       "Project9AigeneratedVideoforpublicScreenTV": "Boucles vidéo vitrine 55\" conçues pour capter le trafic piéton sur la rue.",
       "CommercialPrintPrePressArchive": "Emballages bilingues FR/EN (NPN), cahier InDesign 21 pages, imposition 12\"×18\" et films Pantone 101 C.",
@@ -739,6 +776,53 @@
       "TYMScreenRetailSignage": "AFFICHAGE TV COMMERCE",
       "CommercialPrintPrePressArchive": "PRÉPRESSE & PANTONE",
       "MenuDesignAndStorefrontBranding": "IMPRIMÉS & VINYLE"
+    },
+    "provenance": {
+      "AtelierDuNordFashion360": "Vêtement Réel + Dirigé par IA",
+      "CaseStudyLXRStudio": "0 % IA · Studio en Caméra",
+      "CaseStudyLXRLuxury": "Produit Réel + Compositing Studio/IA",
+      "DMGAerospaceRebrand2026": "CMJN Direct + Visuels Assistés IA",
+      "WebsiteDesignPatisserieDzung": "Charte Directe + Web Dirigé par IA",
+      "TYMScreenRetailSignage": "Système Dirigé par IA · Non-Codeur",
+      "AICommercialTVCsGoogleFlow": "Plat Réel + Google Flow/VEO",
+      "CaseStudyShushuGastronomy": "Prise de Vue + Finition IA",
+      "CaseStudyLimeGriffintown": "Plat Réel + Compositing IA",
+      "CaseStudySeasonalFineDining": "Prise de Vue + Éclairage IA",
+      "DigitalMenu4KAndCommercialAds": "Prise de Vue + Motion 4K",
+      "Project9AigeneratedVideoforpublicScreenTV": "Plat Réel + Boucle IA",
+      "CommercialPrintPrePressArchive": "0 % IA · Prépresse CMJN Direct",
+      "MenuDesignAndStorefrontBranding": "0 % IA · Imprimé & Vinyle Direct"
+    },
+    "sliderPairs": {
+      "AtelierDuNordFashion360": {
+        "before": "Photo iPhone Maison",
+        "after": "Lookbook Studio IA"
+      },
+      "CaseStudyLXRLuxury": {
+        "before": "Packshot Studio",
+        "after": "Compositing Campagne"
+      },
+      "CaseStudyShushuGastronomy": {
+        "before": "Prise de Vue Brute",
+        "after": "Affiche Campagne IA"
+      },
+      "CaseStudyLimeGriffintown": {
+        "before": "Photo Plat Réel",
+        "after": "Compositing IA"
+      },
+      "CaseStudySeasonalFineDining": {
+        "before": "Photo Plat Réel",
+        "after": "Éclairage IA"
+      }
+    },
+    "expandLabels": {
+      "AtelierDuNordFashion360": "+ Voir 2 films (18 s) & 2 planches specs",
+      "DMGAerospaceRebrand2026": "+ Voir 2 planches imprimés & Figma",
+      "CaseStudyLXRStudio": "+ Voir 4 autres photos studio",
+      "WebsiteDesignPatisserieDzung": "+ Voir 4 vues web & réseaux sociaux",
+      "TYMScreenRetailSignage": "+ Voir 3 vues studio & pipeline",
+      "CommercialPrintPrePressArchive": "+ Voir 3 planches prépresse & Pantone",
+      "MenuDesignAndStorefrontBranding": "+ Voir 2 maquettes menu & vinyle"
     }
   },
   "footer": {
@@ -818,9 +902,9 @@
         "category": "LIVRAISON & PHOTO",
         "title": "Livraison 5 Couches & Photo Culinaire",
         "price": "250 $ – 650 $ CAD",
-        "desc": "Shooting sur place au restaurant, fin des commandes à l’aveugle sur Uber Eats/DoorDash, tarification protectrice de marge, arbres d’upsell AOV & clarté des billets cuisine POS/KDS.",
+        "desc": "Prise de vue sur place au restaurant, fin des commandes à l’aveugle sur Uber Eats/DoorDash, tarification protectrice de marge, arbres d’upsell AOV & clarté des billets cuisine POS/KDS.",
         "deliverables": [
-          "Shooting & Retouche IA",
+          "Prise de vue & Retouche IA",
           "Upsells + Marges protégées",
           "Clarté des bons cuisine POS/KDS"
         ],
@@ -901,5 +985,28 @@
     "headline": "Créons un univers visuel durable — et mesurable.",
     "reelBtn": "▶ Bande démo 46s",
     "directLabel": "CONTACT DIRECT"
+  },
+  "a11y": {
+    "skipToMain": "Passer au contenu principal",
+    "brandHome": "Ba Chanh Truc Le — Retour en haut",
+    "primaryNav": "Principale",
+    "languageSwitcher": "Choix de la langue",
+    "careerMetrics": "Indicateurs de parcours vérifiés",
+    "portfolioCategories": "Catégories du portfolio",
+    "caseSummary": "Résumé de l'étude de cas",
+    "colorPalette": "Palette de couleurs du projet",
+    "careerArc": "Étapes du parcours",
+    "storyPhotoAlt": "Séance photo studio luxe LXRandCo Montréal — éditorial Dior et Prada par Ba Chanh Truc Le",
+    "showreelChapters": "Chapitres de la bande démo",
+    "footerNav": "Pied de page",
+    "backToTop": "Haut de page",
+    "cursorView": "VOIR",
+    "printCv": "Imprimer / PDF",
+    "copyEmailBtn": "Copier le courriel",
+    "copyPhoneBtn": "Copier le numéro",
+    "copiedEmailStatus": "Adresse courriel copiée dans le presse-papiers.",
+    "copiedPhoneStatus": "Numéro de téléphone copié dans le presse-papiers.",
+    "copyFailed": "Copie indisponible — sélectionnez le texte manuellement.",
+    "footerReassurance": "Réponse sous 24 h · Montréal & Télétravail Canada"
   }
 }

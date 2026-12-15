@@ -72,8 +72,8 @@
     "navReel": "Reel",
     "editorialKicker": "MONTRÉAL, QC · CREATIVE & AI VISUAL LEAD",
     "editorialName": "Ba Chanh Truc Le",
-    "editorialSubtitle": "Chỉ Đạo Luxury, Nhận Diện Thương Hiệu & Phim AI",
-    "editorialSummary": "Từ Sài Gòn tuổi 25 đến gần 10 năm làm nghề tại Montréal — kết hợp nhiếp ảnh studio thực chiến, chế bản in CMYK và sản xuất hình ảnh AI tạo chuyển đổi thật.",
+    "editorialSubtitle": "Chỉ Đạo Sản Phẩm Thật, Nhận Diện & Phim AI",
+    "editorialSummary": "Thực hành độc lập tại Montréal dưới tên TYM Production (sẵn sàng vai trò in-house & studio) — kết hợp nhiếp ảnh studio thực chiến, chế bản in CMYK và sản xuất hình ảnh AI tạo chuyển đổi thật.",
     "mosaicAria": "Các dự án tiêu biểu",
     "mosaic1Tag": "Thời Trang 360°",
     "mosaic2Tag": "Nhận Diện B2B",
@@ -157,7 +157,7 @@
       "headline": "Marketing, Creative Operations & Hệ Thống AI — Xuất Thân Từ P&L Thực Chiến",
       "lead": "Cử nhân Marketing, tốt nghiệp DEP Thiết Kế Đồ Họa & In Ấn tại Montréal và cựu Photography Lead tại LXRandCo (150–200 SKUs/tuần, 2 MTL + 2 Mỹ + phối hợp Lead Nhật), kết hợp tay nghề trực tiếp Adobe Lightroom, Illustrator & InDesign (cùng Photoshop & Premiere Pro) qua 3.5 năm làm in ấn, decal, menu & chụp món (~$2.3M/năm, +12% YoY) với GA4/Clarity CRO, Figma (AI-Assisted 49-Var Spec) và AI-Directed Web Prototyping & Visual QA (non-coder · PSPO I).",
       "approachLabel": "Cách Tôi Vận Hành & Build Cùng AI (Trung Thực 100%)",
-      "approachText": "Non-coder (không tự viết code tay): Tôi làm chủ định hướng sáng tạo, spec giao diện, phễu đo lường CRO, logic nghiệp vụ và visual/acceptance QA — điều phối Google AI Studio & Google Antigravity theo chuẩn Backlog/DoD (PSPO I), tách bạch LLM khỏi phép tính cố định và kiểm tra nghiệm thu trực tiếp trên sản phẩm chạy thật.",
+      "approachText": "Non-coder (không tự viết code tay): Tôi làm chủ định hướng sáng tạo, spec giao diện, phễu đo lường CRO, logic nghiệp vụ và visual/acceptance QA — điều phối Google AI Studio & Google Antigravity theo chuẩn Backlog/DoD (PSPO I), tách bạch LLM khỏi phép tính cố định, bảo toàn quyền tác giả & bảo mật IP khách hàng (không đưa tài liệu mật vào huấn luyện công khai) và kiểm tra nghiệm thu trực tiếp trên sản phẩm chạy thật.",
       "metrics": [
         {
           "value": "+12%",
@@ -332,7 +332,8 @@
       "locationValue": "Longueuil / Montréal, QC · Công dân Canada (Remote CA / Hybrid MTL)",
       "linkedinLabel": "Hồ Sơ LinkedIn ↗",
       "githubLabel": "GitHub ↗",
-      "inspectArchLabel": "Xem chi tiết kiến trúc & QA (4) ▾"
+      "inspectArchLabel": "Xem chi tiết kiến trúc & QA (4) ▾",
+      "flagshipHeading": "Hệ Thống Tiêu Biểu & Hồ Sơ Kỹ Thuật"
     },
     "techStack": "Công Nghệ & Công Cụ",
     "coreCompetencies": "Năng Lực Cốt Lõi",
@@ -490,6 +491,42 @@
         "workflow": "Trực tiếp dàn vector, layout & preflight bằng Adobe Illustrator & InDesign (+ retouch Photoshop): bleed, crop marks, die-line, bình bản 12\"×18\" & tách phim màu Pantone.",
         "deliverables": "Bao bì thực phẩm chức năng song ngữ FR/EN (NPN), sổ tay doanh nghiệp 21 trang, menu gấp 6 mặt, bình bản 8-up đánh số & phim in lụa Pantone 101 C.",
         "outcome": "Làm việc trực tiếp cùng thợ máy in tại Imprimerie St Amand & De Feuilles en Feuilles (DEP Đồ Họa & In Ấn, Montréal)."
+      },
+      "CaseStudyShushuGastronomy": {
+        "challenge": "Thay mới toàn bộ hình ảnh món ăn đã cũ cho chuỗi nhà hàng quy mô ~2,3 triệu $/năm mà không làm gián đoạn giờ bếp hoạt động.",
+        "workflow": "Trực tiếp sắp đặt và chụp đèn flash tại quán (Lightroom/Photoshop) kết hợp tinh chỉnh bối cảnh bằng Midjourney/Photoshop, giữ nguyên 100% món ăn thật.",
+        "deliverables": "Bộ ảnh đầy đủ cho Uber Eats & thực đơn tại quán, key visual chiến dịch mùa và clip hậu trường ánh sáng.",
+        "outcome": "Góp phần thúc đẩy +12% YoY đơn đặt hàng số trên quy mô vận hành ~$2.3M/năm (~50% tỷ trọng giao hàng)."
+      },
+      "CaseStudyLimeGriffintown": {
+        "challenge": "Tạo dấu ấn nhận diện đồng nhất cho các món Việt đặc trưng trên menu tại quán, ảnh thu nhỏ Uber Eats và quảng cáo mạng xã hội.",
+        "workflow": "Chụp ảnh món thực tế tại nhà hàng (Lightroom/Photoshop) kết hợp ghép ánh sáng & phông nền AI bảo toàn nguyên vẹn nguyên liệu thật.",
+        "deliverables": "Bộ ảnh so sánh Trước/Sau, poster món đặc trưng và ảnh danh mục giao hàng đồng bộ.",
+        "outcome": "Xóa tình trạng khách đặt mù trên app giao hàng và đồng bộ hình ảnh giữa in ấn, menu số và mạng xã hội."
+      },
+      "CaseStudySeasonalFineDining": {
+        "challenge": "Triển khai nhanh bộ hình Valentine, mùa lễ và thực đơn tasting với chi phí tối ưu mà không cần thuê phim trường lớn.",
+        "workflow": "Chụp món thật tại nhà hàng kết hợp ánh sáng tạo sinh và chỉnh màu editorial trong Photoshop & Lightroom.",
+        "deliverables": "Poster tasting menu 4K, key visual mùa lễ và đối chiếu Trước/Sau.",
+        "outcome": "Giúp quán ra mắt kịp thời các chiến dịch mùa trên menu tại quán, màn hình và mạng xã hội."
+      },
+      "DigitalMenu4KAndCommercialAds": {
+        "challenge": "Thay bảng giá tĩnh tại quầy bằng bảng menu TV 4K chuyển động mượt và video dọc ngắn gọn thu hút người xem.",
+        "workflow": "Định hướng quay chụp món thật và nhịp cắt dựng bảng menu 4K cùng clip 20–30 giây bằng Premiere Pro & Photoshop.",
+        "deliverables": "Bảng menu TV động 4K, clip món nổi bật 20 giây (Curry Maison) và Reel trải nghiệm 30 giây.",
+        "outcome": "Cung cấp trọn bộ tư liệu sẵn sàng phát trên TV 4K và Reels 9:16 để tăng gợi ý gọi món tại quầy."
+      },
+      "Project9AigeneratedVideoforpublicScreenTV": {
+        "challenge": "Thu hút khách đi bộ ngoài phố qua màn hình TV mặt tiền mà không bị lóa, cắt chữ hay rối thông tin.",
+        "workflow": "Kết hợp hình ảnh món thật với chuỗi chuyển động AI kiểm soát chặt và chữ tương phản cao dựng trong Premiere Pro cho TV 55 inch.",
+        "deliverables": "Chuỗi clip chạy vòng lặp mặt tiền (Phở Bò, Bún Thịt Nướng) và tư liệu lắp đặt thực tế trên TV 55 inch.",
+        "outcome": "Vận hành trực tiếp trên TV mặt tiền nhà hàng nhằm kéo khách vãng lai bước vào quán."
+      },
+      "MenuDesignAndStorefrontBranding": {
+        "challenge": "Thiết kế menu song ngữ bền đẹp và decal kính mặt tiền dễ đọc từ vỉa hè, đạt chuẩn kỹ thuật nhà in Montréal.",
+        "workflow": "Trực tiếp dàn trang, chế bản CMYK (bleed, đường cấn gấp, khuôn cắt) và vector cắt decal bằng Adobe Illustrator, InDesign & Photoshop (0% AI), làm việc thẳng với xưởng in và thi công thực tế.",
+        "deliverables": "Menu gấp 6 mặt (Somii Sushi), bố cục menu mặt ngoài/mặt trong và bộ decal dán kính mặt tiền.",
+        "outcome": "In ấn chuẩn ngay lượt đầu, không lỗi chế bản trên nhiều chi nhánh tại Montréal."
       }
     },
     "titles": {
@@ -623,7 +660,7 @@
       ],
       "bts": "Hậu Trường Thực Tế",
       "btsSub": "Quy trình quay chụp tại quán",
-      "behindScenesTag": "Hậu trường",
+      "behindScenesTag": "Ảnh + Hậu Trường",
       "showcaseMap": {
         "tvc-lau-thai-tom-yum": "Lẩu Thái Tom-Yum · TVC AI 20s",
         "tvc-bap-xao-tom-kho": "Bắp Xào Tép Khô · TVC AI 20s",
@@ -739,6 +776,53 @@
       "TYMScreenRetailSignage": "TRÌNH CHIẾU TV BÁN LẺ",
       "CommercialPrintPrePressArchive": "CHẾ BẢN CMYK & PANTONE",
       "MenuDesignAndStorefrontBranding": "IN ẤN & DECAL KÍNH"
+    },
+    "provenance": {
+      "AtelierDuNordFashion360": "Áo Thật + Định Hướng AI",
+      "CaseStudyLXRStudio": "0% AI · Chụp Studio Thực Tế",
+      "CaseStudyLXRLuxury": "Sản Phẩm Thật + Ghép Studio/AI",
+      "DMGAerospaceRebrand2026": "Chế Bản CMYK Tay + Ảnh Hỗ Trợ AI",
+      "WebsiteDesignPatisserieDzung": "Nhận Diện Tay + Web Qua AI",
+      "TYMScreenRetailSignage": "Hệ Thống Qua AI · Non-Coder",
+      "AICommercialTVCsGoogleFlow": "Món Thật + Google Flow/VEO",
+      "CaseStudyShushuGastronomy": "Chụp Tại Quán + Hậu Kỳ AI",
+      "CaseStudyLimeGriffintown": "Món Thật + Ghép Bối Cảnh AI",
+      "CaseStudySeasonalFineDining": "Chụp Thực Tế + Ánh Sáng AI",
+      "DigitalMenu4KAndCommercialAds": "Quay Thật + Motion 4K",
+      "Project9AigeneratedVideoforpublicScreenTV": "Món Thật + Vòng Lặp AI",
+      "CommercialPrintPrePressArchive": "0% AI · Chế Bản CMYK Thủ Công",
+      "MenuDesignAndStorefrontBranding": "0% AI · In Ấn & Decal Thủ Công"
+    },
+    "sliderPairs": {
+      "AtelierDuNordFashion360": {
+        "before": "Ảnh iPhone Tại Nhà",
+        "after": "Lookbook Studio AI"
+      },
+      "CaseStudyLXRLuxury": {
+        "before": "Ảnh Packshot Gốc",
+        "after": "Ghép Chiến Dịch"
+      },
+      "CaseStudyShushuGastronomy": {
+        "before": "Ảnh Chụp Tại Quán",
+        "after": "Poster Chiến Dịch AI"
+      },
+      "CaseStudyLimeGriffintown": {
+        "before": "Ảnh Món Gốc",
+        "after": "Ghép Bối Cảnh AI"
+      },
+      "CaseStudySeasonalFineDining": {
+        "before": "Ảnh Món Gốc",
+        "after": "Ánh Sáng AI"
+      }
+    },
+    "expandLabels": {
+      "AtelierDuNordFashion360": "+ Xem 2 phim (18s) & 2 bảng quy trình",
+      "DMGAerospaceRebrand2026": "+ Xem 2 bảng ấn phẩm & Figma",
+      "CaseStudyLXRStudio": "+ Xem thêm 4 ảnh studio hàng hiệu",
+      "WebsiteDesignPatisserieDzung": "+ Xem 4 màn hình web & Instagram",
+      "TYMScreenRetailSignage": "+ Xem 3 màn hình studio & quy trình",
+      "CommercialPrintPrePressArchive": "+ Xem 3 mẫu bình bản & phim Pantone",
+      "MenuDesignAndStorefrontBranding": "+ Xem 2 mẫu menu & decal thực tế"
     }
   },
   "footer": {
@@ -901,5 +985,28 @@
     "headline": "Cùng tạo nên hình ảnh đáng nhớ — và kết quả đo được.",
     "reelBtn": "▶ Showreel 46s",
     "directLabel": "LIÊN HỆ TRỰC TIẾP"
+  },
+  "a11y": {
+    "skipToMain": "Đi tới nội dung chính",
+    "brandHome": "Lê Bá Chánh Trực — Về đầu trang",
+    "primaryNav": "Chính",
+    "languageSwitcher": "Chọn ngôn ngữ",
+    "careerMetrics": "Các cột mốc đo lường thực tế",
+    "portfolioCategories": "Danh mục dự án",
+    "caseSummary": "Tóm tắt dự án",
+    "colorPalette": "Bảng màu dự án",
+    "careerArc": "Cột mốc nghề nghiệp",
+    "storyPhotoAlt": "Hậu trường chụp studio hàng hiệu LXRandCo Montréal — bộ ảnh Dior và Prada của Lê Bá Chánh Trực",
+    "showreelChapters": "Các chương của Showreel",
+    "footerNav": "Chân trang",
+    "backToTop": "Lên đầu trang",
+    "cursorView": "XEM",
+    "printCv": "In / Lưu PDF",
+    "copyEmailBtn": "Chép email",
+    "copyPhoneBtn": "Chép số ĐT",
+    "copiedEmailStatus": "Đã sao chép địa chỉ email.",
+    "copiedPhoneStatus": "Đã sao chép số điện thoại.",
+    "copyFailed": "Không thể tự sao chép — vui lòng bôi đen thủ công.",
+    "footerReassurance": "Phản hồi trong 24 giờ · Montréal & Làm việc từ xa Canada"
   }
 }

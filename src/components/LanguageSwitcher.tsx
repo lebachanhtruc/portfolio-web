@@ -79,8 +79,8 @@ export default function LanguageSwitcher({
         type="button"
         className="floating-circle-btn"
         onClick={handleScrollUp}
-        aria-label="Back to top"
-        title="Back to top"
+        aria-label={t('a11y.backToTop')}
+        title={t('a11y.backToTop')}
       >
         <ArrowUpIcon />
       </button>

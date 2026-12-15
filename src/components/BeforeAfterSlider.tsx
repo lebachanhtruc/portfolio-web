@@ -9,6 +9,8 @@ interface BeforeAfterSliderProps {
   className?: string;
   priorityLoad?: boolean;
   impactBadge?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
 }
 
 export default function BeforeAfterSlider({
@@ -17,7 +19,9 @@ export default function BeforeAfterSlider({
   onExpand,
   className = '',
   priorityLoad = false,
-  impactBadge
+  impactBadge,
+  beforeLabel,
+  afterLabel
 }: BeforeAfterSliderProps) {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -68,17 +72,14 @@ export default function BeforeAfterSlider({
     } else {
       grabOffsetXRef.current = 0;
       updateFromClientX(e.clientX);
+      setSliderValue(Math.round(posRef.current));
     }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Intentional drag-only scrubbing across desktop & touch prevents hover slips near expand button (P1-5)
     if (activePointerIdRef.current === e.pointerId) {
       updateFromClientX(e.clientX - grabOffsetXRef.current);
-      return;
-    }
-    // Fine-pointer desktop hover scrub when not actively dragging
-    if (e.pointerType === 'mouse' && activePointerIdRef.current === null) {
-      updateFromClientX(e.clientX);
     }
   };
 
@@ -108,6 +109,8 @@ export default function BeforeAfterSlider({
 
   const originalSrc = encodeMediaPath(original);
   const editedSrc = encodeMediaPath(edited);
+  const resolvedBefore = beforeLabel || t('projects.slider.before');
+  const resolvedAfter = afterLabel || t('projects.slider.after');
 
   return (
     <div
@@ -121,7 +124,7 @@ export default function BeforeAfterSlider({
     >
       <img
         src={originalSrc}
-        alt={t('projects.slider.before')}
+        alt={resolvedBefore}
         className="slider-img original-img"
         width={540}
         height={960}
@@ -131,7 +134,7 @@ export default function BeforeAfterSlider({
       />
       <img
         src={editedSrc}
-        alt={t('projects.slider.after')}
+        alt={resolvedAfter}
         className="slider-img edited-img"
         width={540}
         height={960}
@@ -175,8 +178,8 @@ export default function BeforeAfterSlider({
 
       <div className="slider-bottom-dock">
         <div className="slider-labels-row">
-          <span className="slider-label edited-label">{t('projects.slider.after')}</span>
-          <span className="slider-label original-label">{t('projects.slider.before')}</span>
+          <span className="slider-label edited-label">{resolvedAfter}</span>
+          <span className="slider-label original-label">{resolvedBefore}</span>
         </div>
 
         {impactBadge && (

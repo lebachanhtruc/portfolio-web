@@ -5,6 +5,7 @@ export type WorkTabId = 'Featured' | 'Luxury' | 'Web' | 'Culinary' | 'Print';
 
 export function SiteHeader({
   profileMode,
+  activeSection,
   onSelectHome,
   onNavigateWork,
   onNavigateStory,
@@ -14,6 +15,7 @@ export function SiteHeader({
   onOpenQuote
 }: {
   profileMode: 'agency' | 'cv';
+  activeSection?: 'work' | 'story' | 'cv';
   onSelectHome: () => void;
   onNavigateWork: () => void;
   onNavigateStory: () => void;
@@ -22,17 +24,18 @@ export function SiteHeader({
   onOpenServices?: () => void;
   onOpenQuote?: () => void;
 }) {
-  const { language, setLanguage, translations } = useLanguage();
+  const { language, setLanguage, t, translations } = useLanguage();
   const heroExtra = (translations as any)?.hero || {};
+  const currentNav = activeSection ?? (profileMode === 'cv' ? 'cv' : 'work');
 
   return (
-    <div className="site-header no-print">
+    <header className="site-header no-print">
       <div className="container site-header-inner">
         <button
           type="button"
           className="site-brand-btn"
           onClick={onSelectHome}
-          aria-label="Ba Chanh Truc Le — Home"
+          aria-label={t('a11y.brandHome')}
         >
           <img
             src="/favicon.svg?v=2"
@@ -46,24 +49,27 @@ export function SiteHeader({
           </span>
         </button>
 
-        <nav className="site-nav" aria-label="Primary navigation">
+        <nav className="site-nav" aria-label={t('a11y.primaryNav')}>
           <button
             type="button"
-            className={`site-nav-link ${profileMode === 'agency' ? 'active' : ''}`}
+            className={`site-nav-link ${currentNav === 'work' ? 'active' : ''}`}
+            aria-current={currentNav === 'work' ? 'page' : undefined}
             onClick={onNavigateWork}
           >
             {heroExtra.navWork || 'Work'}
           </button>
           <button
             type="button"
-            className="site-nav-link site-nav-hide-mobile"
+            className={`site-nav-link site-nav-hide-mobile ${currentNav === 'story' ? 'active' : ''}`}
+            aria-current={currentNav === 'story' ? 'location' : undefined}
             onClick={onNavigateStory}
           >
             {heroExtra.navStory || 'Story'}
           </button>
           <button
             type="button"
-            className={`site-nav-link ${profileMode === 'cv' ? 'active' : ''}`}
+            className={`site-nav-link ${currentNav === 'cv' ? 'active' : ''}`}
+            aria-current={currentNav === 'cv' ? 'page' : undefined}
             onClick={onOpenCvProfile}
           >
             {heroExtra.navCv || 'CV'}
@@ -89,7 +95,7 @@ export function SiteHeader({
         </nav>
 
         <div className="site-header-right">
-          <div className="site-lang-group" role="group" aria-label="Language switcher">
+          <div className="site-lang-group" role="group" aria-label={t('a11y.languageSwitcher')}>
             {(['en', 'fr', 'vi'] as const).map((code) => (
               <button
                 key={code}
@@ -111,7 +117,7 @@ export function SiteHeader({
           )}
         </div>
       </div>
-    </div>
+    </header>
   );
 }
 
@@ -145,7 +151,7 @@ export default function HeroSection({
   };
 
   return (
-    <header className="hero-editorial" id="top">
+    <section className="hero-editorial" id="top" aria-labelledby="hero-page-title">
       <div className="container">
         <div className="hero-split-grid">
           {/* Left Column: Crisp 3-Second Editorial Positioning */}
@@ -154,7 +160,7 @@ export default function HeroSection({
               {heroExtra.editorialKicker || 'MONTRÉAL, QC · CREATIVE & AI VISUAL LEAD'}
             </span>
 
-            <h1 className="hero-title">
+            <h1 className="hero-title" id="hero-page-title">
               <span className="hero-name-display">
                 {heroExtra.editorialName || 'Ba Chanh Truc Le'}
               </span>
@@ -264,7 +270,7 @@ export default function HeroSection({
 
         {/* Quiet 4-Metric Proof Strip (Hairline-Separated, Zero Heavy Cards) */}
         {proofStats.length > 0 && (
-          <div className="hero-proof-strip" aria-label="Verified career metrics">
+          <div className="hero-proof-strip" aria-label={t('a11y.careerMetrics')}>
             {proofStats.map((stat, idx) => (
               <div key={idx} className="hero-proof-item">
                 <span className="hero-proof-val tabular-nums">{stat.value}</span>
@@ -274,6 +280,6 @@ export default function HeroSection({
           </div>
         )}
       </div>
-    </header>
+    </section>
   );
 }

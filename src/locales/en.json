@@ -72,8 +72,8 @@
     "navReel": "Reel",
     "editorialKicker": "MONTRÉAL, QC · CREATIVE & AI VISUAL LEAD",
     "editorialName": "Ba Chanh Truc Le",
-    "editorialSubtitle": "Luxury Direction, Brand Systems & AI Film",
-    "editorialSummary": "From Saigon at 25 to nearly 10 years in Montréal — pairing hands-on studio photography, CMYK print craft, and AI-directed production built to convert.",
+    "editorialSubtitle": "Real-Product Direction, Brand Systems & AI Film",
+    "editorialSummary": "Independent Montréal practice under TYM Production (open to in-house & studio roles) — pairing hands-on studio photography, CMYK print craft, and AI-directed production built to convert.",
     "mosaicAria": "Featured flagship work",
     "mosaic1Tag": "Fashion 360°",
     "mosaic2Tag": "Brand Identity",
@@ -157,7 +157,7 @@
       "headline": "Marketing, Creative Operations & AI Systems — Built From Frontline P&L",
       "lead": "Marketing graduate (Bachelor of Marketing), Montréal-trained Graphic Designer (DEP), and ex-LXRandCo Photography Lead (150–200 SKUs/wk, 2 MTL + 2 US + Japan alignment) pairing hands-on Adobe Lightroom, Illustrator & InDesign (plus Photoshop & Premiere Pro) across 3.5 yrs of multi-site print, signage, menu & photo leadership (~$2.3M/yr, +12% YoY) with GA4/Clarity CRO, Figma (AI-Assisted 49-Var Spec), and AI-directed web prototyping & visual QA (non-coder · PSPO I).",
       "approachLabel": "How I Work & Build With AI (100% Honest Workflow)",
-      "approachText": "Non-coder (zero hand-coding): I own creative direction, visual specs, conversion telemetry, operational rules, and acceptance QA—directing Google AI Studio & Google Antigravity under Backlog and Definition of Done discipline (PSPO I), keeping LLM intent parsing separated from deterministic rule calculations, and verifying live visual/UX outputs.",
+      "approachText": "Non-coder (zero hand-coding): I own creative direction, visual specs, conversion telemetry, operational rules, and acceptance QA—directing Google AI Studio & Google Antigravity under Backlog and Definition of Done discipline (PSPO I), keeping LLM intent parsing separated from deterministic rule calculations, preserving human authorship and IP hygiene (zero confidential client assets uploaded to public model training), and verifying live visual/UX outputs.",
       "metrics": [
         {
           "value": "+12%",
@@ -332,7 +332,8 @@
       "locationValue": "Longueuil / Montréal, QC · Canadian Citizen (Remote CA / Hybrid MTL)",
       "linkedinLabel": "LinkedIn ↗",
       "githubLabel": "GitHub ↗",
-      "inspectArchLabel": "Inspect architecture & QA details (4) ▾"
+      "inspectArchLabel": "Inspect architecture & QA details (4) ▾",
+      "flagshipHeading": "Flagship Systems & Case Spotlights"
     },
     "techStack": "Tech Stack & Tools",
     "coreCompetencies": "Core Competencies",
@@ -456,7 +457,7 @@
         "outcome": "+33% merit raise in 6 mos; promoted internally to Photography Lead – North America in 14 mos (reporting to COO)."
       },
       "CaseStudyLXRLuxury": {
-        "challenge": "Turn authenticated handbag packshots into editorial key visuals and elevate handheld Sony A7 III S-Log3 dailies into a luxury vertical film.",
+        "challenge": "Turn authenticated handbag packshots into editorial key visuals and cut handheld Sony A7 III S-Log3 dailies into a luxury vertical film.",
         "workflow": "In-camera product shots + Midjourney set ideation + Photoshop real-product compositing (0% SKU distortion); 2-pass stabilized S-Log3 → Rec.709 color & -14.8 LUFS audio in Premiere Pro.",
         "deliverables": "Before/After editorial key visuals (9:16 & 4:5) + finished 28s 35mm Contact Sheet campaign film (LXR · ROLL 05).",
         "outcome": "Proves end-to-end luxury fidelity from live camera lighting to composited campaign artwork & audio-mixed vertical motion."
@@ -490,6 +491,42 @@
         "workflow": "Hands-on vector, layout & preflight in Adobe Illustrator & InDesign (+ Photoshop retouching): bleeds, crop marks, die-lines, 12\"×18\" impositions & Pantone spot films.",
         "deliverables": "Bilingual FR/EN NPN health packaging, 21-page corporate workbook, 6-panel tri-fold menus, 8-up numbered imposition & Pantone 101 C screen-print films.",
         "outcome": "Produced directly with press operators at Imprimerie St Amand & De Feuilles en Feuilles (DEP Graphic Design & Printing, Montréal)."
+      },
+      "CaseStudyShushuGastronomy": {
+        "challenge": "Overhaul dated restaurant photography and delivery visuals across high-volume operations (~$2.3M/yr) without halting kitchen service.",
+        "workflow": "Hands-on on-site food styling & strobe photography in Lightroom/Photoshop paired with controlled Midjourney/Photoshop background refinement keeping real plated dishes intact.",
+        "deliverables": "Full Uber Eats & dine-in menu photography library, seasonal campaign key visuals, and behind-the-scenes lighting documentation.",
+        "outcome": "Contributed to +12% YoY digital booked orders across ~$2.3M/yr multi-site operations (~50% delivery share)."
+      },
+      "CaseStudyLimeGriffintown": {
+        "challenge": "Differentiate signature Vietnamese dishes across dine-in menus, Uber Eats thumbnails, and social campaigns with consistent lighting and plating fidelity.",
+        "workflow": "Live restaurant dish photography (Lightroom/Photoshop) combined with real-subject AI lighting & backdrop compositing (0% altered food ingredients).",
+        "deliverables": "Before/After key visuals, signature dish campaign posters, and cohesive delivery thumbnails.",
+        "outcome": "Eliminated blind-ordering friction on delivery apps while unifying print, digital menu, and social art direction."
+      },
+      "CaseStudySeasonalFineDining": {
+        "challenge": "Deliver rapid-turnaround Valentine, holiday, and fine-dining tasting visuals on tight hospitality budgets without studio rental overhead.",
+        "workflow": "On-site plate photography paired with generative lighting and editorial color grading in Photoshop & Lightroom.",
+        "deliverables": "4K tasting menu posters, seasonal social key visuals, and Before/After art-direction comps.",
+        "outcome": "Enabled timely seasonal promotions across dine-in, storefront screens, and social channels."
+      },
+      "DigitalMenu4KAndCommercialAds": {
+        "challenge": "Replace static counter posters with eye-catching 4K animated menus and short vertical Reels tailored for walk-in and social viewers.",
+        "workflow": "Directed food styling & motion pacing from real dish shoots, assembling 4K menu motion and 20s–30s vertical cuts in Premiere Pro & Photoshop.",
+        "deliverables": "4K animated digital menu board, 20s dish spotlight reel (Curry Maison), and 30s tasting/UGC ad cut.",
+        "outcome": "Delivered ready-to-play 4K display and 9:16 social assets driving stronger dish recall at the counter."
+      },
+      "Project9AigeneratedVideoforpublicScreenTV": {
+        "challenge": "Capture street-level foot traffic through a storefront window TV without harsh glare, cropped pricing, or cluttered text.",
+        "workflow": "Combined real dish assets with controlled AI motion loops and high-contrast typography cut in Premiere Pro for 55\" storefront displays.",
+        "deliverables": "Auto-looping storefront dish clips (Phở Beef Soup, Vietnamese Grill) and live 55\" window installation proof.",
+        "outcome": "Deployed on live storefront window screens running continuous motion loops aimed at passersby."
+      },
+      "MenuDesignAndStorefrontBranding": {
+        "challenge": "Produce durable bilingual restaurant menus and storefront window graphics that stay legible from the sidewalk and pass pressroom tolerances.",
+        "workflow": "Hands-on layout, CMYK prepress (bleeds, folds, die-lines), and cut-vinyl vector artwork in Adobe Illustrator, InDesign & Photoshop (0% AI), coordinated directly with printers and installed on-site.",
+        "deliverables": "6-panel tri-fold takeout menu (Somii Sushi), dine-in front/inside menu layouts, and custom storefront window decals.",
+        "outcome": "Printed cleanly at scale across Montréal locations with zero pressroom rework."
       }
     },
     "titles": {
@@ -619,11 +656,11 @@
         "Captured Emotion",
         "Minimalist Vision",
         "Symmetry in Focus",
-        "Timeless Capture"
+        "Architectural Frame"
       ],
       "bts": "Behind the Scenes",
       "btsSub": "Creative Process",
-      "behindScenesTag": "BTS Video",
+      "behindScenesTag": "Photo + BTS",
       "showcaseMap": {
         "tvc-lau-thai-tom-yum": "Tom Yum Hotpot · 20s AI TVC",
         "tvc-bap-xao-tom-kho": "Butter Corn · 20s AI TVC",
@@ -704,7 +741,7 @@
       "AtelierDuNordFashion360": "1 home-captured jacket → identity-locked lookbook, 18s dual-ratio films, 5 formats & 18\"×24\" CMYK print.",
       "DMGAerospaceRebrand2026": "Evolution M6 aerospace identity, 10-page CMYK bilingual report (0.125\" bleed, ≥302 PPI) & live Figma tokens.",
       "CaseStudyLXRStudio": "150–200 authenticated luxury SKUs/week at Montréal HQ — promoted to North America Photo Lead in 14 months.",
-      "CaseStudyLXRLuxury": "In-camera packshots elevated to campaign key visuals + 28s 35mm Contact Sheet film (LXR · ROLL 05).",
+      "CaseStudyLXRLuxury": "In-camera packshots composited into campaign key visuals + 28s 35mm Contact Sheet film (LXR · ROLL 05).",
       "WebsiteDesignPatisserieDzung": "0→1 Franco-Saigon brand kit, 4K TV posters & 4-language storefront — 4.9★ Google (127 reviews) & 74.2% GA4 engagement.",
       "TYMScreenRetailSignage": "AI-directed dual-portal TV signage (/studio & /admin) running live on 90° 4K storefront displays ($0/mo cloud baseline).",
       "AICommercialTVCsGoogleFlow": "4 shipped 20s 9:16 bilingual spots via locked First→Last Frame (Google Flow/VEO) — live on Reels & 4K TVs.",
@@ -739,6 +776,53 @@
       "TYMScreenRetailSignage": "RETAIL TV SIGNAGE",
       "CommercialPrintPrePressArchive": "PRE-PRESS & PANTONE",
       "MenuDesignAndStorefrontBranding": "PRINT & VINYL"
+    },
+    "provenance": {
+      "AtelierDuNordFashion360": "Real Garment + AI-Directed",
+      "CaseStudyLXRStudio": "0% AI · In-Camera Studio",
+      "CaseStudyLXRLuxury": "Real SKU + Studio / AI Composite",
+      "DMGAerospaceRebrand2026": "Hands-On CMYK + AI-Assisted Visuals",
+      "WebsiteDesignPatisserieDzung": "Hands-On Brand + AI-Directed Web",
+      "TYMScreenRetailSignage": "AI-Directed System · Non-Coder",
+      "AICommercialTVCsGoogleFlow": "Real Dish + Google Flow/VEO",
+      "CaseStudyShushuGastronomy": "On-Set Shoot + AI Refinement",
+      "CaseStudyLimeGriffintown": "Real Dish + AI Composite",
+      "CaseStudySeasonalFineDining": "On-Set Shoot + AI Lighting",
+      "DigitalMenu4KAndCommercialAds": "Real Shoot + 4K Motion",
+      "Project9AigeneratedVideoforpublicScreenTV": "Real Dish + AI Motion Loop",
+      "CommercialPrintPrePressArchive": "0% AI · Hands-On CMYK",
+      "MenuDesignAndStorefrontBranding": "0% AI · Hands-On Print & Vinyl"
+    },
+    "sliderPairs": {
+      "AtelierDuNordFashion360": {
+        "before": "Home iPhone Capture",
+        "after": "AI Studio Lookbook"
+      },
+      "CaseStudyLXRLuxury": {
+        "before": "Studio Packshot",
+        "after": "Campaign Composite"
+      },
+      "CaseStudyShushuGastronomy": {
+        "before": "On-Set Capture",
+        "after": "AI Campaign Polish"
+      },
+      "CaseStudyLimeGriffintown": {
+        "before": "Original Dish Shot",
+        "after": "AI Composite Poster"
+      },
+      "CaseStudySeasonalFineDining": {
+        "before": "Original Dish Shot",
+        "after": "AI-Lit Visual"
+      }
+    },
+    "expandLabels": {
+      "AtelierDuNordFashion360": "+ Show 2 films (18s) & 2 spec boards",
+      "DMGAerospaceRebrand2026": "+ Show 2 collateral & Figma boards",
+      "CaseStudyLXRStudio": "+ Show 4 more studio frames",
+      "WebsiteDesignPatisserieDzung": "+ Show 4 live web & social screens",
+      "TYMScreenRetailSignage": "+ Show 3 studio & pipeline boards",
+      "CommercialPrintPrePressArchive": "+ Show 3 print & Pantone sheets",
+      "MenuDesignAndStorefrontBranding": "+ Show 2 menu & decal proofs"
     }
   },
   "footer": {
@@ -901,5 +985,28 @@
     "headline": "Let’s build visual work that lasts — and performs.",
     "reelBtn": "▶ 46s Showreel",
     "directLabel": "DIRECT CONTACT"
+  },
+  "a11y": {
+    "skipToMain": "Skip to main content",
+    "brandHome": "Ba Chanh Truc Le — Back to top",
+    "primaryNav": "Primary",
+    "languageSwitcher": "Language selection",
+    "careerMetrics": "Verified career metrics",
+    "portfolioCategories": "Portfolio categories",
+    "caseSummary": "Case study summary",
+    "colorPalette": "Project color palette",
+    "careerArc": "Career milestones",
+    "storyPhotoAlt": "LXRandCo Montréal luxury fashion studio shoot — Dior and Prada editorial by Ba Chanh Truc Le",
+    "showreelChapters": "Showreel chapters",
+    "footerNav": "Footer links",
+    "backToTop": "Back to top",
+    "cursorView": "VIEW",
+    "printCv": "Print / Save PDF",
+    "copyEmailBtn": "Copy email",
+    "copyPhoneBtn": "Copy phone",
+    "copiedEmailStatus": "Email address copied to clipboard.",
+    "copiedPhoneStatus": "Phone number copied to clipboard.",
+    "copyFailed": "Copy unavailable — select text manually.",
+    "footerReassurance": "Replies within 24h · Montréal & Remote Canada"
   }
 }

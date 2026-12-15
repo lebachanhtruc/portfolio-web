@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function CustomCursor() {
+  const { t } = useLanguage();
   const cursorRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -44,14 +46,11 @@ export default function CustomCursor() {
 
     const handlePointerOver = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null;
-      const isInteractive = Boolean(
-        target?.closest(
-          'a, button, summary, [role="button"], .project-media-trigger, .before-after-container, .service-item, .collection-item'
-        )
-      );
-      if (isInteractive !== hoveredState) {
-        hoveredState = isInteractive;
-        setHovered(isInteractive);
+      // Only activate View pill on visual artwork triggers — never override utility buttons or ew-resize sliders (P2-6)
+      const isArtwork = Boolean(target?.closest('.hero-mosaic-tile, .project-media-trigger'));
+      if (isArtwork !== hoveredState) {
+        hoveredState = isArtwork;
+        setHovered(isArtwork);
       }
     };
 
@@ -75,7 +74,7 @@ export default function CustomCursor() {
       style={{ transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)' }}
     >
       <span className="custom-cursor-pill">
-        <span className="cursor-text">EXPLORE</span>
+        <span className="cursor-text">{t('a11y.cursorView')}</span>
       </span>
     </div>
   );

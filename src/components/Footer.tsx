@@ -12,19 +12,21 @@ export default function Footer({
 }) {
   const { t, translations } = useLanguage();
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
+  const [liveStatus, setLiveStatus] = useState('');
   const outro = (translations as any)?.outro || {};
 
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText('lebachanhtruc@gmail.com').catch(() => {});
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
-  const handleCopyPhone = () => {
-    navigator.clipboard?.writeText('438-985-7846').catch(() => {});
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard unavailable');
+      }
+      await navigator.clipboard.writeText('lebachanhtruc@gmail.com');
+      setCopiedEmail(true);
+      setLiveStatus(t('a11y.copiedEmailStatus'));
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setLiveStatus(t('a11y.copyFailed'));
+    }
   };
 
   return (
@@ -45,17 +47,22 @@ export default function Footer({
           <div className="footer-editorial-actions">
             <a
               href="mailto:lebachanhtruc@gmail.com"
-              onClick={handleCopyEmail}
               className="studio-btn-primary"
             >
-              {copiedEmail ? t('about.copiedEmail') : `${t('about.sendEmail')} · lebachanhtruc@gmail.com`}
+              {`${t('about.sendEmail')} · lebachanhtruc@gmail.com`}
             </a>
-            <a
-              href="sms:+14389857846"
-              onClick={handleCopyPhone}
+            <button
+              type="button"
+              onClick={() => void handleCopyEmail()}
               className="studio-btn-ghost"
             >
-              {copiedPhone ? t('about.copiedPhone') : `${t('about.sendSms')} · (438) 985-7846`}
+              {copiedEmail ? t('about.copiedEmail') : t('a11y.copyEmailBtn')}
+            </button>
+            <a
+              href="sms:+14389857846"
+              className="studio-btn-ghost"
+            >
+              {`${t('about.sendSms')} · (438) 985-7846`}
             </a>
             {onOpenShowreel && (
               <button
@@ -67,11 +74,16 @@ export default function Footer({
               </button>
             )}
           </div>
+
+          <p className="footer-reassurance">{t('a11y.footerReassurance')}</p>
+          <span className="visually-hidden" role="status" aria-live="polite">
+            {liveStatus}
+          </span>
         </div>
 
         <div className="footer-contact-strip">
           <p className="footer-editorial-copy">{t('footer.copy')}</p>
-          <nav className="footer-editorial-links" aria-label="Footer navigation">
+          <nav className="footer-editorial-links" aria-label={t('a11y.footerNav')}>
             <a
               href="https://www.linkedin.com/in/lebachanhtruc/"
               target="_blank"

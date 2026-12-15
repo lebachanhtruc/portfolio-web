@@ -35,14 +35,27 @@ export default function AboutSection({
   const { t, translations } = useLanguage();
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyStatusMsg, setCopyStatusMsg] = useState('');
+  const [activeChapterIdx, setActiveChapterIdx] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const showreelDialogRef = useRef<HTMLDialogElement>(null);
   const showreelVideoRef = useRef<HTMLVideoElement>(null);
   const showreelTitleId = useId();
 
   useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setPrefersReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
     const dialog = showreelDialogRef.current;
     if (!dialog) return;
     if (isShowreelOpen && !dialog.open) {
+      setActiveChapterIdx(0);
       dialog.showModal();
     } else if (!isShowreelOpen && dialog.open) {
       dialog.close();
@@ -80,19 +93,46 @@ export default function AboutSection({
     if (!video) return;
     const seekTime = SHOWREEL_CHAPTER_TIMES[chapterIndex] ?? 0;
     video.currentTime = seekTime;
+    setActiveChapterIdx(chapterIndex);
     video.play().catch(() => {});
   };
 
-  const handleCopyPhone = () => {
-    navigator.clipboard?.writeText('438-985-7846').catch(() => {});
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
+  const handleShowreelTimeUpdate = () => {
+    const video = showreelVideoRef.current;
+    if (!video) return;
+    const current = video.currentTime;
+    let nextIdx = 0;
+    for (let i = SHOWREEL_CHAPTER_TIMES.length - 1; i >= 0; i--) {
+      if (current >= SHOWREEL_CHAPTER_TIMES[i] - 0.15) {
+        nextIdx = i;
+        break;
+      }
+    }
+    setActiveChapterIdx((prev) => (prev !== nextIdx ? nextIdx : prev));
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText('lebachanhtruc@gmail.com').catch(() => {});
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const handleCopyPhone = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText('438-985-7846');
+      setCopiedPhone(true);
+      setCopyStatusMsg(t('a11y.copiedPhoneStatus'));
+      window.setTimeout(() => setCopiedPhone(false), 2200);
+    } catch {
+      setCopyStatusMsg(t('a11y.copyFailed'));
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText('lebachanhtruc@gmail.com');
+      setCopiedEmail(true);
+      setCopyStatusMsg(t('a11y.copiedEmailStatus'));
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setCopyStatusMsg(t('a11y.copyFailed'));
+    }
   };
 
   const story = (translations as any)?.story || {};
@@ -132,7 +172,7 @@ export default function AboutSection({
               </div>
 
               {milestones.length > 0 && (
-                <div className="story-arc-strip" aria-label="Career arc">
+                <div className="story-arc-strip" aria-label={t('a11y.careerArc')}>
                   {milestones.map((m, idx) => (
                     <div key={idx} className="story-arc-item">
                       <span className="story-arc-year tabular-nums">{m.year}</span>
@@ -170,7 +210,7 @@ export default function AboutSection({
               <div className="story-photo-frame">
                 <img
                   src="/Media/posters/studio-bts-lxr-montreal.jpg"
-                  alt="LXRandCo Montréal luxury fashion studio shoot — Dior & Prada editorial by Ba Chanh Truc Le"
+                  alt={t('a11y.storyPhotoAlt')}
                   width={1080}
                   height={810}
                   loading="lazy"
@@ -191,16 +231,25 @@ export default function AboutSection({
             <div className="cv-dossier-wrap" id="cv-dossier">
               <div className="cv-top-bar">
                 <span className="cream-eyebrow">{t('about.modes.badgeCv')}</span>
-                <button
-                  type="button"
-                  className="studio-btn-dark"
-                  onClick={() => {
-                    onProfileModeChange('agency');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  {t('about.modes.ctaSwitchAgency')}
-                </button>
+                <div className="cv-top-actions no-print">
+                  <button
+                    type="button"
+                    className="studio-btn-cream-outline"
+                    onClick={() => window.print()}
+                  >
+                    {t('a11y.printCv')}
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-btn-dark"
+                    onClick={() => {
+                      onProfileModeChange('agency');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  >
+                    {t('about.modes.ctaSwitchAgency')}
+                  </button>
+                </div>
               </div>
 
               <div className="builder-hero-grid">
@@ -256,7 +305,11 @@ export default function AboutSection({
               </div>
 
               {/* Flagship Architecture Spotlights (Progressive Disclosure via <details>) */}
-              <div className="builder-flagship-stack">
+              <div className="builder-flagship-section">
+                <h2 className="builder-section-heading">
+                  {builder.flagshipHeading || 'Flagship Systems & Case Spotlights'}
+                </h2>
+                <div className="builder-flagship-stack">
                 {builder.growthSpotlight && (
                   <article className="builder-flagship-card">
                     <div className="builder-flagship-head">
@@ -379,6 +432,7 @@ export default function AboutSection({
                     </details>
                   </article>
                 )}
+                </div>
               </div>
 
               {/* 3-Column Capabilities Matrix */}
@@ -436,13 +490,23 @@ export default function AboutSection({
                       <li>{builder.locationValue}</li>
                       <li>
                         <a href="tel:+14389857846">+1 (438) 985-7846</a>
-                        <button type="button" className="builder-inline-chip" onClick={handleCopyPhone}>
+                        <button
+                          type="button"
+                          className="builder-inline-chip no-print"
+                          aria-label={t('a11y.copyPhoneBtn')}
+                          onClick={() => void handleCopyPhone()}
+                        >
                           {copiedPhone ? t('about.copiedPhone') : t('about.copyBtn')}
                         </button>
                       </li>
                       <li>
                         <a href="mailto:lebachanhtruc@gmail.com">lebachanhtruc@gmail.com</a>
-                        <button type="button" className="builder-inline-chip" onClick={handleCopyEmail}>
+                        <button
+                          type="button"
+                          className="builder-inline-chip no-print"
+                          aria-label={t('a11y.copyEmailBtn')}
+                          onClick={() => void handleCopyEmail()}
+                        >
                           {copiedEmail ? t('about.copiedEmail') : t('about.copyBtn')}
                         </button>
                       </li>
@@ -483,6 +547,9 @@ export default function AboutSection({
                       <li>{t('about.proficiencies.fr')}</li>
                     </ul>
                   </div>
+                  <span className="visually-hidden" role="status" aria-live="polite">
+                    {copyStatusMsg}
+                  </span>
                 </div>
               </div>
             </div>
@@ -520,21 +587,23 @@ export default function AboutSection({
                 src="/Media/showreel-60s.mp4"
                 poster="/Media/posters/showreel-poster.jpg"
                 controls
-                autoPlay
+                autoPlay={!prefersReducedMotion}
                 playsInline
                 preload="metadata"
+                onTimeUpdate={handleShowreelTimeUpdate}
                 className="showreel-video"
               />
             )}
           </div>
 
           {showreelChapters.length > 0 && (
-            <div className="showreel-chapters-bar" aria-label="Showreel chapters">
+            <div className="showreel-chapters-bar" aria-label={t('a11y.showreelChapters')}>
               {showreelChapters.map((chapter, idx) => (
                 <button
                   key={idx}
                   type="button"
-                  className="showreel-chapter-chip"
+                  className={`showreel-chapter-chip ${activeChapterIdx === idx ? 'active' : ''}`}
+                  aria-current={activeChapterIdx === idx ? 'true' : undefined}
                   onClick={() => jumpToChapter(idx)}
                 >
                   {chapter}

@@ -12,6 +12,8 @@ export interface GalleryItem {
   src: string;
   original?: string;
   edited?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
   btsVideo?: string;
   impactBadge?: string;
   title: string;
@@ -278,6 +280,12 @@ function ProjectGroup({
     previewLimit: 4
   };
 
+  const sliderPairLabels = (translations as any)?.projects?.sliderPairs?.[project.id] as
+    | { before?: string; after?: string }
+    | undefined;
+  const craftProvenance = (translations as any)?.projects?.provenance?.[project.id] as string | undefined;
+  const customExpandLabel = (translations as any)?.projects?.expandLabels?.[project.id] as string | undefined;
+
   // Build complete Lightbox gallery (always includes ALL frames regardless of collapsed preview!)
   const galleryItems: GalleryItem[] = [
     ...(project.pairs || []).map((pair: any) => ({
@@ -285,6 +293,8 @@ function ProjectGroup({
       src: encodeMediaPath(pair.edited),
       original: pair.original,
       edited: pair.edited,
+      beforeLabel: sliderPairLabels?.before,
+      afterLabel: sliderPairLabels?.after,
       impactBadge: groupImpactBadge,
       title: t('projects.slider.retouch'),
       subtitle: localizedCategory,
@@ -438,10 +448,16 @@ function ProjectGroup({
     <article id={`project-${project.id}`} className="project-group">
       {/* Layer 1: Quiet Flush-Left Header (Visual Lead hits viewport in <= 130px!) */}
       <div className="case-header-minimal">
-        <span className="case-kicker-line">
-          {caseNumber} · {localizedPill} · {project.brand}
-          {studyTag ? ` · ${studyTag}` : ''}
-        </span>
+        <div className="case-kicker-line">
+          <span className="case-kicker-cat">
+            {caseNumber} · {localizedPill}
+          </span>
+          <span className="case-kicker-meta">
+            {project.brand}
+            {craftProvenance ? ` · ${craftProvenance}` : ''}
+            {studyTag ? ` · ${studyTag}` : ''}
+          </span>
+        </div>
         <h3 className="project-group-title">{t(`projects.titles.${project.title}`)}</h3>
         {oneLineSummary && <p className="case-outcome-line">{oneLineSummary}</p>}
       </div>
@@ -455,6 +471,8 @@ function ProjectGroup({
                 <BeforeAfterSlider
                   original={pair.original}
                   edited={pair.edited}
+                  beforeLabel={sliderPairLabels?.before}
+                  afterLabel={sliderPairLabels?.after}
                   onExpand={() => onOpenLightbox(galleryItems, index)}
                 />
               </div>
@@ -625,7 +643,7 @@ function ProjectGroup({
             >
               {showAllMedia
                 ? uiCopy.showLess || 'Show fewer −'
-                : `${uiCopy.showMorePrefix || '+ Show'} ${hiddenCount} ${uiCopy.showMoreSuffix || 'more'}`}
+                : customExpandLabel || `${uiCopy.showMorePrefix || '+ Show'} ${hiddenCount} ${uiCopy.showMoreSuffix || 'more'}`}
             </button>
           )}
 
@@ -785,7 +803,7 @@ function ProjectGroup({
       {notesOpen && (
         <div id={notesPanelId} className="case-notes-panel">
           {caseBrief && (
-            <dl className="case-brief-grid" aria-label="Case study summary">
+            <dl className="case-brief-grid" aria-label={t('a11y.caseSummary')}>
               <div className="case-brief-cell">
                 <dt className="case-brief-label">{briefLabels.challenge}</dt>
                 <dd className="case-brief-text">{caseBrief.challenge}</dd>
@@ -809,14 +827,16 @@ function ProjectGroup({
             <span className="case-notes-tools">
               {uiCopy.toolsLabel || 'Stack & Craft'}: {formattedTools}
             </span>
-            <div className="case-swatches-row" aria-label="Project color palette">
+            <div className="case-swatches-row" aria-label={t('a11y.colorPalette')}>
               {meta.swatches.map((hex, i) => (
-                <span
-                  key={i}
-                  className="case-swatch-chip"
-                  style={{ backgroundColor: hex }}
-                  title={hex}
-                />
+                <span key={i} className="case-swatch-item">
+                  <span
+                    className="case-swatch-chip"
+                    style={{ backgroundColor: hex }}
+                    aria-hidden="true"
+                  />
+                  <span className="case-swatch-hex">{hex}</span>
+                </span>
               ))}
             </div>
           </div>
@@ -839,12 +859,23 @@ export default function ProjectGrids({
 }) {
   const { t, translations } = useLanguage();
   const lightboxRef = useRef<HTMLDialogElement>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lightboxTitleId = useId();
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [lightboxState, setLightboxState] = useState<{
     items: GalleryItem[];
     index: number;
     showingBts: boolean;
   } | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setPrefersReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const dialog = lightboxRef.current;
@@ -866,6 +897,17 @@ export default function ProjectGrids({
   }, []);
 
   const isLightboxOpen = lightboxState !== null;
+
+  // Open <dialog> after React mounts inner content so <button autoFocus> receives focus cleanly (P1-7)
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (isLightboxOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isLightboxOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isLightboxOpen]);
 
   useEffect(() => {
     if (!isLightboxOpen) return;
@@ -892,7 +934,6 @@ export default function ProjectGrids({
 
   const openLightbox = (items: GalleryItem[], startIndex: number) => {
     setLightboxState({ items, index: startIndex, showingBts: false });
-    lightboxRef.current?.showModal();
   };
 
   const tabList: { id: WorkTabId; count: number }[] = [
@@ -917,10 +958,29 @@ export default function ProjectGrids({
 
   const handleSelectTab = (tab: WorkTabId) => {
     onTabChange(tab);
+    tabRefs.current[tab]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const dock = document.getElementById('portfolio-work');
     if (dock && dock.getBoundingClientRect().top < 40) {
       void scrollToElementById('portfolio-work', 64);
     }
+  };
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIdx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') {
+      nextIdx = (currentIdx + 1) % tabList.length;
+    } else if (e.key === 'ArrowLeft') {
+      nextIdx = (currentIdx - 1 + tabList.length) % tabList.length;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = tabList.length - 1;
+    }
+    if (nextIdx === null) return;
+    e.preventDefault();
+    const nextTab = tabList[nextIdx].id;
+    handleSelectTab(nextTab);
+    tabRefs.current[nextTab]?.focus();
   };
 
   const handleSwitchTabAndScroll = (tab: WorkTabId, targetId: string) => {
@@ -932,39 +992,51 @@ export default function ProjectGrids({
 
   return (
     <section id="portfolio-work" className="projects-masterpiece-wrap no-print">
-      {/* Sticky Single-Row Discipline Filter Bar */}
+      {/* Sticky Single-Row Discipline Filter Bar (Valid ARIA tablist + external action sibling) */}
       <div id="portfolio-nav-dock" className="work-sticky-bar">
-        <div className="container">
-          <nav className="work-tabs-row" role="tablist" aria-label="Portfolio categories">
-            {tabList.map((tab) => (
+        <div className="container work-tabs-shell">
+          <div className="work-tabs-row" role="tablist" aria-label={t('a11y.portfolioCategories')}>
+            {tabList.map((tab, idx) => (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[tab.id] = el;
+                }}
+                id={`work-tab-${tab.id}`}
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tab.id}
+                aria-controls="work-tabpanel"
+                tabIndex={activeTab === tab.id ? 0 : -1}
                 className={`work-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
                 onClick={() => handleSelectTab(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
                 <span>{t(`projects.tabs.${tab.id}`)}</span>
                 <span className="work-tab-count tabular-nums">({tab.count})</span>
               </button>
             ))}
+          </div>
 
-            {onOpenQuote && (
-              <button
-                type="button"
-                className="work-tab-btn quote-tab"
-                onClick={() => onOpenQuote('section-Services', 64)}
-              >
-                {t('projects.tabs.Pricing & Services')}
-              </button>
-            )}
-          </nav>
+          {onOpenQuote && (
+            <button
+              type="button"
+              className="work-tab-btn quote-tab"
+              onClick={() => onOpenQuote('section-Services', 64)}
+            >
+              {t('projects.tabs.Pricing & Services')}
+            </button>
+          )}
         </div>
       </div>
 
       {/* Filtered Projects Stream (Zero 47,000px Marathon!) */}
-      <div className="container">
+      <div
+        id="work-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`work-tab-${activeTab}`}
+        className="container"
+      >
         {activeChapter && (
           <header className="work-chapter-intro" id={`section-${activeTab}`}>
             <h2 className="editorial-chapter-title">{activeChapter.title}</h2>
@@ -1074,7 +1146,7 @@ export default function ProjectGrids({
                   key={activeLightboxItem.btsVideo}
                   src={activeLightboxItem.btsVideo}
                   controls
-                  autoPlay
+                  autoPlay={!prefersReducedMotion}
                   loop
                   playsInline
                   className="dialog-full-video"
@@ -1087,6 +1159,8 @@ export default function ProjectGrids({
                     <BeforeAfterSlider
                       original={activeLightboxItem.original}
                       edited={activeLightboxItem.edited}
+                      beforeLabel={activeLightboxItem.beforeLabel}
+                      afterLabel={activeLightboxItem.afterLabel}
                       priorityLoad={true}
                     />
                   </div>
@@ -1102,17 +1176,30 @@ export default function ProjectGrids({
                   key={activeLightboxItem.src}
                   src={activeLightboxItem.src}
                   controls
-                  autoPlay
+                  autoPlay={!prefersReducedMotion}
                   loop
                   playsInline
                   className="dialog-full-video"
                 />
               ) : (
-                <img
-                  src={activeLightboxItem.src}
-                  alt={activeLightboxItem.title}
-                  className="dialog-full-img"
-                />
+                <div className="lightbox-image-shell">
+                  <img
+                    src={activeLightboxItem.src}
+                    alt={activeLightboxItem.title}
+                    className="dialog-full-img"
+                  />
+                  {activeLightboxItem.btsVideo && (
+                    <button
+                      type="button"
+                      className="lightbox-bts-cta"
+                      onClick={() =>
+                        setLightboxState((prev) => (prev ? { ...prev, showingBts: true } : null))
+                      }
+                    >
+                      {t('projects.lightbox.viewBts')}
+                    </button>
+                  )}
+                </div>
               )}
             </div>
           </div>

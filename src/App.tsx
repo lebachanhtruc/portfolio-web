@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import './App.css';
 import './quote.css';
 import CustomCursor from './components/CustomCursor';
@@ -9,7 +9,7 @@ import ServicesSection from './components/ServicesSection';
 import InteractiveQuoteSection from './components/InteractiveQuoteSection';
 import Footer from './components/Footer';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import { LanguageProvider } from './contexts/LanguageContext';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { decodeQuoteToken, isShortQuoteId, type StoredQuotePayload } from './utils/quoteToken';
 import { scrollToElementById } from './utils/scroll';
 
@@ -22,6 +22,7 @@ export interface RemoteQuoteState {
 function resolveTabFromHash(hash: string): WorkTabId | null {
   if (!hash || hash.length < 2) return null;
   const raw = decodeURIComponent(hash.slice(1));
+  if (raw === 'section-Featured') return 'Featured';
   if (raw === 'section-Luxury' || raw === 'section-Photography') return 'Luxury';
   if (raw === 'section-Web') return 'Web';
   if (raw === 'section-Culinary' || raw === 'section-Videography' || raw === 'section-AI x Photography') {
@@ -29,6 +30,60 @@ function resolveTabFromHash(hash: string): WorkTabId | null {
   }
   if (raw === 'section-Print') return 'Print';
   return null;
+}
+
+function resolveProfileModeFromUrl(
+  search: string,
+  hash: string,
+  isDedicatedClientQuote: boolean,
+  isAdminEntry: boolean
+): 'agency' | 'cv' {
+  const params = new URLSearchParams(search);
+  const modeParam = params.get('mode')?.trim().toLowerCase();
+  return !isDedicatedClientQuote &&
+    !isAdminEntry &&
+    !hash.startsWith('#section-') &&
+    (modeParam === 'cv' || modeParam === 'builder')
+    ? 'cv'
+    : 'agency';
+}
+
+function pushUrlState(nextMode: 'agency' | 'cv', nextTab?: WorkTabId, nextHashOverride?: string) {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  const existingMode = url.searchParams.get('mode')?.trim().toLowerCase();
+
+  if (nextMode === 'cv') {
+    // Only set ?mode=cv when not locking/overriding explicit services/quote modes
+    if (existingMode !== 'services' && existingMode !== 'quote') {
+      url.searchParams.set('mode', 'cv');
+    }
+    url.hash = '';
+  } else {
+    if (existingMode === 'cv' || existingMode === 'builder') {
+      url.searchParams.delete('mode');
+    }
+    if (typeof nextHashOverride === 'string') {
+      url.hash = nextHashOverride;
+    } else if (nextTab) {
+      url.hash = nextTab === 'Featured' ? '' : `#section-${nextTab}`;
+    }
+  }
+
+  const nextRelative = `${url.pathname}${url.search}${url.hash}`;
+  const currentRelative = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (nextRelative !== currentRelative) {
+    window.history.pushState({ profileMode: nextMode, activeWorkTab: nextTab ?? 'Featured' }, '', nextRelative);
+  }
+}
+
+function SkipToMainLink() {
+  const { t } = useLanguage();
+  return (
+    <a href="#main-content" className="skip-link">
+      {t('a11y.skipToMain')}
+    </a>
+  );
 }
 
 function App() {
@@ -91,13 +146,12 @@ function App() {
 
   const modeParam = searchParams?.get('mode')?.trim().toLowerCase();
   const initialHash = typeof window !== 'undefined' ? window.location.hash : '';
-  const initialMode: 'agency' | 'cv' =
-    !isDedicatedClientQuote &&
-    !isAdminEntry &&
-    !initialHash.startsWith('#section-') &&
-    (modeParam === 'cv' || modeParam === 'builder')
-      ? 'cv'
-      : 'agency';
+  const initialMode = resolveProfileModeFromUrl(
+    typeof window !== 'undefined' ? window.location.search : '',
+    initialHash,
+    isDedicatedClientQuote,
+    isAdminEntry
+  );
 
   const hasQuoteEstimateParams = Boolean(
     searchParams &&
@@ -121,6 +175,7 @@ function App() {
   const [activeWorkTab, setActiveWorkTab] = useState<WorkTabId>(
     () => resolveTabFromHash(initialHash) || 'Featured'
   );
+  const [activeNavSection, setActiveNavSection] = useState<'work' | 'story'>('work');
   const [isShowreelOpen, setIsShowreelOpen] = useState(false);
   const [isQuoteExpanded, setIsQuoteExpanded] = useState<boolean>(() =>
     Boolean(
@@ -132,6 +187,51 @@ function App() {
         initialHash === '#quote-website-card'
     )
   );
+
+  // Sync browser Back / Forward buttons cleanly with profileMode & activeWorkTab (P1-3)
+  useEffect(() => {
+    const handlePopState = () => {
+      const nextMode = resolveProfileModeFromUrl(
+        window.location.search,
+        window.location.hash,
+        isDedicatedClientQuote,
+        isAdminEntry
+      );
+      setProfileMode(nextMode);
+      const nextTab = resolveTabFromHash(window.location.hash);
+      if (nextTab) {
+        setActiveWorkTab(nextTab);
+      } else if (nextMode === 'agency') {
+        setActiveWorkTab('Featured');
+      }
+      if (window.location.hash === '#about-studio') {
+        setActiveNavSection('story');
+      } else {
+        setActiveNavSection('work');
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [isAdminEntry, isDedicatedClientQuote]);
+
+  // Track Story visibility for accurate "You Are Here" nav indicator (P2-4)
+  useEffect(() => {
+    if (profileMode !== 'agency') return;
+    const storyEl = document.getElementById('about-studio');
+    if (!storyEl || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setActiveNavSection(entry.isIntersecting ? 'story' : 'work');
+      },
+      { rootMargin: '-30% 0px -45% 0px', threshold: 0.05 }
+    );
+    observer.observe(storyEl);
+    return () => observer.disconnect();
+  }, [profileMode]);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -172,9 +272,28 @@ function App() {
     }
   }, [isAdminEntry, isDedicatedClientQuote, modeParam]);
 
+  const handleProfileModeChange = useCallback(
+    (nextMode: 'agency' | 'cv') => {
+      setProfileMode(nextMode);
+      pushUrlState(nextMode, nextMode === 'agency' ? activeWorkTab : undefined);
+      if (nextMode === 'agency') {
+        setActiveNavSection('work');
+      }
+    },
+    [activeWorkTab]
+  );
+
+  const handleWorkTabChange = useCallback((tab: WorkTabId) => {
+    setActiveWorkTab(tab);
+    setActiveNavSection('work');
+    pushUrlState('agency', tab);
+  }, []);
+
   const scrollToPortfolio = () => {
+    setActiveNavSection('work');
     if (profileMode !== 'agency') {
       setProfileMode('agency');
+      pushUrlState('agency', activeWorkTab);
       window.setTimeout(() => {
         void scrollToElementById('portfolio-work', 64);
       }, 80);
@@ -184,31 +303,38 @@ function App() {
   };
 
   const navigateHome = () => {
+    setActiveNavSection('work');
     if (profileMode !== 'agency') {
       setProfileMode('agency');
     }
+    pushUrlState('agency', 'Featured', '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navigateToStory = () => {
+    setActiveNavSection('story');
     if (profileMode !== 'agency') {
       setProfileMode('agency');
+      pushUrlState('agency', activeWorkTab, '#about-studio');
       window.setTimeout(() => {
         void scrollToElementById('about-studio', 64);
       }, 80);
       return;
     }
+    pushUrlState('agency', activeWorkTab, '#about-studio');
     void scrollToElementById('about-studio', 64);
   };
 
   const openCvProfile = () => {
     setProfileMode('cv');
+    pushUrlState('cv');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openInteractiveQuote = (targetId = 'section-Pricing & Services', offset = 64) => {
     if (profileMode !== 'agency') {
       setProfileMode('agency');
+      pushUrlState('agency', activeWorkTab);
     }
     setIsQuoteExpanded(true);
     window.setTimeout(() => {
@@ -217,10 +343,12 @@ function App() {
   };
 
   const jumpToProject = (projectId: string, tab: WorkTabId) => {
+    setActiveNavSection('work');
     if (profileMode !== 'agency') {
       setProfileMode('agency');
     }
     setActiveWorkTab(tab);
+    pushUrlState('agency', tab);
     window.setTimeout(() => {
       void scrollToElementById(`project-${projectId}`, 124);
     }, 70);
@@ -229,10 +357,12 @@ function App() {
   return (
     <LanguageProvider>
       <div className="app-container">
+        <SkipToMainLink />
         <CustomCursor />
 
         <SiteHeader
           profileMode={profileMode}
+          activeSection={profileMode === 'cv' ? 'cv' : activeNavSection}
           onSelectHome={navigateHome}
           onNavigateWork={scrollToPortfolio}
           onNavigateStory={navigateToStory}
@@ -248,7 +378,7 @@ function App() {
           }
         />
 
-        <main>
+        <main id="main-content" tabIndex={-1}>
           {isDedicatedClientQuote && (
             <div className="surface-grid-dark quote-vault-wrapper">
               <InteractiveQuoteSection
@@ -274,7 +404,7 @@ function App() {
 
               <ProjectGrids
                 activeTab={activeWorkTab}
-                onTabChange={setActiveWorkTab}
+                onTabChange={handleWorkTabChange}
                 onOpenCvProfile={openCvProfile}
                 onOpenQuote={isServicesQuoteMode ? openInteractiveQuote : undefined}
               />
@@ -283,7 +413,7 @@ function App() {
 
           <AboutSection
             profileMode={profileMode}
-            onProfileModeChange={setProfileMode}
+            onProfileModeChange={handleProfileModeChange}
             onOpenQuote={isServicesQuoteMode ? openInteractiveQuote : undefined}
             isShowreelOpen={isShowreelOpen}
             onCloseShowreel={() => setIsShowreelOpen(false)}
