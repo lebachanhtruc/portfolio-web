@@ -66,9 +66,9 @@ const CASE_STUDY_META: Record<string, CaseMeta> = {
     swatches: ['#161615', '#D9921F', '#D9A14A', '#F4F1EA']
   },
   WebsiteDesignPatisserieDzung: {
-    pill: 'WEB & CRO 0→1',
-    tools: ['AI UI', 'Fg', 'GA4', 'Law25'],
-    swatches: ['#2E1C16', '#C9963B', '#FAF4EC', '#EBB03E']
+    pill: 'BRAND SYSTEM & WEB 0→1',
+    tools: ['Ai', 'Id', 'Fg', 'GA4'],
+    swatches: ['#143D2B', '#FCF8F0', '#E8A838', '#B93524']
   },
   TYMScreenRetailSignage: {
     pill: 'RETAIL TV SIGNAGE',
@@ -177,6 +177,15 @@ function ProjectGroup({
   const platformShowcaseData = isPlatformShowcase
     ? (translations as any)?.projects?.tymScreenShowcase
     : null;
+  const caseBrief = (translations as any)?.projects?.caseBriefs?.[project.id] as
+    | { challenge: string; workflow: string; deliverables: string; outcome: string }
+    | undefined;
+  const briefLabels = ((translations as any)?.projects?.briefLabels || {
+    challenge: '01 / BRIEF',
+    workflow: '02 / ROLE & WORKFLOW',
+    deliverables: '03 / DELIVERABLES',
+    outcome: '04 / OUTCOME'
+  }) as { challenge: string; workflow: string; deliverables: string; outcome: string };
   const localizedCategory = isWebsiteShowcase
     ? t('projects.websiteShowcase.cardCategory')
     : isPlatformShowcase
@@ -357,6 +366,28 @@ function ProjectGroup({
           </div>
         </div>
       </div>
+
+      {/* Mini Case-Study Brief (Senior GD + AI Process Breakdown) */}
+      {caseBrief && (
+        <dl className="case-brief-grid" aria-label="Case study summary">
+          <div className="case-brief-cell">
+            <dt className="case-brief-label">{briefLabels.challenge}</dt>
+            <dd className="case-brief-text">{caseBrief.challenge}</dd>
+          </div>
+          <div className="case-brief-cell">
+            <dt className="case-brief-label">{briefLabels.workflow}</dt>
+            <dd className="case-brief-text">{caseBrief.workflow}</dd>
+          </div>
+          <div className="case-brief-cell">
+            <dt className="case-brief-label">{briefLabels.deliverables}</dt>
+            <dd className="case-brief-text">{caseBrief.deliverables}</dd>
+          </div>
+          <div className="case-brief-cell case-brief-outcome">
+            <dt className="case-brief-label">{briefLabels.outcome}</dt>
+            <dd className="case-brief-text">{caseBrief.outcome}</dd>
+          </div>
+        </dl>
+      )}
 
       {/* Live Links & Architecture Actions for Patisserie Dzung */}
       {showcaseData && (

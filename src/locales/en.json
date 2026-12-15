@@ -414,12 +414,56 @@
       "impactPrintShop": "Montréal Print Production · Bilingual Packaging, 21p InDesign, 12\"×18\" Imposition & Pantone 101 C Film Separations",
       "impactLuxuryStudio": "In-Camera Luxury Art Direction & Studio Lighting · Dior · Céline · Gucci · Louis Vuitton · Hermès"
     },
+    "briefLabels": {
+      "challenge": "01 / BRIEF",
+      "workflow": "02 / ROLE & WORKFLOW",
+      "deliverables": "03 / DELIVERABLES",
+      "outcome": "04 / OUTCOME"
+    },
+    "caseBriefs": {
+      "CaseStudyLXRStudio": {
+        "challenge": "Maintain editorial lighting, true leather grain & color accuracy at 150–200 luxury SKUs/week across multi-city studios.",
+        "workflow": "Hands-on studio strobe setups & batch color QC in Lightroom + Photoshop (0% AI); led 2 Montréal teammates, directed 2 US contractors & aligned specs with Japan Lead.",
+        "deliverables": "Weekly lxrco.com catalog visuals & seasonal campaigns for Dior, Céline, Gucci, LV, Hermès & Chanel.",
+        "outcome": "+33% merit raise in 6 mos; promoted internally to Photography Lead – North America in 14 mos (reporting to COO)."
+      },
+      "CaseStudyLXRLuxury": {
+        "challenge": "Turn authenticated handbag packshots into editorial key visuals and elevate handheld Sony A7 III S-Log3 dailies into a luxury vertical film.",
+        "workflow": "In-camera product shots + Midjourney set ideation + Photoshop real-product compositing (0% SKU distortion); 2-pass stabilized S-Log3 → Rec.709 color & -14.8 LUFS audio in Premiere Pro.",
+        "deliverables": "Before/After editorial key visuals (9:16 & 4:5) + finished 28s 35mm Contact Sheet campaign film (LXR · ROLL 05).",
+        "outcome": "Proves end-to-end luxury fidelity from live camera lighting to composited campaign artwork & audio-mixed vertical motion."
+      },
+      "WebsiteDesignPatisserieDzung": {
+        "challenge": "Build a Brossard bakery & street-food brand from 0→1 across print, in-store 4K TV signage, social, packaging QR & 4-language ordering.",
+        "workflow": "Hands-on brand kit, bilingual posters & typography (Illustrator, InDesign, Lightroom, Photoshop); Figma (AI-Assisted 49-Var Spec) + AI-directed web prototyping & visual QA (non-coder).",
+        "deliverables": "Franco-Saigon brand guidelines (CMYK/RGB/Hex), 4K TV QR poster (/tv), Holiday & dish posters (4:5/9:16), packaging QR (/goi-bo), 41-dish 4-lang web & GA4/Clarity CRO.",
+        "outcome": "4.9★ (127 Google reviews) · 74.2% GA4 engagement (+36.4% WoW sessions) · 18+ in-store 4K TV QR scans in 4 days."
+      },
+      "TYMScreenRetailSignage": {
+        "challenge": "Replace manual USB menu updates on 90° vertical storefront TVs with a zero-tech interface that tracks walk-in QR conversions.",
+        "workflow": "Directed dual-portal UX (/studio owner vs /admin RBAC), Obsidian/Daylight visual specs, 5% TV overscan safe zones & acceptance QA via Google AI Studio, Gemini & Antigravity (non-coder).",
+        "deliverables": "1-step playlist studio, bilingual FR/EN/VI Gemini promo composer with live TV frame preview, QR ROI tracking & signed 90° Android/Fire TV player.",
+        "outcome": "Running live in-store on 4K displays ($0/mo cloud baseline) with offline SHA-256 cache & 10-min outage alerts."
+      },
+      "AICommercialTVCsGoogleFlow": {
+        "challenge": "Produce broadcast-ready 20s commercial spots from real dishes without AI hallucinating ingredients, plating or brand pricing.",
+        "workflow": "Locked-angle First-Frame → Last-Frame pairs (1440×2560) in Midjourney & Google AI Studio, motion in Google Flow / VEO, real-product compositing, typography & sound in Photoshop & Premiere Pro.",
+        "deliverables": "4 shipped 20s 9:16 multilingual (EN/FR/VI) commercial TVCs synced across Reels & 4K storefront TVs.",
+        "outcome": "Live on TYM Screen displays & @patisseriedzung Reels, cutting commercial ad turnaround from days to hours."
+      },
+      "CommercialPrintPrePressArchive": {
+        "challenge": "Deliver press-ready Québec commercial print, OQLF bilingual FR/EN packaging & multi-page catalogs meeting strict pressroom specs.",
+        "workflow": "Hands-on vector, layout & preflight in Adobe Illustrator & InDesign (+ Photoshop retouching): bleeds, crop marks, die-lines, 12\"×18\" impositions & Pantone spot films.",
+        "deliverables": "Bilingual FR/EN NPN health packaging, 21-page corporate workbook, 6-panel tri-fold menus, 8-up numbered imposition & Pantone 101 C screen-print films.",
+        "outcome": "Produced directly with press operators at Imprimerie St Amand & De Feuilles en Feuilles (DEP Graphic Design & Printing, Montréal)."
+      }
+    },
     "titles": {
       "AI Commercial TVCs (Google Flow / VEO)": "AI Commercial TVCs (9:16 · Google Flow / VEO)",
-      "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Retail TV Signage SaaS & Studio",
+      "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Retail TV Signage & Studio",
       "Sensory Experience": "Sensory Experience",
       "Broadcast Vision": "Storefront TV & Motion Loops",
-      "Website Design & Ordering": "Custom Restaurant Website",
+      "Website Design & Ordering": "Brand Identity, Print/QR & 4-Lang Storefront",
       "Digital Menu 4K & Ad Reels": "4K Animated Menus & AI Ad Reels",
       "Menu Design & Signage": "Menu Design & Window Decals",
       "Commercial Print & Pre-Press": "Commercial Print, Packaging & Pre-Press",
@@ -533,9 +577,10 @@
         "menu-tinh-demo": "Printed & TV Menu Front Layout",
         "menu-tinh-trong": "Printed & TV Menu Inside Layout",
         "decal-kinh-demo": "Storefront Window Decal Install",
+        "patisserie-dzung-brand-system-2026": "Brand Identity Sheet (CMYK/Hex, Typography) & Live 4K TV / Holiday Posters",
         "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Components) & O2O QR",
         "patisserie-dzung-home": "Hero Cinema Video & 4-Language Switcher",
-        "patisserie-dzung-menu": "44+ Dish Interactive Menu & Allergens",
+        "patisserie-dzung-menu": "41-Dish Interactive Menu & Allergens",
         "patisserie-dzung-catering": "Catering Inquiry & 1-Tap Order Flow",
         "patisserie-dzung-instagram": "Instagram Business (@patisseriedzung) — Social Grid & Reels",
         "print-taydo-trifold-mockup": "6-Panel Tri-Fold Restaurant Menu Mockup (Montréal)",

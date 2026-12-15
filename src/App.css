@@ -1720,6 +1720,50 @@
   flex-shrink: 0;
 }
 
+/* Mini Case-Study Brief (Swiss 4-Column Ledger) */
+.case-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.case-brief-cell {
+  background: #151513;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.case-brief-cell.case-brief-outcome {
+  background: rgba(235, 176, 62, 0.055);
+}
+
+.case-brief-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tym-gold-light);
+}
+
+.case-brief-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: var(--ink-light-muted);
+}
+
+.case-brief-cell.case-brief-outcome .case-brief-text {
+  color: var(--ink-light);
+}
+
 /* Showcase Links & Tags */
 .website-showcase-intro {
   margin-bottom: 1.5rem;
@@ -2755,7 +2799,8 @@
   .builder-dossier-grid {
     grid-template-columns: 1fr;
   }
-  .story-proof-bar {
+  .story-proof-bar,
+  .case-brief-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .services-grid,
@@ -2780,6 +2825,9 @@
   }
   .hero-flatlay-layer {
     display: none;
+  }
+  .case-brief-grid {
+    grid-template-columns: 1fr;
   }
   .hero-stage {
     padding-top: 1.4rem;

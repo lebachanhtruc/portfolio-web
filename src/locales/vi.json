@@ -414,12 +414,56 @@
       "impactPrintShop": "Sản Xuất In Ấn Montréal · Bao Bì FR/EN, Sổ Tay 21 Trang InDesign, Bình Bản 12\"×18\" & Tách Phim Pantone 101 C",
       "impactLuxuryStudio": "Chỉ Đạo Nghệ Thuật & Ánh Sáng Studio Hàng Hiệu · Dior · Céline · Gucci · Louis Vuitton · Hermès"
     },
+    "briefLabels": {
+      "challenge": "01 / BÀI TOÁN",
+      "workflow": "02 / VAI TRÒ & QUY TRÌNH",
+      "deliverables": "03 / SẢN PHẨM GIAO",
+      "outcome": "04 / KẾT QUẢ"
+    },
+    "caseBriefs": {
+      "CaseStudyLXRStudio": {
+        "challenge": "Giữ đồng đều ánh sáng editorial, bề mặt da thật và độ chuẩn màu ở công suất 150–200 SKU hàng hiệu/tuần xuyên nhiều studio.",
+        "workflow": "Trực tiếp set đèn studio & QC màu hàng loạt bằng Lightroom + Photoshop (0% AI); quản lý 2 nhân sự Montréal, điều phối 2 contractor Mỹ & thống nhất chuẩn cùng Lead Nhật.",
+        "deliverables": "Bộ ảnh catalog hàng tuần trên lxrco.com & chiến dịch theo mùa cho Dior, Céline, Gucci, LV, Hermès, Chanel.",
+        "outcome": "Tăng lương +33% sau 6 tháng; thăng chức nội bộ Photography Lead – Bắc Mỹ sau 14 tháng (báo cáo trực tiếp COO)."
+      },
+      "CaseStudyLXRLuxury": {
+        "challenge": "Nâng ảnh packshot túi hiệu lên key visual chiến dịch và biến footage cầm tay Sony A7 III S-Log3 thành phim dọc thời trang.",
+        "workflow": "Ảnh chụp thật + lên bối cảnh Midjourney + ghép sản phẩm thật bằng Photoshop (0% méo SKU); chống rung 2-pass S-Log3 → Rec.709 & mix tiếng -14.8 LUFS trong Premiere Pro.",
+        "deliverables": "Key visual Trước/Sau (9:16 & 4:5) + phim hoàn chỉnh 28s phong cách Contact Sheet 35mm (LXR · ROLL 05).",
+        "outcome": "Chứng minh khả năng kiểm soát sản phẩm thật trọn vẹn từ đèn studio đến poster chiến dịch & phim dọc có âm thanh."
+      },
+      "WebsiteDesignPatisserieDzung": {
+        "challenge": "Xây thương hiệu bánh & ẩm thực Việt tại Brossard từ 0→1 đồng bộ trên in ấn, TV 4K tại tiệm, social, QR bao bì & web 4 ngôn ngữ.",
+        "workflow": "Trực tiếp thiết kế nhận diện, poster song ngữ & typography (Illustrator, InDesign, Lightroom, Photoshop); Figma (AI-Assisted 49-Var Spec) + AI-Directed Web Prototyping & Visual QA (non-coder).",
+        "deliverables": "Brand Guidelines Franco-Saigon (CMYK/RGB/Hex), poster TV 4K QR (/tv), poster Lễ & món mới (4:5/9:16), QR bao bì (/goi-bo), web 41 món 4 ngôn ngữ & CRO GA4/Clarity.",
+        "outcome": "4.9★ (127 đánh giá Google) · 74.2% tương tác GA4 (+36.4% phiên WoW) · 18+ lượt quét QR từ TV 4K trong 4 ngày."
+      },
+      "TYMScreenRetailSignage": {
+        "challenge": "Thay thao tác cắm USB cập nhật menu TV dọc 90° ngoài tiệm bằng giao diện cực gọn kèm đo lường lượt quét QR thực tế.",
+        "workflow": "Định hướng UX 2 cổng (/studio chủ tiệm vs /admin RBAC), spec Obsidian/Daylight, vùng an toàn Overscan 5% & QA nghiệm thu qua Google AI Studio, Gemini & Antigravity (non-coder).",
+        "deliverables": "Studio đăng lịch 1 bước, công cụ Gemini soạn khuyến mãi song ngữ FR/EN/VI có xem trước TV, đo QR ROI & app Android/Fire TV xoay 90°.",
+        "outcome": "Đang chạy thật tại tiệm trên màn 4K ($0/tháng cloud nền) có cache offline SHA-256 & cảnh báo rớt mạng 10 phút."
+      },
+      "AICommercialTVCsGoogleFlow": {
+        "challenge": "Sản xuất clip quảng cáo 20s từ món ăn thật của tiệm mà không để AI bịa nguyên liệu hay làm sai giá/chữ thương hiệu.",
+        "workflow": "Khóa cặp ảnh First-Frame → Last-Frame (1440×2560) bằng Midjourney & Google AI Studio, chuyển động Google Flow / VEO, ghép món thật, chữ & âm thanh bằng Photoshop & Premiere Pro.",
+        "deliverables": "4 TVC thương mại 20s 9:16 đa ngôn ngữ (VI/FR/EN) phát đồng bộ trên Reels & màn hình TV 4K mặt tiền.",
+        "outcome": "Đang phát trực tiếp trên TYM Screen & @patisseriedzung Reels, rút ngắn thời gian dựng từ nhiều ngày còn vài giờ."
+      },
+      "CommercialPrintPrePressArchive": {
+        "challenge": "Giao file in thương mại Québec, bao bì song ngữ FR/EN chuẩn OQLF & ấn phẩm nhiều trang đạt đúng dung sai nhà máy in.",
+        "workflow": "Trực tiếp dàn vector, layout & preflight bằng Adobe Illustrator & InDesign (+ retouch Photoshop): bleed, crop marks, die-line, bình bản 12\"×18\" & tách phim màu Pantone.",
+        "deliverables": "Bao bì thực phẩm chức năng song ngữ FR/EN (NPN), sổ tay doanh nghiệp 21 trang, menu gấp 6 mặt, bình bản 8-up đánh số & phim in lụa Pantone 101 C.",
+        "outcome": "Làm việc trực tiếp cùng thợ máy in tại Imprimerie St Amand & De Feuilles en Feuilles (DEP Đồ Họa & In Ấn, Montréal)."
+      }
+    },
     "titles": {
       "AI Commercial TVCs (Google Flow / VEO)": "TVC Thương Mại AI (9:16 · Google Flow / VEO)",
-      "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Nền Tảng Trình Chiếu TV & Studio Cloud",
+      "TYM Screen — Retail TV Signage Platform": "TYM Screen v2.0 — Trình Chiếu TV & Studio Cloud",
       "Sensory Experience": "Trải Nghiệm Đa Giác Quan",
       "Broadcast Vision": "TV Mặt Tiền & Chuỗi Video Món Ăn",
-      "Website Design & Ordering": "Thiết Kế Website Thương Hiệu",
+      "Website Design & Ordering": "Nhận Diện Thương Hiệu, Print/QR & Web 4 Ngôn Ngữ",
       "Digital Menu 4K & Ad Reels": "Menu Động 4K & Video Quảng Cáo AI",
       "Menu Design & Signage": "Thiết Kế Menu & Decal Mặt Tiền",
       "Commercial Print & Pre-Press": "In Ấn Thương Mại, Bao Bì & Chế Bản",
@@ -533,9 +577,10 @@
         "menu-tinh-demo": "Menu Mặt Ngoài & Bảng Giá",
         "menu-tinh-trong": "Menu Mặt Trong Chi Tiết",
         "decal-kinh-demo": "Thi Công Decal Kính Mặt Tiền",
+        "patisserie-dzung-brand-system-2026": "Brand System (CMYK/Hex, Hệ Chữ) & Bộ Poster Thật TV 4K / Lễ 2026",
         "patisserie-dzung-figma-uxui": "Figma (AI-Assisted 49-Var Spec, 9 Họ Component) & O2O QR",
         "patisserie-dzung-home": "Trang Chủ Hero Video & Đa Ngôn Ngữ",
-        "patisserie-dzung-menu": "Thực Đơn 44+ Món & Bộ Lọc Dị Ứng",
+        "patisserie-dzung-menu": "Thực Đơn Tương Tác 41 Món & Dị Ứng",
         "patisserie-dzung-catering": "Trang Đặt Tiệc Catering & Liên Hệ",
         "patisserie-dzung-instagram": "Instagram Business (@patisseriedzung) — Social Grid & Reels",
         "print-taydo-trifold-mockup": "Menu Gấp 3 / 6 Mặt — Mockup 3D In Ấn (Montréal)",
