@@ -54,7 +54,7 @@ function buildRouteJsonLd(entry, canonicalUrl) {
         '@id': `${SITE_ORIGIN}/#person`,
         name: 'Ba Chanh Truc Le',
         alternateName: 'Lê Bá Chánh Trực',
-        jobTitle: 'Creative & Visual Director',
+        jobTitle: 'Visual & Brand Design',
         url: `${SITE_ORIGIN}/`,
         sameAs: ['https://www.linkedin.com/in/lebachanhtruc/']
       }

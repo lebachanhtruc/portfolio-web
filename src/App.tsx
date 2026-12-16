@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
 import './quote.css';
 import './styles/v3.css';
@@ -18,7 +18,11 @@ import { V3Footer } from './components/v3/V3Footer';
 import { V3ReelDialog } from './components/v3/V3ReelDialog';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { getV3ProjectBySlug, V3_PROJECTS } from './data/v3Projects';
-import { useV3Theme } from './hooks/useMotionEngine';
+import {
+  useMotionReadyFlag,
+  useScrollReadingProgress,
+  useV3Theme
+} from './hooks/useMotionEngine';
 import { V3_COPY } from './locales/v3Copy';
 import { decodeQuoteToken, isShortQuoteId, type StoredQuotePayload } from './utils/quoteToken';
 import { scrollToElementById } from './utils/scroll';
@@ -182,7 +186,14 @@ function readLocationSnapshot() {
   };
 }
 
+function V3ReadingProgress() {
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  useScrollReadingProgress(progressBarRef);
+  return <div ref={progressBarRef} className="v3-progress-bar" aria-hidden="true" />;
+}
+
 function AppShell() {
+  useMotionReadyFlag();
   const { language } = useLanguage();
   const copy = V3_COPY[language];
   const { theme, toggleTheme } = useV3Theme();
@@ -593,6 +604,8 @@ function AppShell() {
       <a href="#main-content" className="v3-skip-link">
         {copy.meta.skipToMain}
       </a>
+
+      <V3ReadingProgress key={`${route.view}-${route.slug ?? ''}`} />
 
       <IntroSplash frames={INTRO_SPLASH_FRAMES} />
 

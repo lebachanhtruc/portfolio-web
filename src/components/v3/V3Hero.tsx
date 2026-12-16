@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
+  useOpticalShutterGate,
   usePrefersReducedMotion,
-  useScrollExpandStage
+  useTypographicApertureSplit
 } from '../../hooks/useMotionEngine';
 import { V3_COPY } from '../../locales/v3Copy';
 
@@ -19,7 +20,6 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const copy = V3_COPY[language];
 
-  const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const [isCinemaPaused, setIsCinemaPaused] = useState(false);
   const [hasPageLoaded, setHasPageLoaded] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.readyState === 'complete' : false
@@ -27,10 +27,28 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
   const [isStageVisible, setIsStageVisible] = useState(false);
   const [videoAttached, setVideoAttached] = useState(false);
 
-  const cinemaStageRef = useRef<HTMLDivElement>(null);
+  // Beat 2: Opposing Architectural Typographic Doors refs
+  const heroRef = useRef<HTMLElement>(null);
+  const leftWordRef = useRef<HTMLSpanElement>(null);
+  const rightWordRef = useRef<HTMLSpanElement>(null);
+
+  // Beat 3: Medium-Format Optical Shutter Aperture Gate refs
+  const cinemaSectionRef = useRef<HTMLElement>(null);
+  const shutterStageRef = useRef<HTMLDivElement>(null);
+  const mediaWrapRef = useRef<HTMLDivElement>(null);
+  const leftBladeRef = useRef<HTMLDivElement>(null);
+  const rightBladeRef = useRef<HTMLDivElement>(null);
+  const marksRef = useRef<HTMLDivElement>(null);
   const cinemaVideoRef = useRef<HTMLVideoElement>(null);
 
-  useScrollExpandStage(cinemaStageRef);
+  useTypographicApertureSplit(heroRef, leftWordRef, rightWordRef);
+  useOpticalShutterGate(
+    cinemaSectionRef,
+    leftBladeRef,
+    rightBladeRef,
+    mediaWrapRef,
+    marksRef
+  );
 
   // Defer below-the-fold cinema video fetch until window load completes
   useEffect(() => {
@@ -44,9 +62,9 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
     return () => window.removeEventListener('load', onLoad);
   }, [hasPageLoaded]);
 
-  // Observe Cinema Stage visibility to lazy-attach, auto-play in view, and auto-pause offscreen
+  // Observe Shutter Stage visibility to lazy-attach, auto-play in view, and auto-pause offscreen
   useEffect(() => {
-    const stageEl = cinemaStageRef.current;
+    const stageEl = shutterStageRef.current;
     if (!stageEl || typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
@@ -101,7 +119,7 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
 
   return (
     <>
-      <section className="v3-hero" id="top">
+      <section ref={heroRef} className="v3-hero" id="top">
         <div className="v3-hero-mid">
           <div className="v3-container">
             <div className="v3-hero-grid">
@@ -111,7 +129,7 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
                 <p className="v3-hero-sub">{copy.hero.availability}</p>
               </div>
 
-              {/* Column 2: Role H1, Discipline Line & Single Primary CTA */}
+              {/* Column 2: Honest Craft H1, Discipline Line & Single Primary CTA */}
               <div className="v3-hero-col">
                 <h1 className="v3-hero-lead">{copy.hero.h1Role}</h1>
                 <p className="v3-hero-sub">{copy.hero.disciplineLine}</p>
@@ -158,89 +176,85 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
           </div>
         </div>
 
-        {/* Bottom Monumental Marquee with WCAG 2.2.2 Pause Control (No aria-pressed on dynamic label) */}
-        <div className="v3-marquee-wrap">
-          <div className="v3-marquee-bar">
-            <button
-              type="button"
-              className="v3-marquee-pause-btn"
-              onClick={() => setIsMarqueePaused((prev) => !prev)}
-              aria-label={
-                isMarqueePaused ? copy.hero.marqueePlayAria : copy.hero.marqueePauseAria
-              }
-            >
-              {isMarqueePaused ? copy.hero.marqueePlay : copy.hero.marqueePause}
-            </button>
-          </div>
-
-          <div
-            className={`v3-marquee-track${isMarqueePaused ? ' is-paused' : ''}`}
-            aria-hidden="true"
-          >
-            {[0, 1].map((dupIndex) => (
-              <div key={dupIndex} className="v3-marquee-group">
-                {[0, 1, 2].map((pairIndex) => (
-                  <span
-                    key={`${dupIndex}-${pairIndex}`}
-                    style={{ display: 'inline-flex', alignItems: 'baseline', gap: 'inherit' }}
-                  >
-                    <span className="v3-marquee-item">TRUC</span>
-                    <span className="v3-marquee-sep">/</span>
-                    <span className="v3-marquee-item">LE</span>
-                    <span className="v3-marquee-sep">·</span>
-                  </span>
-                ))}
-              </div>
-            ))}
+        {/* Beat 2: Architectural Opposing Typographic Doors (Calm at Rest · Parts on Scroll) */}
+        <div className="v3-hero-doors" aria-hidden="true">
+          <div className="v3-container v3-hero-doors-inner">
+            <span ref={leftWordRef} className="v3-hero-door-left">
+              TRUC
+            </span>
+            <span className="v3-hero-door-divider" />
+            <span ref={rightWordRef} className="v3-hero-door-right">
+              LE
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Scroll-Expanded 16:9 Cinema Stage (Post-Load Lazy Intersection Video) */}
-      <section className="v3-cinema-section">
+      {/* Beat 3: Medium-Format Optical Shutter Aperture Gate (Post-Load Lazy Video) */}
+      <section ref={cinemaSectionRef} className="v3-cinema-section">
         <div className="v3-container">
-          <div ref={cinemaStageRef} className="v3-cinema-stage">
-            <button
-              type="button"
-              className="v3-cinema-trigger"
-              onClick={onOpenReel}
-              aria-label={copy.hero.cinemaOpenAria}
-            >
-              {prefersReducedMotion ? (
-                <img
-                  src={LOOP_POSTER_SRC}
-                  alt=""
-                  width={1280}
-                  height={720}
-                  loading="lazy"
-                  decoding="async"
-                  className="v3-cinema-media"
-                />
-              ) : (
-                <video
-                  ref={cinemaVideoRef}
-                  src={videoAttached ? LOOP_VIDEO_SRC : undefined}
-                  poster={LOOP_POSTER_SRC}
-                  width={1280}
-                  height={720}
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  aria-hidden="true"
-                  className="v3-cinema-media"
-                />
-              )}
-            </button>
+          <div ref={shutterStageRef} className="v3-shutter-stage">
+            <div ref={mediaWrapRef} className="v3-shutter-media-wrap">
+              <button
+                type="button"
+                className="v3-cinema-trigger"
+                onClick={onOpenReel}
+                aria-label={copy.hero.cinemaOpenAria}
+              >
+                {prefersReducedMotion ? (
+                  <img
+                    src={LOOP_POSTER_SRC}
+                    alt=""
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="v3-cinema-media"
+                  />
+                ) : (
+                  <video
+                    ref={cinemaVideoRef}
+                    src={videoAttached ? LOOP_VIDEO_SRC : undefined}
+                    poster={LOOP_POSTER_SRC}
+                    width={1280}
+                    height={720}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-hidden="true"
+                    className="v3-cinema-media"
+                  />
+                )}
+              </button>
+            </div>
+
+            <div
+              ref={leftBladeRef}
+              className="v3-shutter-blade v3-shutter-blade-left"
+              aria-hidden="true"
+            />
+            <div
+              ref={rightBladeRef}
+              className="v3-shutter-blade v3-shutter-blade-right"
+              aria-hidden="true"
+            />
+
+            <div ref={marksRef} className="v3-crop-marks" aria-hidden="true">
+              <span className="v3-crop-mark v3-crop-mark-tl" />
+              <span className="v3-crop-mark v3-crop-mark-tr" />
+              <span className="v3-crop-mark v3-crop-mark-bl" />
+              <span className="v3-crop-mark v3-crop-mark-br" />
+            </div>
           </div>
 
           <div className="v3-cinema-bar">
             <p className="v3-cinema-caption">{copy.hero.cinemaCaption}</p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="v3-cinema-actions">
               {!prefersReducedMotion && (
                 <button
                   type="button"
-                  className="v3-marquee-pause-btn"
+                  className="v3-cinema-pause-btn"
                   onClick={toggleCinemaLoop}
                 >
                   {isCinemaPaused ? copy.hero.cinemaPlay : copy.hero.cinemaPause}

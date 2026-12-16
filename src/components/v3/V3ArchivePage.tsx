@@ -41,7 +41,7 @@ export function V3ArchivePage({ onSelectProject, onBackToWork }: V3ArchivePagePr
   const zoneRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
 
-  usePointerMicroParallax(zoneRef, parallaxRef, 10);
+  usePointerMicroParallax(zoneRef, parallaxRef, 8);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<V3ArchiveFilterId, number> = {

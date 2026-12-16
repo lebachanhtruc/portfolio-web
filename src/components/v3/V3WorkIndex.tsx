@@ -1,8 +1,12 @@
 import { useRef, useState } from 'react';
-import type { MouseEvent } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { V3_FEATURED_PROJECTS } from '../../data/v3Projects';
-import { usePointerMicroParallax } from '../../hooks/useMotionEngine';
+import {
+  useGalleryStandRise,
+  usePointerMicroParallax,
+  useScrollReveal
+} from '../../hooks/useMotionEngine';
 import { V3_COPY } from '../../locales/v3Copy';
 
 export interface V3WorkIndexProps {
@@ -27,10 +31,14 @@ export function V3WorkIndex({ onSelectProject, onOpenArchive }: V3WorkIndexProps
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
 
-  const zoneRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const indexLayoutRef = useRef<HTMLDivElement>(null);
+  const previewFrameRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
 
-  usePointerMicroParallax(zoneRef, parallaxRef, 10);
+  const isRevealed = useScrollReveal(sectionRef);
+  useGalleryStandRise(previewFrameRef);
+  usePointerMicroParallax(indexLayoutRef, parallaxRef, 8);
 
   const activeProject = V3_FEATURED_PROJECTS[activeIndex] ?? V3_FEATURED_PROJECTS[0];
   const formattedIndex = String(activeIndex + 1).padStart(2, '0');
@@ -49,17 +57,21 @@ export function V3WorkIndex({ onSelectProject, onOpenArchive }: V3WorkIndexProps
   };
 
   return (
-    <section id="work" className="v3-work-section">
+    <section
+      ref={sectionRef}
+      id="work"
+      className={`v3-work-section${isRevealed ? ' is-revealed' : ''}`}
+    >
       <div className="v3-container">
         <div className="v3-section-head">
           <h2 className="v3-section-title">{copy.work.title}</h2>
           <span className="v3-section-count">{copy.work.years}</span>
         </div>
 
-        <div ref={zoneRef} className="v3-index-layout">
-          {/* Sticky 16:10 Matte Preview Stage with Fine-Pointer Micro-Parallax */}
+        <div ref={indexLayoutRef} className="v3-index-layout">
+          {/* Beat 4: 3D Gallery Stand Perspective Rise + Fine-Pointer Micro-Parallax */}
           <div className="v3-index-stage-wrap">
-            <div className="v3-preview-frame" aria-hidden="true">
+            <div ref={previewFrameRef} className="v3-preview-frame" aria-hidden="true">
               <div ref={parallaxRef} className="v3-preview-parallax">
                 {V3_FEATURED_PROJECTS.map((project, idx) => (
                   <img
@@ -84,7 +96,7 @@ export function V3WorkIndex({ onSelectProject, onOpenArchive }: V3WorkIndexProps
             </div>
           </div>
 
-          {/* 6-Row Hairline Index with Sibling Dimming & Mobile Inline Thumbnails */}
+          {/* 6-Row Index with Left-to-Right Swept Swiss Hairlines & Sibling Dimming */}
           <div>
             <ol
               className={`v3-work-list${isHovering ? ' has-hover' : ''}`}
@@ -92,10 +104,12 @@ export function V3WorkIndex({ onSelectProject, onOpenArchive }: V3WorkIndexProps
             >
               {V3_FEATURED_PROJECTS.map((project, idx) => {
                 const isActive = idx === activeIndex && isHovering;
+                const rowDelayStyle = { '--v3-delay': `${idx * 65}ms` } as CSSProperties;
                 return (
                   <li
                     key={project.slug}
                     className={`v3-work-row${isActive ? ' is-active' : ''}`}
+                    style={rowDelayStyle}
                   >
                     <a
                       href={`/work/${project.slug}`}

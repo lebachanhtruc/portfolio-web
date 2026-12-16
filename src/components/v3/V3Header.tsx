@@ -64,8 +64,6 @@ export function V3Header({
           {copy.header.brandLabel}
         </a>
 
-        <span className="v3-header-role">{copy.header.role}</span>
-
         <nav className="v3-nav" aria-label={copy.header.navAria}>
           <a
             href="/#work"
