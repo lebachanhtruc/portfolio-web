@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
   usePrefersReducedMotion,
@@ -10,6 +10,7 @@ export interface V3HeroProps {
   onOpenReel: () => void;
 }
 
+const HERO_PREVIEW_SRC = '/Media/v3/preview-02-lxr.webp';
 const LOOP_VIDEO_SRC = '/Media/v3/hero-reel-loop.mp4';
 const LOOP_POSTER_SRC = '/Media/v3/hero-reel-clean-poster.webp';
 
@@ -20,21 +21,81 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
 
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const [isCinemaPaused, setIsCinemaPaused] = useState(false);
+  const [hasPageLoaded, setHasPageLoaded] = useState<boolean>(() =>
+    typeof document !== 'undefined' ? document.readyState === 'complete' : false
+  );
+  const [isStageVisible, setIsStageVisible] = useState(false);
+  const [videoAttached, setVideoAttached] = useState(false);
 
   const cinemaStageRef = useRef<HTMLDivElement>(null);
   const cinemaVideoRef = useRef<HTMLVideoElement>(null);
 
   useScrollExpandStage(cinemaStageRef);
 
+  // Defer below-the-fold cinema video fetch until window load completes
+  useEffect(() => {
+    if (typeof window === 'undefined' || hasPageLoaded) return;
+    if (document.readyState === 'complete') {
+      setHasPageLoaded(true);
+      return;
+    }
+    const onLoad = () => setHasPageLoaded(true);
+    window.addEventListener('load', onLoad, { once: true });
+    return () => window.removeEventListener('load', onLoad);
+  }, [hasPageLoaded]);
+
+  // Observe Cinema Stage visibility to lazy-attach, auto-play in view, and auto-pause offscreen
+  useEffect(() => {
+    const stageEl = cinemaStageRef.current;
+    if (!stageEl || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setIsStageVisible(entry.isIntersecting);
+      },
+      { rootMargin: '120px 0px', threshold: 0.15 }
+    );
+
+    observer.observe(stageEl);
+    return () => observer.disconnect();
+  }, []);
+
+  // Attach video source strictly after page load AND viewport intersection
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    if (hasPageLoaded && isStageVisible && !videoAttached) {
+      setVideoAttached(true);
+    }
+  }, [hasPageLoaded, isStageVisible, prefersReducedMotion, videoAttached]);
+
+  // Sync playback with viewport visibility and user pause toggle
+  useEffect(() => {
+    const video = cinemaVideoRef.current;
+    if (!video || !videoAttached || prefersReducedMotion) return;
+
+    if (isStageVisible && !isCinemaPaused) {
+      video.play().catch(() => {});
+    } else if (!video.paused) {
+      video.pause();
+    }
+  }, [isCinemaPaused, isStageVisible, prefersReducedMotion, videoAttached]);
+
   const toggleCinemaLoop = () => {
+    if (!videoAttached) {
+      setVideoAttached(true);
+      setIsCinemaPaused(false);
+      return;
+    }
     const video = cinemaVideoRef.current;
     if (!video) return;
     if (video.paused) {
-      video.play().catch(() => {});
       setIsCinemaPaused(false);
+      video.play().catch(() => {});
     } else {
-      video.pause();
       setIsCinemaPaused(true);
+      video.pause();
     }
   };
 
@@ -68,7 +129,7 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
                 </ul>
               </div>
 
-              {/* Column 4: Clean Looping Showreel Thumbnail */}
+              {/* Column 4: Crisp High-Priority Static Luxury Preview Opening Reel */}
               <div className="v3-hero-preview-col">
                 <button
                   type="button"
@@ -77,31 +138,15 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
                   aria-label={copy.hero.previewAria}
                 >
                   <div className="v3-hero-preview">
-                    {prefersReducedMotion ? (
-                      <img
-                        src={LOOP_POSTER_SRC}
-                        alt=""
-                        width={1280}
-                        height={720}
-                        decoding="async"
-                        fetchPriority="high"
-                        className="v3-hero-preview-media"
-                      />
-                    ) : (
-                      <video
-                        src={LOOP_VIDEO_SRC}
-                        poster={LOOP_POSTER_SRC}
-                        width={1280}
-                        height={720}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-hidden="true"
-                        className="v3-hero-preview-media"
-                      />
-                    )}
+                    <img
+                      src={HERO_PREVIEW_SRC}
+                      alt=""
+                      width={1440}
+                      height={900}
+                      decoding="async"
+                      fetchPriority="high"
+                      className="v3-hero-preview-media"
+                    />
                   </div>
                   <div className="v3-hero-preview-caption">
                     <span className="v3-hero-preview-title">{copy.hero.previewTitle}</span>
@@ -151,7 +196,7 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
         </div>
       </section>
 
-      {/* Scroll-Expanded 16:9 Cinema Stage */}
+      {/* Scroll-Expanded 16:9 Cinema Stage (Post-Load Lazy Intersection Video) */}
       <section className="v3-cinema-section">
         <div className="v3-container">
           <div ref={cinemaStageRef} className="v3-cinema-stage">
@@ -174,15 +219,14 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
               ) : (
                 <video
                   ref={cinemaVideoRef}
-                  src={LOOP_VIDEO_SRC}
+                  src={videoAttached ? LOOP_VIDEO_SRC : undefined}
                   poster={LOOP_POSTER_SRC}
                   width={1280}
                   height={720}
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   aria-hidden="true"
                   className="v3-cinema-media"
                 />

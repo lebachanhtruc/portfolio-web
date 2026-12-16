@@ -5,9 +5,13 @@ export type V3ArchiveFilterId = 'all' | 'Luxury' | 'Brand' | 'Culinary' | 'Print
 export interface V3CopyDictionary {
   meta: {
     homeTitle: string;
+    homeDesc: string;
     archiveTitle: string;
+    archiveDesc: string;
     cvTitle: string;
+    cvDesc: string;
     quoteTitle: string;
+    quoteDesc: string;
     caseTitleSuffix: string;
     skipToMain: string;
   };
@@ -121,9 +125,17 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
   en: {
     meta: {
       homeTitle: 'Truc Le | Creative & Visual Director, Montréal',
+      homeDesc:
+        'Ba Chanh Truc Le, Creative and Visual Director in Montréal. Selected work across luxury photography, brand systems, commercial film, and print.',
       archiveTitle: 'Archive (14) | Truc Le, Montréal',
+      archiveDesc:
+        'Complete 14-project archive of Truc Le in Montréal spanning luxury studio photography, brand identity, culinary campaigns, retail signage, and print.',
       cvTitle: 'Profile & CV | Ba Chanh Truc Le',
+      cvDesc:
+        'Career profile, capabilities, and printable CV of Ba Chanh Truc Le in Montréal across creative direction, photography, brand systems, and print.',
       quoteTitle: 'Services & Quotation | TYM Production',
+      quoteDesc:
+        'Commercial creative production services and interactive quotation calculator by TYM Production in Montréal and South Shore, Québec.',
       caseTitleSuffix: 'Truc Le',
       skipToMain: 'Skip to main content'
     },
@@ -152,7 +164,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       ],
       previewTitle: 'Showreel 2026',
       previewDuration: '00:46',
-      previewAria: 'Open 46-second Showreel with sound',
+      previewAria: 'Showreel 2026 00:46, play full reel with sound',
       marqueePause: 'Pause',
       marqueePlay: 'Play',
       marqueePauseAria: 'Pause scrolling name banner',
@@ -214,7 +226,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       p1: 'I left Saigon at 25 and spent nearly ten years building my craft in Montréal across commercial printmaking, luxury studio direction, and multi-site hospitality operations. Before launching my independent practice under TYM Production, I led North America product photography at LXRandCo.',
       p2: 'My work combines hands-on studio lighting, Adobe Illustrator, InDesign, Lightroom, and Photoshop with AI-directed commercial video, web prototyping, and visual QA. Every case study states its exact scope, authorship, and production method transparently.',
       cvCta: 'Full Profile & CV ↗',
-      portraitAlt: 'Black and white studio portrait of Ba Chanh Truc Le in Montréal',
+      portraitAlt: 'Monochrome portrait of Ba Chanh Truc Le overlooking the city skyline',
       portraitCaption: 'Ba Chanh Truc Le · Montréal, QC',
       colDisciplinesTitle: 'Disciplines',
       colDisciplines: [
@@ -265,9 +277,17 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
   fr: {
     meta: {
       homeTitle: 'Truc Le | Directeur créatif et visuel, Montréal',
+      homeDesc:
+        'Ba Chanh Truc Le, directeur créatif et visuel à Montréal. Projets choisis en photographie luxe, identité de marque, film commercial et prépresse.',
       archiveTitle: 'Archives (14) | Truc Le, Montréal',
+      archiveDesc:
+        'Archive complète de 14 projets de Truc Le à Montréal : photographie luxe, identité de marque, campagnes culinaires, affichage TV et prépresse.',
       cvTitle: 'Profil et CV | Ba Chanh Truc Le',
+      cvDesc:
+        'Parcours, compétences et CV imprimable de Ba Chanh Truc Le à Montréal en direction créative, photographie studio, marque et impression.',
       quoteTitle: 'Services et soumission | TYM Production',
+      quoteDesc:
+        'Services de production créative commerciale et calculateur de soumission par TYM Production à Montréal et sur la Rive-Sud.',
       caseTitleSuffix: 'Truc Le',
       skipToMain: 'Aller au contenu principal'
     },
@@ -296,7 +316,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       ],
       previewTitle: 'Bande démo 2026',
       previewDuration: '00:46',
-      previewAria: 'Ouvrir la bande démo de 46 secondes avec son',
+      previewAria: 'Bande démo 2026 00:46, lire avec le son',
       marqueePause: 'Pause',
       marqueePlay: 'Lecture',
       marqueePauseAria: 'Pause, bandeau défilant',
@@ -358,7 +378,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       p1: 'Arrivé au Canada à 25 ans, j’ai passé près de dix ans à bâtir mon métier à Montréal entre imprimerie commerciale, photographie studio haut de gamme et direction visuelle en restauration. Avant de fonder ma pratique indépendante avec TYM Production, j’ai dirigé l’équipe photo Amérique du Nord chez LXRandCo.',
       p2: 'Mon approche réunit l’éclairage studio et les logiciels Adobe (Illustrator, InDesign, Lightroom, Photoshop) avec la réalisation vidéo assistée par IA, le prototypage web et le contrôle qualité visuel. Chaque étude de cas précise clairement le mandat, le rôle et la méthode de production.',
       cvCta: 'Profil complet et CV ↗',
-      portraitAlt: 'Portrait studio noir et blanc de Ba Chanh Truc Le à Montréal',
+      portraitAlt: 'Portrait monochrome de Ba Chanh Truc Le surplombant la ville',
       portraitCaption: 'Ba Chanh Truc Le · Montréal, QC',
       colDisciplinesTitle: 'Disciplines',
       colDisciplines: [
@@ -366,7 +386,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
         'Photographie luxe et culinaire',
         'Identité et prépresse imprimé',
         'Film commercial et affichage TV',
-        'Direction web et QA visuel'
+        'Direction web et contrôle qualité'
       ],
       colClientsTitle: 'Clients et études choisis',
       colClients: [
@@ -409,9 +429,17 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
   vi: {
     meta: {
       homeTitle: 'Lê Bá Chánh Trực | Giám đốc sáng tạo, Montréal',
+      homeDesc:
+        'Lê Bá Chánh Trực, giám đốc sáng tạo và hình ảnh tại Montréal. Tuyển chọn nhiếp ảnh cao cấp, nhận diện thương hiệu, phim quảng cáo và in ấn.',
       archiveTitle: 'Lưu trữ (14) | Lê Bá Chánh Trực',
+      archiveDesc:
+        'Kho lưu trữ đầy đủ 14 dự án của Lê Bá Chánh Trực tại Montréal gồm nhiếp ảnh hàng hiệu, thương hiệu, ẩm thực, màn hình TV và chế bản in.',
       cvTitle: 'Hồ sơ & CV | Lê Bá Chánh Trực',
+      cvDesc:
+        'Hồ sơ nghề nghiệp, năng lực chuyên môn và bản CV in PDF của Lê Bá Chánh Trực tại Montréal về chỉ đạo sáng tạo, nhiếp ảnh và in ấn.',
       quoteTitle: 'Dịch vụ & Báo giá | TYM Production',
+      quoteDesc:
+        'Dịch vụ sản xuất hình ảnh thương mại và công cụ tính báo giá tương tác của TYM Production tại Montréal và bờ Nam Québec.',
       caseTitleSuffix: 'Trực Lê',
       skipToMain: 'Đi tới nội dung chính'
     },
@@ -440,7 +468,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       ],
       previewTitle: 'Showreel 2026',
       previewDuration: '00:46',
-      previewAria: 'Mở Showreel 46 giây có âm thanh',
+      previewAria: 'Showreel 2026 00:46, phát toàn bộ có âm thanh',
       marqueePause: 'Tạm dừng',
       marqueePlay: 'Chạy tiếp',
       marqueePauseAria: 'Tạm dừng dải chữ chạy',
@@ -502,7 +530,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       p1: 'Rời Sài Gòn năm 25 tuổi, tôi có gần mười năm làm nghề tại Montréal qua xưởng in thương mại, phòng chụp thời trang cao cấp và vận hành hình ảnh cho chuỗi ẩm thực. Trước khi phát triển hoạt động độc lập cùng TYM Production, tôi phụ trách vai trò Photography Lead khu vực Bắc Mỹ tại LXRandCo.',
       p2: 'Công việc của tôi kết hợp thực hành ánh sáng studio và bộ công cụ Adobe (Illustrator, InDesign, Lightroom, Photoshop) cùng chỉ đạo sản xuất phim AI, dựng mẫu web và kiểm duyệt hình ảnh. Mỗi trang dự án đều ghi rõ phạm vi, vai trò thật và quy trình thực hiện.',
       cvCta: 'Hồ sơ đầy đủ & CV ↗',
-      portraitAlt: 'Chân dung đen trắng của Lê Bá Chánh Trực tại Montréal',
+      portraitAlt: 'Chân dung đen trắng Lê Bá Chánh Trực nhìn ra toàn cảnh thành phố',
       portraitCaption: 'Lê Bá Chánh Trực · Montréal, QC',
       colDisciplinesTitle: 'Chuyên môn',
       colDisciplines: [

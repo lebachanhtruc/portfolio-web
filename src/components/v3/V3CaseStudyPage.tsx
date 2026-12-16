@@ -66,7 +66,7 @@ export function V3CaseStudyPage({
   return (
     <article className="v3-case-page">
       <div className="v3-case-grid">
-        {/* Left Sticky Sidebar (36%) */}
+        {/* Left Sticky Sidebar (36% — Zero Nested Scroll Trap, Deliverable Links Above Fold) */}
         <aside className="v3-case-sidebar">
           <a href={backHref} className="v3-case-back" onClick={handleBackClick}>
             <span aria-hidden="true">←</span>
@@ -80,44 +80,6 @@ export function V3CaseStudyPage({
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
-
-          <dl className="v3-case-meta">
-            <dt>{copy.caseStudy.metaLabels.clientType}</dt>
-            <dd>{project.clientType[language]}</dd>
-
-            <dt>{copy.caseStudy.metaLabels.role}</dt>
-            <dd>{project.role[language]}</dd>
-
-            <dt>{copy.caseStudy.metaLabels.method}</dt>
-            <dd>{project.method[language]}</dd>
-
-            <dt>{copy.caseStudy.metaLabels.deliverables}</dt>
-            <dd>{project.deliverables[language]}</dd>
-
-            <dt>{copy.caseStudy.metaLabels.year}</dt>
-            <dd>{project.year}</dd>
-          </dl>
-
-          {project.swatches.length > 0 && (
-            <ul
-              className="v3-case-swatches"
-              style={{ listStyle: 'none' }}
-              aria-label={copy.caseStudy.swatchesLabel}
-            >
-              {project.swatches.map((swatch) => (
-                <li key={`${swatch.hex}-${swatch.label}`} className="v3-case-swatch">
-                  <span
-                    className="v3-case-swatch-dot"
-                    style={{ backgroundColor: swatch.hex }}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {swatch.label} ({swatch.hex})
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
 
           {hasExternalLinks && (
             <div className="v3-case-links">
@@ -174,17 +136,43 @@ export function V3CaseStudyPage({
             </div>
           )}
 
-          <div className="v3-case-next v3-case-next-desktop">
-            <span className="v3-case-next-label">{copy.caseStudy.nextProject}</span>
-            <a
-              href={`/work/${nextProject.slug}`}
-              className="v3-case-next-btn"
-              onClick={handleNextClick}
+          <dl className="v3-case-meta">
+            <dt>{copy.caseStudy.metaLabels.clientType}</dt>
+            <dd>{project.clientType[language]}</dd>
+
+            <dt>{copy.caseStudy.metaLabels.role}</dt>
+            <dd>{project.role[language]}</dd>
+
+            <dt>{copy.caseStudy.metaLabels.method}</dt>
+            <dd>{project.method[language]}</dd>
+
+            <dt>{copy.caseStudy.metaLabels.deliverables}</dt>
+            <dd>{project.deliverables[language]}</dd>
+
+            <dt>{copy.caseStudy.metaLabels.year}</dt>
+            <dd>{project.year}</dd>
+          </dl>
+
+          {project.swatches.length > 0 && (
+            <ul
+              className="v3-case-swatches"
+              style={{ listStyle: 'none' }}
+              aria-label={copy.caseStudy.swatchesLabel}
             >
-              <span>{nextProject.title[language]}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
+              {project.swatches.map((swatch) => (
+                <li key={`${swatch.hex}-${swatch.label}`} className="v3-case-swatch">
+                  <span
+                    className="v3-case-swatch-dot"
+                    style={{ backgroundColor: swatch.hex }}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {swatch.label} ({swatch.hex})
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </aside>
 
         {/* Right Scrollable Plate Stack (64%) */}
@@ -210,6 +198,8 @@ export function V3CaseStudyPage({
                 <img
                   src={encodeMediaPath(plate.src)}
                   alt={plate.caption[language]}
+                  width={plate.width}
+                  height={plate.height}
                   loading={project.pairs.length === 0 && idx === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   className="v3-plate-img"
@@ -235,20 +225,24 @@ export function V3CaseStudyPage({
             </figure>
           ))}
         </div>
-
-        {/* Mobile/Tablet Next Project Footer (strictly AFTER visual gallery) */}
-        <div className="v3-case-next v3-case-next-mobile">
-          <span className="v3-case-next-label">{copy.caseStudy.nextProject}</span>
-          <a
-            href={`/work/${nextProject.slug}`}
-            className="v3-case-next-btn"
-            onClick={handleNextClick}
-          >
-            <span>{nextProject.title[language]}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
       </div>
+
+      {/* Unified Next Project Footer Bar (Strictly After Gallery on Desktop & Mobile) */}
+      <nav className="v3-case-next-bar" aria-label={copy.caseStudy.nextProject}>
+        <div className="v3-container">
+          <div className="v3-case-next">
+            <span className="v3-case-next-label">{copy.caseStudy.nextProject}</span>
+            <a
+              href={`/work/${nextProject.slug}`}
+              className="v3-case-next-btn"
+              onClick={handleNextClick}
+            >
+              <span>{nextProject.title[language]}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </nav>
     </article>
   );
 }

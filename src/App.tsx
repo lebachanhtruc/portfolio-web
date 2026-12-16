@@ -346,7 +346,7 @@ function AppShell() {
     }
   }, [locationSnap.hash, route.view]);
 
-  // Dynamic route-aware document.title (strictly <= 60 characters across EN/FR/VI)
+  // Dynamic route-aware document.title, <meta name="description"> & <link rel="canonical">
   const activeProject =
     route.view === 'case'
       ? (getV3ProjectBySlug(route.slug) ?? V3_PROJECTS[0])
@@ -354,24 +354,57 @@ function AppShell() {
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
+
+    let nextTitle = copy.meta.homeTitle;
+    let nextDesc = copy.meta.homeDesc;
+    let canonicalPath = '/';
+
     if (route.view === 'case' && activeProject) {
-      document.title = `${activeProject.title[language]} | ${copy.meta.caseTitleSuffix}`;
+      nextTitle = `${activeProject.title[language]} | ${copy.meta.caseTitleSuffix}`;
+      nextDesc = activeProject.metaDescription[language];
+      canonicalPath = `/work/${activeProject.slug}`;
     } else if (route.view === 'archive') {
-      document.title = copy.meta.archiveTitle;
+      nextTitle = copy.meta.archiveTitle;
+      nextDesc = copy.meta.archiveDesc;
+      canonicalPath = '/archive';
     } else if (route.view === 'cv') {
-      document.title = copy.meta.cvTitle;
+      nextTitle = copy.meta.cvTitle;
+      nextDesc = copy.meta.cvDesc;
+      canonicalPath = '/';
     } else if (route.view === 'services_quote') {
-      document.title = copy.meta.quoteTitle;
-    } else {
-      document.title = copy.meta.homeTitle;
+      nextTitle = copy.meta.quoteTitle;
+      nextDesc = copy.meta.quoteDesc;
+      canonicalPath = '/';
+    }
+
+    document.title = nextTitle;
+
+    const descEl = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (descEl) {
+      descEl.setAttribute('content', nextDesc);
+    }
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', `https://www.lebachanhtruc.ca${canonicalPath}`);
     }
   }, [activeProject, copy.meta, language, route.view]);
 
   const pushRouteUrl = useCallback((relativeUrl: string) => {
     if (typeof window === 'undefined') return;
+    const currentParams = new URLSearchParams(window.location.search);
+    const activeLangParam = currentParams.get('lang');
+    let nextUrl = relativeUrl;
+
+    if (activeLangParam && !nextUrl.includes('lang=')) {
+      const parsed = new URL(nextUrl, window.location.origin);
+      parsed.searchParams.set('lang', activeLangParam);
+      nextUrl = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    }
+
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (current !== relativeUrl) {
-      window.history.pushState({}, '', relativeUrl);
+    if (current !== nextUrl) {
+      window.history.pushState({}, '', nextUrl);
     }
     setLocationSnap(readLocationSnapshot());
   }, []);

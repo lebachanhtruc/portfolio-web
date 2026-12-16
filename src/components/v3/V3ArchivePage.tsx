@@ -107,6 +107,7 @@ export function V3ArchivePage({ onSelectProject, onBackToWork }: V3ArchivePagePr
   };
 
   const activeTabId = `${tabIdPrefix}-tab-${activeFilter}`;
+  const panelId = `${tabIdPrefix}-panel`;
   const formattedIndex = String(safeActiveIndex + 1).padStart(2, '0');
   const formattedTotal = String(filteredProjects.length).padStart(2, '0');
 
@@ -143,6 +144,7 @@ export function V3ArchivePage({ onSelectProject, onBackToWork }: V3ArchivePagePr
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                aria-controls={panelId}
                 tabIndex={isSelected ? 0 : -1}
                 className="v3-archive-tab"
                 onClick={() => selectTab(tabId, false)}
@@ -154,7 +156,7 @@ export function V3ArchivePage({ onSelectProject, onBackToWork }: V3ArchivePagePr
           })}
         </div>
 
-        <div role="tabpanel" aria-labelledby={activeTabId}>
+        <div id={panelId} role="tabpanel" aria-labelledby={activeTabId}>
           {filteredProjects.length === 0 ? (
             <p>{copy.archive.empty}</p>
           ) : (

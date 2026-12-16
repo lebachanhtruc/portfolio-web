@@ -107,15 +107,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = language;
-      const descByLang: Record<Language, string> = {
-        en: 'Ba Chanh Truc Le, Creative and Visual Director in Montréal. Selected work across luxury photography, brand systems, commercial film, and print.',
-        fr: 'Ba Chanh Truc Le, directeur créatif et visuel à Montréal. Projets choisis en photographie luxe, identité de marque, film commercial et prépresse.',
-        vi: 'Lê Bá Chánh Trực, giám đốc sáng tạo và hình ảnh tại Montréal. Các dự án tiêu biểu về nhiếp ảnh cao cấp, nhận diện thương hiệu, phim quảng cáo và in ấn.'
-      };
-      const descEl = document.querySelector('meta[name="description"]');
-      if (descEl) {
-        descEl.setAttribute('content', descByLang[language]);
-      }
     }
   }, [language]);
 

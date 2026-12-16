@@ -20,6 +20,8 @@ export interface V3BeforeAfterPair {
 
 export interface V3Plate {
   src: string;
+  width: number;
+  height: number;
   caption: LocalizedString;
 }
 
@@ -39,6 +41,8 @@ export interface V3Project {
   title: LocalizedString;
   /** Strictly clean consumer-facing editorial label for Homepage / Archive rows */
   discipline: LocalizedString;
+  /** Route-specific localized meta description (70-155 chars, zero telemetry) */
+  metaDescription: LocalizedString;
   /** Full case-study narrative rendered strictly on /work/:slug */
   narrative: LocalizedParagraphs;
   /** Full honest provenance & metadata rendered strictly inside /work/:slug <dl> */
@@ -79,6 +83,11 @@ export const V3_PROJECTS: V3Project[] = [
       fr: 'Mode luxe et film',
       vi: 'Thời trang cao cấp và phim'
     },
+    metaDescription: {
+      en: 'Atelier du Nord independent outerwear study in Montréal: garment-anchored lookbook, 18-second vertical and widescreen films, and window print.',
+      fr: 'Étude mode manteaux Atelier du Nord à Montréal : lookbook ancré sur le vêtement réel, films 18 s vertical et grand écran, et affiche vitrine.',
+      vi: 'Nghiên cứu chiến dịch thời trang Atelier du Nord tại Montréal: bộ lookbook bám sát sản phẩm thật, hai phim 18 giây và poster in khổ lớn.'
+    },
     narrative: {
       en: [
         'Starting from eleven real home-captured photographs of an unbranded espresso shearling jacket on a plastic hanger, this study explores how a single physical garment can anchor a complete Montréal fall-winter campaign across lookbook stills, vertical and widescreen motion, and press-ready window print.',
@@ -100,7 +109,7 @@ export const V3_PROJECTS: V3Project[] = [
     },
     role: {
       en: 'Creative Direction, Garment Fidelity QA, Motion & Prepress',
-      fr: 'Direction créative, QA fidélité vêtement, mouvement et prépresse',
+      fr: 'Direction créative, contrôle qualité fidélité vêtement, mouvement et prépresse',
       vi: 'Chỉ đạo sáng tạo, kiểm duyệt sản phẩm, dựng phim và chế bản in'
     },
     method: {
@@ -138,6 +147,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/atelier-du-nord/lookbook_02_montreal_twilight_4x5.webp',
+        width: 864,
+        height: 1080,
         caption: {
           en: 'Plate 01 · Old Montréal twilight editorial frame (4:5).',
           fr: 'Planche 01 · Cadre éditorial crépuscule dans le Vieux-Montréal (4:5).',
@@ -146,6 +157,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/atelier-du-nord/lookbook_03_studio_silhouette_4x5.webp',
+        width: 864,
+        height: 1080,
         caption: {
           en: 'Plate 02 · Three-quarter back silhouette and collar drape study.',
           fr: 'Planche 02 · Silhouette trois-quarts dos et tombé du col.',
@@ -154,6 +167,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/atelier-du-nord/lookbook_04_macro_callout_4x5.webp',
+        width: 1024,
+        height: 1280,
         caption: {
           en: 'Plate 03 · Macro construction callout: lapel stitch, matte horn button, and bronze twill.',
           fr: 'Planche 03 · Détails macro : surpiqûre revers, bouton corne mat et doublure bronze.',
@@ -162,6 +177,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/atelier-du-nord/board_01_multiformat_5x_system.webp',
+        width: 1920,
+        height: 1200,
         caption: {
           en: 'Plate 04 · Five-format omnichannel production system with safe zones and print bleed.',
           fr: 'Planche 04 · Système de production omnicanal en cinq formats avec zones sûres et fond perdu.',
@@ -170,6 +187,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/atelier-du-nord/board_02_workflow_4step_pipeline.webp',
+        width: 1920,
+        height: 1200,
         caption: {
           en: 'Plate 05 · Four-step garment-anchored production pipeline.',
           fr: 'Planche 05 · Processus de production en quatre étapes ancré sur le produit réel.',
@@ -216,6 +235,11 @@ export const V3_PROJECTS: V3Project[] = [
       fr: 'Photographie studio luxe',
       vi: 'Nhiếp ảnh studio hàng hiệu'
     },
+    metaDescription: {
+      en: 'In-camera luxury studio photography for LXRandCo in Montréal: 150 to 200 authenticated handbags weekly across Dior, Céline, Gucci, LV, and Hermès.',
+      fr: 'Photographie studio luxe chez LXRandCo à Montréal : 150 à 200 sacs authentifiés par semaine pour Dior, Céline, Gucci, LV et Hermès.',
+      vi: 'Nhiếp ảnh studio hàng hiệu tại LXRandCo Montréal: chụp 150 đến 200 túi xách kiểm định mỗi tuần cho Dior, Céline, Gucci, LV và Hermès.'
+    },
     narrative: {
       en: [
         'At LXRandCo’s Montréal headquarters, maintaining exact leather grain, hardware reflection, and color fidelity across 150 to 200 authenticated pre-owned luxury pieces per week required repeatable strobe engineering and editorial discipline.',
@@ -260,6 +284,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/lxr-editorial/lxr-cny-dior-saddle.webp',
+        width: 853,
+        height: 1280,
         caption: {
           en: 'Dior Saddle · Lunar New Year studio still life (0% AI).',
           fr: 'Dior Saddle · Nature morte studio Nouvel An lunaire (0 % IA).',
@@ -268,6 +294,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/lxr-editorial/lxr-cny-lady-dior-wallet.webp',
+        width: 853,
+        height: 1280,
         caption: {
           en: 'Lady Dior Wallet · Lacquer red and gold hardware study.',
           fr: 'Portefeuille Lady Dior · Étude laque rouge et quincaillerie dorée.',
@@ -276,6 +304,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/lxr-editorial/lxr-cny-lv-murakami.webp',
+        width: 1280,
+        height: 1280,
         caption: {
           en: 'Louis Vuitton Multicolore · Physical set styling and specular control.',
           fr: 'Louis Vuitton Multicolore · Décor physique en studio et contrôle des reflets.',
@@ -284,6 +314,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/lxr-editorial/lxr-spring-celine-levitation.webp',
+        width: 957,
+        height: 1280,
         caption: {
           en: 'Céline Luggage · Suspended spring campaign composition.',
           fr: 'Céline Luggage · Composition suspendue pour la campagne printemps.',
@@ -292,6 +324,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/lxr-editorial/lxr-spring-gucci-bamboo.webp',
+        width: 1098,
+        height: 1280,
         caption: {
           en: 'Gucci Bamboo · Architectural cobalt color-block set.',
           fr: 'Gucci Bamboo · Décor géométrique bleu cobalt.',
@@ -300,6 +334,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/lxr-editorial/lxr-hand-lv-damier-hermes.webp',
+        width: 1600,
+        height: 2000,
         caption: {
           en: 'Louis Vuitton Damier & Hermès Cuff · Editorial hand study.',
           fr: 'Louis Vuitton Damier et manchette Hermès · Étude éditoriale portée.',
@@ -308,6 +344,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/lxr-editorial/lxr-hand-gucci-dionysus.webp',
+        width: 1600,
+        height: 2000,
         caption: {
           en: 'Gucci Dionysus · Suede texture and silver clasp detail.',
           fr: 'Gucci Dionysus · Détail du suède et du fermoir argenté.',
@@ -316,6 +354,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/lxr-editorial/lxr-hand-lv-graffiti.webp',
+        width: 1600,
+        height: 2000,
         caption: {
           en: 'Louis Vuitton Stephen Sprouse Graffiti · Archive studio portrait.',
           fr: 'Louis Vuitton Stephen Sprouse Graffiti · Portrait studio d’archive.',
@@ -343,6 +383,11 @@ export const V3_PROJECTS: V3Project[] = [
       fr: 'Identité de marque et édition',
       vi: 'Nhận diện thương hiệu và ấn phẩm'
     },
+    metaDescription: {
+      en: 'Independent brand identity study for Usinage Mécanique D.M.G. in Montréal-Nord: custom logotype, 10-page bilingual capabilities report, and Figma system.',
+      fr: 'Étude d’identité de marque pour Usinage Mécanique D.M.G. à Montréal-Nord : logotype sur mesure, rapport bilingue 10 pages et système Figma.',
+      vi: 'Nghiên cứu nhận diện thương hiệu cho Usinage Mécanique D.M.G. tại Montréal-Nord: logotype đặt riêng, báo cáo song ngữ 10 trang và hệ thống Figma.'
+    },
     narrative: {
       en: [
         'Usinage Mécanique D.M.G. Inc. is a 54-year-old Montréal-Nord aerospace manufacturer operating 14 CNC machines for Airbus A220 and Bombardier programs. A live audit revealed two conflicting legacy logos, low-contrast navigation, and outdated certification copy.',
@@ -350,7 +395,7 @@ export const V3_PROJECTS: V3Project[] = [
       ],
       fr: [
         'Usinage Mécanique D.M.G. Inc. est un fabricant aérospatial établi depuis 54 ans à Montréal-Nord, exploitant 14 machines CNC pour les programmes Airbus A220 et Bombardier. Un audit réel a relevé deux logos contradictoires, une navigation à faible contraste et des mentions de certification dépassées.',
-        'Cette étude de concept indépendante unifie l’identité autour du logotype sur mesure Evolution M6 D·[Flight-M]·G, d’un rapport de capacités bilingue 10 pages sur grille suisse 12 colonnes, d’imprimés B2B ancrés sur le rouge de scellement QA BAPS 175-005 et d’un système Figma structuré.'
+        'Cette étude de concept indépendante unifie l’identité autour du logotype sur mesure Evolution M6 D·[Flight-M]·G, d’un rapport de capacités bilingue 10 pages sur grille suisse 12 colonnes, d’imprimés B2B ancrés sur le rouge de scellement de contrôle BAPS 175-005 et d’un système Figma structuré.'
       ],
       vi: [
         'Usinage Mécanique D.M.G. Inc. là nhà máy gia công cơ khí hàng không 54 năm tại Montréal-Nord với 14 máy CNC phục vụ Airbus A220 và Bombardier. Khảo sát thực tế cho thấy doanh nghiệp đang dùng song song hai logo lệch chuẩn, giao diện web thiếu tương phản và nội dung chứng chỉ cũ.',
@@ -391,6 +436,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/dmg-rebrand/dmg-board-01-before-after-identity.webp',
+        width: 1920,
+        height: 1200,
         caption: {
           en: 'Board 01 · Live brand audit and Evolution M6 D·[Flight-M]·G vector identity.',
           fr: 'Planche 01 · Audit de marque réel et identité vectorielle Evolution M6 D·[Flight-M]·G.',
@@ -399,6 +446,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/dmg-rebrand/dmg-board-02-editorial-report-grid.webp',
+        width: 1920,
+        height: 1200,
         caption: {
           en: 'Board 02 · Ten-page 12-column Swiss bilingual capabilities report spreads.',
           fr: 'Planche 02 · Doubles pages du rapport de capacités bilingue sur grille suisse 12 colonnes.',
@@ -407,6 +456,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/dmg-rebrand/dmg-board-03-b2b-collateral-system.webp',
+        width: 1920,
+        height: 1200,
         caption: {
           en: 'Board 03 · Trade-show retractable banner (33"×80"), LinkedIn carousel, and 16:9 OEM deck.',
           fr: 'Planche 03 · Bannière de salon 33 × 80 po, carrousel LinkedIn et présentation OEM 16:9.',
@@ -415,6 +466,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/dmg-rebrand/dmg-board-04-figma-tokens-web-redesign.webp',
+        width: 1920,
+        height: 1200,
         caption: {
           en: 'Board 04 · Figma design variables, reusable components, and WCAG-verified web direction.',
           fr: 'Planche 04 · Variables Figma, composants réutilisables et direction web vérifiée WCAG.',
@@ -442,6 +495,11 @@ export const V3_PROJECTS: V3Project[] = [
       fr: 'Système de marque et direction web',
       vi: 'Hệ thống thương hiệu và định hướng web'
     },
+    metaDescription: {
+      en: 'Zero-to-one brand system, seasonal posters, packaging QR, and four-language storefront direction for Pâtisserie Dzung in Brossard (4.9 stars, 127 reviews).',
+      fr: 'Système de marque, affiches saisonnières, QR emballage et direction web 4 langues pour Pâtisserie Dzung à Brossard (4,9 étoiles, 127 avis).',
+      vi: 'Xây dựng hệ thống thương hiệu, poster mùa lễ, mã QR bao bì và định hướng web 4 ngôn ngữ cho Pâtisserie Dzung tại Brossard (4.9 sao, 127 đánh giá).'
+    },
     narrative: {
       en: [
         'Built from zero for a Brossard bakery and Vietnamese street-food storefront, this commission spans brand guidelines, seasonal print and 4K window TV posters, offline-to-online packaging QR journeys (/goi-bo), and a four-language ordering website.',
@@ -463,12 +521,12 @@ export const V3_PROJECTS: V3Project[] = [
     },
     role: {
       en: 'Creative Direction, Brand System, Print/QR & Visual QA (Non-Coder)',
-      fr: 'Direction créative, système de marque, imprimé/QR et QA visuel (non-codeur)',
+      fr: 'Direction créative, système de marque, imprimé/QR et contrôle qualité visuel (non-codeur)',
       vi: 'Chỉ đạo sáng tạo, hệ thống thương hiệu, in ấn/QR và kiểm duyệt giao diện (Non-Coder)'
     },
     method: {
       en: 'Hands-on brand kit, photography, and bilingual posters (Illustrator, InDesign, Lightroom, Photoshop); AI-assisted Figma specification (49 variables, 9 Auto-Layout families) and AI-directed 4-language web prototyping & visual QA via Google AI Studio and Google Antigravity.',
-      fr: 'Charte graphique, photographie et affiches bilingues (Illustrator, InDesign, Lightroom, Photoshop) ; spécification Figma assistée par IA (49 variables, 9 familles Auto-Layout) et prototypage web 4 langues dirigé par IA avec QA visuel via Google AI Studio et Google Antigravity.',
+      fr: 'Charte graphique, photographie et affiches bilingues (Illustrator, InDesign, Lightroom, Photoshop) ; spécification Figma assistée par IA (49 variables, 9 familles Auto-Layout) et prototypage web 4 langues dirigé par IA avec contrôle qualité visuel via Google AI Studio et Google Antigravity.',
       vi: 'Trực tiếp thiết kế bộ nhận diện, chụp ảnh và poster song ngữ (Illustrator, InDesign, Lightroom, Photoshop); dựng đặc tả Figma hỗ trợ AI (49 biến, 9 nhóm Auto-Layout) cùng chỉ đạo dựng web 4 ngôn ngữ và kiểm duyệt QA qua Google AI Studio và Google Antigravity.'
     },
     deliverables: {
@@ -490,6 +548,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/quote-showcase/patisserie-dzung-brand-system-2026.webp',
+        width: 1920,
+        height: 1200,
         caption: {
           en: 'Plate 01 · Brand system board, typography rules, and live 4K storefront TV posters.',
           fr: 'Planche 01 · Système de marque, règles typographiques et affiches TV vitrine 4K.',
@@ -498,6 +558,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/quote-showcase/patisserie-dzung-home.jpg',
+        width: 1280,
+        height: 800,
         caption: {
           en: 'Plate 02 · Four-language storefront homepage (FR / EN / VI / ZH).',
           fr: 'Planche 02 · Page d’accueil quatre langues (FR / EN / VI / ZH).',
@@ -506,6 +568,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/quote-showcase/patisserie-dzung-menu.jpg',
+        width: 1280,
+        height: 800,
         caption: {
           en: 'Plate 03 · 41-dish interactive menu catalog with allergen filters and static SEO routes.',
           fr: 'Planche 03 · Catalogue interactif de 41 plats avec filtres allergènes et routes SEO statiques.',
@@ -514,6 +578,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/quote-showcase/patisserie-dzung-catering.jpg',
+        width: 1280,
+        height: 800,
         caption: {
           en: 'Plate 04 · Catering trays and one-tap order flow.',
           fr: 'Planche 04 · Plateaux traiteur et parcours de commande rapide.',
@@ -522,6 +588,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/quote-showcase/patisserie-dzung-instagram.jpg',
+        width: 1280,
+        height: 800,
         caption: {
           en: 'Plate 05 · Instagram Business visual grid and bilingual Reels cadence (@patisseriedzung).',
           fr: 'Planche 05 · Grille visuelle Instagram Business et rythme de Reels bilingues (@patisseriedzung).',
@@ -548,6 +616,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Culinary Direction & Campaigns',
       fr: 'Direction culinaire et campagnes',
       vi: 'Chỉ đạo ẩm thực và chiến dịch'
+    },
+    metaDescription: {
+      en: 'On-site culinary photography and campaign art direction for Lime Griffintown and Shushu Group in Montréal, driving +12% year-over-year digital orders.',
+      fr: 'Photographie culinaire sur place et campagnes pour Lime Griffintown et Groupe Shushu à Montréal, contribuant à +12 % de commandes numériques.',
+      vi: 'Nhiếp ảnh ẩm thực tại quán và chỉ đạo hình ảnh chiến dịch cho Lime Griffintown và Shushu Group tại Montréal, tăng +12% đơn hàng số theo năm.'
     },
     narrative: {
       en: [
@@ -616,6 +689,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 6 - food photography and ai poster create/I_want_to_2k_202512192022.jpeg',
+        width: 714,
+        height: 1280,
         caption: {
           en: 'Plate 01 · Lime Griffintown signature dish campaign visual.',
           fr: 'Planche 01 · Visuel de campagne plat signature Lime Griffintown.',
@@ -624,6 +699,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 6 - food photography and ai poster create/Key_subject_nonnegotiable_2k_202512211347.jpeg',
+        width: 714,
+        height: 1280,
         caption: {
           en: 'Plate 02 · Real-subject composite preserving authentic plating geometry.',
           fr: 'Planche 02 · Compositing sur sujet réel préservant le dressage authentique.',
@@ -650,6 +727,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Commercial Print & Prepress',
       fr: 'Prépresse et sérigraphie',
       vi: 'In ấn thương mại và chế bản'
+    },
+    metaDescription: {
+      en: 'Hands-on Montréal commercial print archive: bilingual OQLF packaging, 21-page InDesign workbook, press-sheet impositions, and Pantone 101 C screen films.',
+      fr: 'Archive d’imprimés commerciaux à Montréal : emballage bilingue OQLF, cahier 21 pages InDesign, impositions presse et films sérigraphie Pantone 101 C.',
+      vi: 'Bộ lưu trữ in ấn thương mại tại Montréal: bao bì song ngữ OQLF, sổ tay 21 trang InDesign, bình bản khổ in và phim in lụa Pantone 101 C.'
     },
     narrative: {
       en: [
@@ -695,6 +777,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/v3/print-pantone-clean.webp',
+        width: 1200,
+        height: 750,
         caption: {
           en: 'Plate 01 · Pantone 101 C spot-color separation proof and screen-print registration.',
           fr: 'Planche 01 · Épreuve de séparation ton direct Pantone 101 C et repérage sérigraphie.',
@@ -703,6 +787,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/print-archive/print-taydo-trifold-mockup.webp',
+        width: 1800,
+        height: 1200,
         caption: {
           en: 'Plate 02 · Six-panel commercial tri-fold menu printed in Montréal.',
           fr: 'Planche 02 · Menu dépliant commercial 6 faces imprimé à Montréal.',
@@ -711,6 +797,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/print-archive/print-bilingual-packaging-prepress.webp',
+        width: 1800,
+        height: 1200,
         caption: {
           en: 'Plate 03 · Bilingual FR/EN retail packaging die-line and OQLF labeling prepress.',
           fr: 'Planche 03 · Découpe d’emballage bilingue FR/EN et prépresse conforme OQLF.',
@@ -719,6 +807,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/print-archive/print-pure-marketing-workbook.webp',
+        width: 1800,
+        height: 1200,
         caption: {
           en: 'Plate 04 · 21-page corporate workbook laid out in Adobe InDesign.',
           fr: 'Planche 04 · Cahier corporatif de 21 pages monté sous Adobe InDesign.',
@@ -727,6 +817,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/print-archive/print-prepress-imposition-bistro.webp',
+        width: 1800,
+        height: 1200,
         caption: {
           en: 'Plate 05 · 12"×18" press-sheet imposition and numbered commercial bistro ticket run.',
           fr: 'Planche 05 · Imposition sur feuille presse 12 × 18 po et tirage numéroté.',
@@ -755,6 +847,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Editorial Composites & Vertical Film',
       fr: 'Visuels éditoriaux et film vertical',
       vi: 'Ảnh chiến dịch và phim dọc'
+    },
+    metaDescription: {
+      en: 'Authenticated luxury handbag editorial key visuals and a 28-second vertical 35mm Contact Sheet campaign film shot on Sony A7 III in Montréal.',
+      fr: 'Visuels éditoriaux de sacs de luxe authentifiés et film vertical 28 s Planche Contact 35 mm tourné au Sony A7 III à Montréal.',
+      vi: 'Key visual túi xách hàng hiệu kiểm định kết hợp phim chiến dịch dọc 28 giây phong cách 35mm Contact Sheet quay bằng Sony A7 III tại Montréal.'
     },
     narrative: {
       en: [
@@ -811,6 +908,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 12 - product photography at LXR and ai poster create/lxr_bag_editorial_1.jpeg',
+        width: 714,
+        height: 1280,
         caption: {
           en: 'Plate 01 · Louis Vuitton Multicolore Lunar New Year key visual.',
           fr: 'Planche 01 · Visuel clé Louis Vuitton Multicolore Nouvel An lunaire.',
@@ -819,6 +918,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 12 - product photography at LXR and ai poster create/lxr_bag_editorial_2.jpeg',
+        width: 714,
+        height: 1280,
         caption: {
           en: 'Plate 02 · Tradition Réinventée bilingual campaign poster.',
           fr: 'Planche 02 · Affiche de campagne bilingue Tradition Réinventée.',
@@ -854,6 +955,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Vertical Commercial Motion (9:16)',
       fr: 'Motion commercial vertical (9:16)',
       vi: 'Phim quảng cáo dọc (9:16)'
+    },
+    metaDescription: {
+      en: 'Four shipped 20-second vertical 9:16 commercial spots built from real dishes for synchronized Instagram Reels and 4K window displays in Québec.',
+      fr: 'Quatre spots commerciaux verticaux 20 s 9:16 créés à partir de plats réels pour diffusion synchronisée sur Instagram Reels et écrans vitrine 4K.',
+      vi: 'Bốn phim quảng cáo dọc 20 giây 9:16 sản xuất từ món ăn thật để phát đồng bộ trên Instagram Reels và màn hình TV 4K mặt tiền tại Québec.'
     },
     narrative: {
       en: [
@@ -898,6 +1004,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/ai-tvcs/tvc-first-last-frame-pipeline.webp',
+        width: 1200,
+        height: 711,
         caption: {
           en: 'Production workflow · Locked First-Frame to Last-Frame pipeline preserving real dish geometry.',
           fr: 'Flux de production · Pipeline image de début vers image de fin préservant le plat réel.',
@@ -960,6 +1068,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Hospitality Shoot & Art Direction',
       fr: 'Photographie restauration et campagnes',
       vi: 'Nhiếp ảnh nhà hàng và chiến dịch'
+    },
+    metaDescription: {
+      en: 'On-site restaurant photography, menu overhaul, and seasonal campaign key visuals produced across Shushu Group locations in Montréal.',
+      fr: 'Photographie sur place en restaurant, refonte de menu et visuels clés saisonniers produits pour les établissements du Groupe Shushu à Montréal.',
+      vi: 'Chụp ảnh món ăn trực tiếp tại nhà hàng, làm mới thư viện thực đơn và key visual chiến dịch mùa cho các chi nhánh Shushu Group tại Montréal.'
     },
     narrative: {
       en: [
@@ -1041,6 +1154,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 4 - food photography and ai poster create/2025 Nov 06 - SHUSHUTO Spring Menu Set0229.jpg',
+        width: 853,
+        height: 1280,
         caption: {
           en: 'Plate 01 · Shushu spring menu on-set strobe capture.',
           fr: 'Planche 01 · Prise de vue au flash sur place pour le menu de printemps.',
@@ -1049,6 +1164,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 4 - food photography and ai poster create/2025_Nov_06_-_SHUSHUTO_202607251117.jpeg',
+        width: 714,
+        height: 1280,
         caption: {
           en: 'Plate 02 · Spring campaign key visual.',
           fr: 'Planche 02 · Visuel clé de la campagne de printemps.',
@@ -1057,6 +1174,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 4 - food photography and ai poster create/2025 Nov 06 - SHUSHUTO Spring Menu Set0280.jpg',
+        width: 853,
+        height: 1280,
         caption: {
           en: 'Plate 03 · Cocktail and signature dish studio lighting setup.',
           fr: 'Planche 03 · Mise en lumière cocktail et plat signature.',
@@ -1065,6 +1184,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 10 - food photography and ai poster create/June_17_2023_-_SHUSHU_202607251244.jpeg',
+        width: 714,
+        height: 1280,
         caption: {
           en: 'Plate 04 · Editorial gastronomy poster.',
           fr: 'Planche 04 · Affiche éditoriale gastronomique.',
@@ -1090,6 +1211,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Seasonal Art Direction',
       fr: 'Direction artistique saisonnière',
       vi: 'Chỉ đạo nghệ thuật theo mùa'
+    },
+    metaDescription: {
+      en: 'Valentine, winter holiday, café patio, and fine-dining tasting menu visuals combining on-site restaurant photography with editorial color grading.',
+      fr: 'Visuels Saint-Valentin, Fêtes, terrasse café et menu dégustation alliant photographie en restaurant et étalonnage éditorial à Montréal.',
+      vi: 'Hình ảnh chiến dịch Valentine, mùa lễ, quán cà phê và thực đơn tasting kết hợp chụp món thật tại quán cùng chỉnh màu biên tập tại Montréal.'
     },
     narrative: {
       en: [
@@ -1162,6 +1288,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/AI Graphic Design and Photo Shoot/Project 3 - food photography and ai poster create/Fine_dining_advertisement_tastin…_4K_202607251056.jpeg',
+        width: 714,
+        height: 1280,
         caption: {
           en: 'Plate 01 · Fine-dining tasting menu 4K campaign poster.',
           fr: 'Planche 01 · Affiche 4K de menu dégustation gastronomique.',
@@ -1187,6 +1315,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Motion Menus & Short-Form Ads',
       fr: 'Menus animés et capsules sociales',
       vi: 'Thực đơn động và video ngắn'
+    },
+    metaDescription: {
+      en: '4K animated digital counter menu boards and 20 to 30-second vertical dish spotlight reels engineered for clear pricing and fast counter recall.',
+      fr: 'Tableaux menus numériques 4K animés et capsules verticales de 20 à 30 s conçus pour une lecture claire des prix au comptoir.',
+      vi: 'Bảng thực đơn số 4K chuyển động và video dọc 20 đến 30 giây tối ưu độ rõ giá bán cùng khả năng ghi nhớ món tại quầy.'
     },
     narrative: {
       en: [
@@ -1276,6 +1409,11 @@ export const V3_PROJECTS: V3Project[] = [
       fr: 'Animation pour écrans vitrine',
       vi: 'Video màn hình mặt tiền'
     },
+    metaDescription: {
+      en: 'High-contrast motion dish loops engineered for 55-inch street-facing window televisions in Montréal with daylight legibility and safe-zone typography.',
+      fr: 'Boucles vidéo culinaires à fort contraste conçues pour téléviseurs vitrine 55 po à Montréal avec lisibilité diurne et zones sûres.',
+      vi: 'Chuỗi vòng lặp món ăn tương phản cao thiết kế cho màn hình TV mặt tiền 55 inch tại Montréal, rõ nét dưới ánh sáng ban ngày.'
+    },
     narrative: {
       en: [
         'Street-facing 55-inch window televisions face harsh daylight glare and fast pedestrian sightlines. These continuous dish motion loops were engineered for high-contrast visibility from across the sidewalk.',
@@ -1363,6 +1501,11 @@ export const V3_PROJECTS: V3Project[] = [
       fr: 'Plateforme d’affichage TV commerce',
       vi: 'Nền tảng hiển thị TV cửa hàng'
     },
+    metaDescription: {
+      en: 'Dual-portal retail TV signage platform separating a zero-tech owner studio from agency admin, with live 4K preview, QR ROI tracking, and Android TV playback.',
+      fr: 'Plateforme d’affichage TV double portail séparant l’espace commerçant du panneau agence, avec aperçu 4K, suivi QR et lecteur Android TV.',
+      vi: 'Nền tảng quản trị TV cửa hàng hai cổng tách biệt giao diện chủ tiệm và quản trị, kèm xem trước 4K, theo dõi QR và ứng dụng Android TV.'
+    },
     narrative: {
       en: [
         'Small restaurant and retail owners struggled with USB sticks whenever updating vertical 90-degree storefront TVs. TYM Screen v2.0 replaces manual swaps with a dual-portal system separating a zero-tech /studio owner workspace from /admin agency controls.',
@@ -1384,12 +1527,12 @@ export const V3_PROJECTS: V3Project[] = [
     },
     role: {
       en: 'Product Direction, Dual-Portal UX Specs & Visual Acceptance QA (Non-Coder)',
-      fr: 'Direction produit, spécifications UX double portail et QA d’acceptation (non-codeur)',
+      fr: 'Direction produit, spécifications UX double portail et contrôle qualité d’acceptation (non-codeur)',
       vi: 'Định hướng sản phẩm, đặc tả UX hai cổng và kiểm duyệt nghiệm thu (Non-Coder)'
     },
     method: {
       en: 'AI-directed web & Android/Fire TV prototyping and acceptance QA via Google AI Studio, Google Gemini, and Google Antigravity (non-coder), enforcing 5% TV overscan safe zones, RBAC separation, and Québec Law 25 compliance.',
-      fr: 'Prototypage web et Android/Fire TV dirigé par IA avec QA d’acceptation via Google AI Studio, Google Gemini et Google Antigravity (non-codeur), zones sûres TV 5 %, séparation RBAC et conformité Loi 25.',
+      fr: 'Prototypage web et Android/Fire TV dirigé par IA avec contrôle qualité d’acceptation via Google AI Studio, Google Gemini et Google Antigravity (non-codeur), zones sûres TV 5 %, séparation RBAC et conformité Loi 25.',
       vi: 'Chỉ đạo dựng sản phẩm web và Android/Fire TV cùng kiểm duyệt QA qua Google AI Studio, Google Gemini và Google Antigravity (non-coder), đảm bảo vùng an toàn TV 5%, phân quyền RBAC và Luật 25 Québec.'
     },
     deliverables: {
@@ -1409,6 +1552,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/tym-screen-v2/tym-screen-v2-studio-obsidian.webp',
+        width: 1440,
+        height: 900,
         caption: {
           en: 'Plate 01 · Obsidian /studio owner workspace with live 4K vertical TV preview.',
           fr: 'Planche 01 · Espace commerçant /studio en mode Obsidian avec aperçu TV 4K en direct.',
@@ -1417,6 +1562,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/tym-screen-v2/tym-screen-v2-daylight-mode.webp',
+        width: 1440,
+        height: 900,
         caption: {
           en: 'Plate 02 · Daylight high-contrast theme designed for bright storefront counters.',
           fr: 'Planche 02 · Mode Jour à fort contraste conçu pour les comptoirs très éclairés.',
@@ -1425,6 +1572,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/tym-screen-v2/tym-screen-v2-playlists-ai-tvcs.webp',
+        width: 1440,
+        height: 900,
         caption: {
           en: 'Plate 03 · 9:16 playlist timeline managing live vertical dish TVCs.',
           fr: 'Planche 03 · Liste de lecture 9:16 pilotant les TVC verticaux en boutique.',
@@ -1433,6 +1582,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/tym-screen-v2/tym-screen-v2-promo-ai-qr.webp',
+        width: 1440,
+        height: 900,
         caption: {
           en: 'Plate 04 · Bilingual Gemini promo banner and trackable QR overlay composer.',
           fr: 'Planche 04 · Compositeur bilingue Gemini de bandeaux promo et codes QR traçables.',
@@ -1458,6 +1609,11 @@ export const V3_PROJECTS: V3Project[] = [
       en: 'Hospitality Print & Signage',
       fr: 'Imprimé restauration et signalétique',
       vi: 'In ấn nhà hàng và biển hiệu'
+    },
+    metaDescription: {
+      en: 'Bilingual dine-in menus, six-panel takeout tri-folds, and custom cut-vinyl storefront glass decals designed, preflighted, and installed across Montréal.',
+      fr: 'Menus bilingues en salle, dépliants 6 faces pour emporter et décalques vinyle découpés sur vitrine conçus et posés à Montréal.',
+      vi: 'Thực đơn song ngữ tại quán, menu mang về gấp 6 mặt và decal cắt kính mặt tiền được thiết kế, chế bản và lắp đặt thực tế tại Montréal.'
     },
     narrative: {
       en: [
@@ -1502,6 +1658,8 @@ export const V3_PROJECTS: V3Project[] = [
     plates: [
       {
         src: '/Media/quote-showcase/somii-menu-matngoai.webp',
+        width: 1024,
+        height: 764,
         caption: {
           en: 'Plate 01 · Somii Sushi Bar six-panel tri-fold takeout menu.',
           fr: 'Planche 01 · Menu dépliant 6 faces pour emporter Somii Sushi Bar.',
@@ -1510,6 +1668,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/quote-showcase/menu-tinh-demo.webp',
+        width: 1500,
+        height: 1000,
         caption: {
           en: 'Plate 02 · Dine-in and counter menu front cover layout.',
           fr: 'Planche 02 · Maquette recto de menu salle et comptoir.',
@@ -1518,6 +1678,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/quote-showcase/menu-tinh-trong.webp',
+        width: 1275,
+        height: 850,
         caption: {
           en: 'Plate 03 · Structured bilingual inside spread typography.',
           fr: 'Planche 03 · Mise en page intérieure bilingue structurée.',
@@ -1526,6 +1688,8 @@ export const V3_PROJECTS: V3Project[] = [
       },
       {
         src: '/Media/quote-showcase/decal-kinh-demo.jpg',
+        width: 1280,
+        height: 960,
         caption: {
           en: 'Plate 04 · Custom storefront glass vinyl decal installed on-site.',
           fr: 'Planche 04 · Pose sur place de décalques vinyle sur vitrine.',

@@ -1216,6 +1216,18 @@
   transform: scale(1.08);
 }
 
+@supports not selector(:has(*)) {
+  .before-after-container:focus-within {
+    outline: 2px solid var(--tym-gold);
+    outline-offset: 2px;
+  }
+
+  .before-after-container:focus-within .slider-handle {
+    box-shadow: 0 0 0 4px rgba(235, 176, 62, 0.48), 0 6px 18px rgba(0, 0, 0, 0.55);
+    transform: scale(1.08);
+  }
+}
+
 .slider-bottom-dock {
   position: absolute;
   left: 10px;
