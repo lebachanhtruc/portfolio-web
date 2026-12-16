@@ -107,25 +107,14 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = language;
-      const seoByLang: Record<Language, { title: string; desc: string }> = {
-        en: {
-          title: 'Ba Chanh Truc Le | Creative & AI Visual Lead — Montréal',
-          desc: 'Ba Chanh Truc Le — Creative & AI Visual Lead in Montréal: Luxury Fashion, AI Video (Flow/VEO), Brand Identity, CMYK Pre-Press & Growth Web Systems.'
-        },
-        fr: {
-          title: 'Ba Chanh Truc Le | Lead Créatif & Visuels IA — Montréal',
-          desc: 'Lead Créatif & Visuels IA à Montréal (ex-Lead Photo LXR). Direction artistique luxe, films IA, prépresse CMJN, identité de marque et systèmes web CRO.'
-        },
-        vi: {
-          title: 'Lê Bá Chánh Trực | Chỉ Đạo Hình Ảnh, In Ấn & AI',
-          desc: 'Chuyên gia Chỉ Đạo Hình Ảnh & AI tại Montréal (cựu Photo Lead LXR). Ảnh studio luxury, phim AI, chế bản in CMYK, nhận diện thương hiệu & web CRO.'
-        }
+      const descByLang: Record<Language, string> = {
+        en: 'Ba Chanh Truc Le, Creative and Visual Director in Montréal. Selected work across luxury photography, brand systems, commercial film, and print.',
+        fr: 'Ba Chanh Truc Le, directeur créatif et visuel à Montréal. Projets choisis en photographie luxe, identité de marque, film commercial et prépresse.',
+        vi: 'Lê Bá Chánh Trực, giám đốc sáng tạo và hình ảnh tại Montréal. Các dự án tiêu biểu về nhiếp ảnh cao cấp, nhận diện thương hiệu, phim quảng cáo và in ấn.'
       };
-      const meta = seoByLang[language];
-      document.title = meta.title;
       const descEl = document.querySelector('meta[name="description"]');
       if (descEl) {
-        descEl.setAttribute('content', meta.desc);
+        descEl.setAttribute('content', descByLang[language]);
       }
     }
   }, [language]);
