@@ -8,3 +8,7 @@ generate-media.js
 generate-media.cjs
 *.log
 *.local
+AGENTS.md
+DESIGN.md
+README.md
+.agents
