@@ -10,7 +10,7 @@
 
 ## 2. Honesty Matrix `v2.1` & Factual Integrity (`Zero Drift`)
 - **Zero Coding Inflation:** NEVER claim hand-coding proficiency (`HTML5`, `CSS3`, `React`, `TypeScript`, `Next.js`) as personal manual skills. Credit the true role: **Creative Direction, Spec Architecture & Visual/Acceptance QA** powered by **Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames, Figma, Adobe Creative Suite** *(never credit Cursor, Claude, ChatGPT, or Copilot)*.
-- **Adobe Order by True Mastery:** `Lightroom · Illustrator · InDesign → Photoshop · Premiere Pro → After Effects`.
+- **Adobe Order by True Mastery:** `Lightroom · Illustrator · InDesign → Premiere Pro · Photoshop → After Effects`.
 - **Dead Link & Stale Stat Ban:** NEVER re-introduce the removed dead `404` Loom URL (`loom.com/share/1e467bf8...`), legacy `#EBB03E` gold tokens, or outdated `119` review counts (`Pâtisserie Dzung` case study = `127+` / `128` live GBP reviews, `41` menu items).
 
 ## 3. Optical Darkroom & Swiss Print Visual System (`v3.1` · `[G002]`, `[G003]`, `[G010]`, `[G019]`)
