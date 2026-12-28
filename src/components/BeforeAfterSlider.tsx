@@ -11,6 +11,8 @@ interface BeforeAfterSliderProps {
   impactBadge?: string;
   beforeLabel?: string;
   afterLabel?: string;
+  initialPosition?: number;
+  minimalLabels?: boolean;
 }
 
 export default function BeforeAfterSlider({
@@ -21,14 +23,17 @@ export default function BeforeAfterSlider({
   priorityLoad = false,
   impactBadge,
   beforeLabel,
-  afterLabel
+  afterLabel,
+  initialPosition = 50,
+  minimalLabels = false
 }: BeforeAfterSliderProps) {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
-  const posRef = useRef(50);
+  const clampedInit = Math.max(0, Math.min(100, initialPosition));
+  const posRef = useRef(clampedInit);
   const activePointerIdRef = useRef<number | null>(null);
   const grabOffsetXRef = useRef(0);
-  const [sliderValue, setSliderValue] = useState(50);
+  const [sliderValue, setSliderValue] = useState(Math.round(clampedInit));
 
   const applyPercentage = (rawPct: number) => {
     const el = containerRef.current;
@@ -116,6 +121,7 @@ export default function BeforeAfterSlider({
     <div
       className={`before-after-container ${className}`}
       ref={containerRef}
+      style={{ '--slider-pos': `${clampedInit}%` } as React.CSSProperties}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={endDrag}
@@ -176,19 +182,21 @@ export default function BeforeAfterSlider({
         className="slider-a11y-range"
       />
 
-      <div className="slider-bottom-dock">
-        <div className="slider-labels-row">
-          <span className="slider-label edited-label">{resolvedAfter}</span>
-          <span className="slider-label original-label">{resolvedBefore}</span>
-        </div>
-
-        {impactBadge && (
-          <div className="slider-impact-badge" aria-label={impactBadge}>
-            <span className="slider-impact-dot" aria-hidden="true" />
-            <span>{impactBadge}</span>
+      {!minimalLabels && (
+        <div className="slider-bottom-dock">
+          <div className="slider-labels-row">
+            <span className="slider-label edited-label">{resolvedAfter}</span>
+            <span className="slider-label original-label">{resolvedBefore}</span>
           </div>
-        )}
-      </div>
+
+          {impactBadge && (
+            <div className="slider-impact-badge" aria-label={impactBadge}>
+              <span className="slider-impact-dot" aria-hidden="true" />
+              <span>{impactBadge}</span>
+            </div>
+          )}
+        </div>
+      )}
 
       {onExpand && (
         <button

@@ -1,4 +1,5 @@
 import type { V3Lang } from '../locales/v3Copy';
+import type { V3LightScrubSpec } from '../components/v3/TactileLightScrub';
 
 export type V3Category = 'Luxury' | 'Brand' | 'Culinary' | 'Print';
 
@@ -28,6 +29,7 @@ export interface V3Plate {
 export interface V3Video {
   src: string;
   poster: string;
+  vertical?: boolean;
   caption: LocalizedString;
 }
 
@@ -57,6 +59,8 @@ export interface V3Project {
   tokensUrl?: string;
   repoUrl?: string;
   sourceUrl?: string;
+  heroPlate?: V3Plate;
+  lightScrub?: V3LightScrubSpec;
   pairs: V3BeforeAfterPair[];
   plates: V3Plate[];
   videos: V3Video[];
@@ -84,135 +88,215 @@ export const V3_PROJECTS: V3Project[] = [
       vi: 'Thời trang cao cấp và phim'
     },
     metaDescription: {
-      en: 'Atelier du Nord independent outerwear study in Montréal: garment-anchored lookbook, 18-second vertical and widescreen films, and window print.',
-      fr: 'Étude mode manteaux Atelier du Nord à Montréal : lookbook ancré sur le vêtement réel, films 18 s vertical et grand écran, et affiche vitrine.',
-      vi: 'Nghiên cứu chiến dịch thời trang Atelier du Nord tại Montréal: bộ lookbook bám sát sản phẩm thật, hai phim 18 giây và poster in khổ lớn.'
+      en: 'Atelier du Nord outerwear campaign in Montréal: garment-anchored lookbook, 48-second five-act films, tactile light scrub, and 18×24 CMYK print.',
+      fr: 'Campagne manteaux Atelier du Nord à Montréal : lookbook ancré sur le vêtement réel, films 48 s, lumière interactive et affiche vitrine 18×24 CMJN.',
+      vi: 'Chiến dịch thời trang Atelier du Nord tại Montréal: lookbook khóa theo áo thật, phim 48 giây 5 hồi, tương tác ánh sáng và poster CMYK 18×24.'
     },
     narrative: {
       en: [
-        'Starting from eleven real home-captured photographs of an unbranded espresso shearling jacket on a plastic hanger, this study explores how a single physical garment can anchor a complete Montréal fall-winter campaign across lookbook stills, vertical and widescreen motion, and press-ready window print.',
-        'Six physical construction details were locked across every frame, including the tight-curl wool texture, 15 mm inset lapel top-stitching, matte four-hole horn button, bronze twill lining, and zero zippers. The result demonstrates commercial garment fidelity from raw mobile capture to omnichannel campaign delivery.'
+        'Working from ten home photographs of a personal espresso curly shearling jacket on a hanger (inner retail label withheld), I directed a Montréal fall-winter campaign across Old Montréal limestone daylight, indoor travertine light, 48-second five-act films, an interactive light study, and French-first storefront print.',
+        'Rather than chasing fast generative volume, the real craft work sat in filtering and consistency: holding six physical tailoring details and one portrait anchor steady across every angle, rejecting over 80% of off-model variations, and carrying accurate color all the way to press-ready CMYK plates.'
       ],
       fr: [
-        'À partir de onze photos réelles d’une veste courte en lainage espresso prise sur cintre à la maison, cette étude démontre comment un seul vêtement physique peut soutenir une campagne automne-hiver montréalaise complète en lookbook, vidéo double format et affiche vitrine.',
-        'Six détails de confection réels ont été verrouillés d’une image à l’autre : lainage bouclé espresso, surpiqûre 15 mm sur le revers, bouton corne mat à quatre trous, doublure sergé bronze et zéro fermeture éclair. L’ensemble valide une fidélité produit rigoureuse de la prise de vue brute jusqu’à la presse.'
+        'À partir de dix photos maison d’une veste courte en lainage bouclé espresso sur cintre (étiquette interne retirée), j’ai dirigé une campagne automne-hiver montréalaise réunissant lumière d’hiver du Vieux-Montréal, galerie sur travertin, films de 48 secondes en cinq actes, étude lumineuse interactive et affiche vitrine.',
+        'Loin de chercher le volume automatique, le travail a porté sur la cohérence : maintenir six détails tailleur réels et un portrait de référence fidèles sous chaque angle, écarter plus de 80 % des essais dérivants et tenir la couleur de l’écran jusqu’aux plaques CMJN d’imprimerie.'
       ],
       vi: [
-        'Bắt đầu từ 11 góc chụp điện thoại thực tế của một chiếc áo khoác lông cừu nâu espresso treo trên móc nhựa tại nhà, nghiên cứu này giải quyết bài toán triển khai chiến dịch thu đông hoàn chỉnh tại Montréal qua ảnh lookbook, phim dọc và ngang, cùng poster in khổ lớn.',
-        'Sáu chi tiết cấu trúc vật lý của áo thật được khóa chặt qua mọi khung hình gồm chất liệu lông cừu xoăn espresso, đường chỉ diễu 15 mm trên ve áo, nút sừng mờ 4 lỗ, lót satin chéo nâu đồng và tuyệt đối không có khóa kéo. Bộ tư liệu chứng minh khả năng giữ nguyên bản sản phẩm xuyên suốt đa kênh.'
+        'Từ 10 tấm ảnh chụp chiếc áo khoác lông cừu xoăn màu nâu espresso treo tại nhà (đã giấu nhãn hãng bên trong cổ), tôi chỉ đạo trọn bộ chiến dịch thu đông Montréal trải dài từ nắng đông trên đá vôi Old Montréal, phòng trưng bày ghế đá travertine, phim 48 giây 5 hồi, khung cuộn ánh sáng trên tà áo đến áp phích cửa tiệm.',
+        'Thay vì chạy theo số lượng ảnh sinh nhanh, phần việc cốt lõi nằm ở khâu gạn lọc và giữ chuẩn: khóa đúng 6 chi tiết may mặc thật cùng một gương mặt mẫu xuyên suốt mọi góc máy, loại bỏ hơn 80% bản thử lệch phom và giữ màu sắc đồng nhất từ màn hình ra tới bản in nhà in.'
       ]
     },
     clientType: {
-      en: 'Independent Spec Study (Non-Commissioned)',
-      fr: 'Étude spéculative indépendante (non commanditée)',
-      vi: 'Nghiên cứu mẫu độc lập (Không ủy quyền)'
+      en: 'Independent Concept Study (Non-Commissioned)',
+      fr: 'Étude de concept indépendante (non commanditée)',
+      vi: 'Nghiên cứu chiến dịch độc lập (Không ủy quyền)'
     },
     role: {
-      en: 'Creative Direction, Garment Fidelity QA, Motion & Prepress',
-      fr: 'Direction créative, contrôle qualité fidélité vêtement, mouvement et prépresse',
-      vi: 'Chỉ đạo sáng tạo, kiểm duyệt sản phẩm, dựng phim và chế bản in'
+      en: 'Creative Direction, Garment Fidelity Governance, Film & CMYK Prepress',
+      fr: 'Direction créative, gouvernance fidélité vêtement, film et prépresse CMJN',
+      vi: 'Chỉ đạo sáng tạo, kiểm định cấu trúc trang phục, dựng phim và chế bản CMYK'
     },
     method: {
-      en: 'Real home iPhone garment anchors, AI-directed lookbook & 18s dual-ratio films (Google Gemini, Google AI Studio, Midjourney, Google Flow / VEO), Adobe Photoshop finishing, and native Adobe Illustrator CMYK press-ready PDF (0.125" bleed, 300 DPI, 200% TAC).',
-      fr: 'Ancrages vêtement réel iPhone, lookbook et films 18 s double format dirigés par IA (Google Gemini, Google AI Studio, Midjourney, Google Flow / VEO), finition Photoshop et PDF CMJN natif sous Adobe Illustrator (fond perdu 0,125 po, 300 PPP, TAC 200 %).',
-      vi: 'Khóa 6 mỏ neo vật lý từ ảnh iPhone chụp áo thật, chỉ đạo lookbook và 2 phim 18 giây bằng AI (Google Gemini, Google AI Studio, Midjourney, Google Flow / VEO), hoàn thiện Photoshop và xuất PDF CMYK trực tiếp từ Adobe Illustrator (bleed 0.125 inch, 300 DPI, TAC 200%).'
+      en: 'Real iPhone garment & macro anchors (10 angles, inner retail label withheld), visual direction across Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames, and Figma, finished in Adobe Creative Suite (Lightroom, Illustrator, and Photoshop; native DeviceCMYK PDF/X-4 with 0.250" bleed, 300 PPI, ≤ 200% TAC, 100% K small type).',
+      fr: 'Ancrages vêtement réel et macro sur iPhone (10 angles, étiquette interne retirée), direction visuelle via Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames et Figma, finition sous Adobe Creative Suite (Lightroom, Illustrator et Photoshop ; PDF/X-4 DeviceCMYK natif avec fond perdu 0,250 po, 300 PPP, TAC ≤ 200 %, noir pur 100 % K).',
+      vi: 'Khóa mỏ neo vật lý từ 10 góc ảnh iPhone chụp áo thật (giấu nhãn cổ bên trong), chỉ đạo hình ảnh qua Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames và Figma, hoàn thiện bằng Adobe Creative Suite (Lightroom, Illustrator và Photoshop; xuất PDF/X-4 DeviceCMYK gốc tràn lề 0.250 inch, 300 PPI, TAC ≤ 200%, chữ nhỏ 100% K).'
     },
     deliverables: {
-      en: 'Before/After proof, 4:5 lookbook series, 18s films (9:16 & 16:9, Rec.709, -14 LUFS), 5-format omnichannel spec board, W3C design tokens JSON, 18"×24" CMYK print PDF',
-      fr: 'Comparatif Avant/Après, série lookbook 4:5, films 18 s (9:16 et 16:9, Rec.709, -14 LUFS), planche 5 formats, jetons W3C JSON, affiche 18 × 24 po PDF CMJN',
-      vi: 'Đối chiếu Trước/Sau, bộ lookbook 4:5, 2 phim 18s (9:16 và 16:9, Rec.709, -14 LUFS), bảng 5 định dạng đa kênh, W3C design tokens JSON, poster in 18×24 inch CMYK PDF'
+      en: 'Editorial Hero, Before/After garment proof, 48-frame WebP light scrub, 5-plate lookbook, 48s 5-act Flow & pre-vis hybrid films (16:9 & 9:16, Rec.709, -14.0 LUFS J-cut), 5 French OQLF formats, In-Situ vitrine & monograph boards, W3C tokens JSON, 18" × 24" 300 PPI CMYK print PDF',
+      fr: 'Visuel principal, comparatif Avant/Après, séquence WebP 48 images, lookbook 5 planches, films hybrides Flow et prévisualisation 48 s en 5 actes (16:9 et 9:16, Rec.709, -14,0 LUFS coupe en J), 5 formats OQLF, planches in situ vitrine et monographie, jetons W3C JSON, affiche 18 × 24 po 300 PPP PDF/X-4 CMJN',
+      vi: 'Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, bộ lookbook 5 tấm, cặp phim lai Flow & pre-vis 48s 5 hồi (16:9 và 9:16, Rec.709, -14.0 LUFS chuyển âm J-cut), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, W3C tokens JSON, poster 18×24 inch 300 PPI CMYK PDF/X-4'
     },
     swatches: [
-      { hex: '#1C1714', label: 'Espresso Shearling' },
-      { hex: '#7C5D43', label: 'Bronze Twill' },
-      { hex: '#EAE5DD', label: 'Ivory Stone' },
-      { hex: '#111110', label: 'Matte Obsidian' }
+      { hex: '#F2EFE9', label: 'Pierre Calcaire' },
+      { hex: '#3B2E25', label: 'Lainage Espresso' },
+      { hex: '#8C6B4F', label: 'Sergé Bronze' },
+      { hex: '#161514', label: 'Obsidienne' }
     ],
     liveUrl: '/Media/atelier-du-nord/AtelierDuNord_WindowPoster_18x24_PrintReady_CMYK.pdf',
     liveUrlKind: 'cmykPdf',
     tokensUrl: '/Media/atelier-du-nord/atelier_du_nord_tokens.json',
+    heroPlate: {
+      src: '/Media/atelier-du-nord/after_limestone_hero_v2_4x5.webp',
+      width: 1080,
+      height: 1350,
+      caption: {
+        en: 'Old Montréal winter limestone hero — six physical tailoring details locked from real garment references (Δ Hue -0.2°).',
+        fr: 'Visuel principal sur pierre calcaire du Vieux-Montréal — six repères tailleur verrouillés d’après le vêtement réel (Δ teinte -0,2°).',
+        vi: 'Khung hình chủ đạo trên đá vôi Old Montréal — khóa chuẩn 6 chi tiết may mặc từ áo thật (lệch sắc độ -0.2°).'
+      }
+    },
+    lightScrub: {
+      frameDir: '/Media/atelier-du-nord/light-scrub-v2',
+      frameCount: 48,
+      posterSrc: '/Media/atelier-du-nord/light_scrub_poster_v2_4x5.webp',
+      width: 600,
+      height: 750,
+      eyebrow: {
+        en: 'Interactive Material Study · 48-Frame Sequence',
+        fr: 'Étude matière interactive · Séquence de 48 images',
+        vi: 'Nghiên cứu chất liệu · 48 khung'
+      },
+      title: {
+        en: 'Raking Winter Light Across Espresso Shearling & 45° Bronze Twill',
+        fr: 'Lumière rasante sur lainage bouclé espresso et sergé bronze 45°',
+        vi: 'Ánh nắng đông lướt qua lông cừu espresso và lót satin chéo 45°'
+      },
+      hint: {
+        en: 'Scroll gently, drag across the lapel, or use the slider to inspect stitch tension and weave.',
+        fr: 'Faites défiler, glissez sur le revers ou utilisez le curseur pour inspecter la surpiqûre et le tissage.',
+        vi: 'Cuộn trang, kéo ngang trên tà áo hoặc trượt thanh bên dưới để soi độ nổi chỉ diễu và thớ vải.'
+      },
+      staticToggleOn: {
+        en: 'Pause to Still',
+        fr: 'Passer en image fixe',
+        vi: 'Xem ảnh tĩnh'
+      },
+      staticToggleOff: {
+        en: 'Enable Light Scrub',
+        fr: 'Activer le balayage',
+        vi: 'Bật xoay ánh sáng'
+      },
+      sliderLabel: {
+        en: 'Optical Camera & Light Position',
+        fr: 'Position optique et lumière',
+        vi: 'Góc lướt máy quay & ánh sáng'
+      },
+      phases: [
+        {
+          en: '01 / 03 · Matte 4-hole tortoiseshell horn button',
+          fr: '01 / 03 · Bouton en corne mate à quatre trous',
+          vi: '01 / 03 · Nút sừng mờ 4 lỗ'
+        },
+        {
+          en: '02 / 03 · 15 mm lapel top-stitching & 45° bronze twill',
+          fr: '02 / 03 · Surpiqûre 15 mm et sergé bronze à 45°',
+          vi: '02 / 03 · Đường chỉ diễu 15 mm và lót satin chéo 45°'
+        },
+        {
+          en: '03 / 03 · Dense curly espresso shearling macro weave',
+          fr: '03 / 03 · Macro du lainage bouclé espresso dense',
+          vi: '03 / 03 · Cận cảnh kết cấu lông cừu xoăn espresso dày'
+        }
+      ],
+      caption: {
+        en: 'Interactive Raking-Light Study · 48 WebP frames unpacked from a 1080p Google Flow macro glide (2.71 MB / 2.58 MiB total, static fallback under reduced motion).',
+        fr: 'Étude interactive en lumière rasante · 48 images WebP extraites d’un travelling macro 1080p sous Google Flow (2,71 Mo / 2,58 Mio au total, mode fixe automatique si mouvement réduit).',
+        vi: 'Khung tương tác xoay ánh sáng trên tà áo · 48 khung WebP giải nén từ cú máy macro 1080p trên Google Flow (tổng 2.71 MB / 2.58 MiB, tự lùi về ảnh tĩnh khi bật giảm chuyển động).'
+      }
+    },
     pairs: [
       {
-        original: '/Media/atelier-du-nord/before_raw_home_4x5.webp',
-        edited: '/Media/atelier-du-nord/after_studio_hero_4x5.webp',
-        beforeLabel: { en: 'Raw Home Capture', fr: 'Photo maison brute', vi: 'Ảnh chụp gốc tại nhà' },
-        afterLabel: { en: 'Studio Lookbook', fr: 'Lookbook studio', vi: 'Ảnh Lookbook studio' },
+        original: '/Media/atelier-du-nord/before_raw_home_v2_4x5.webp',
+        edited: '/Media/atelier-du-nord/after_limestone_hero_v2_4x5.webp',
+        beforeLabel: { en: 'Raw Home Capture', fr: 'Photo maison brute', vi: 'Ảnh gốc tại nhà' },
+        afterLabel: { en: 'Old Montréal Hero', fr: 'Éditorial Vieux-Montréal', vi: 'Hero đá vôi Montréal' },
         caption: {
-          en: 'Direct garment comparison: home hanger photo vs. identity-locked studio lookbook hero.',
-          fr: 'Comparaison directe du vêtement : photo sur cintre à la maison contre visuel lookbook studio.',
-          vi: 'Đối chiếu trực tiếp sản phẩm: ảnh chụp trên móc tại nhà so với ảnh lookbook studio.'
+          en: 'Direct garment anchor comparison: raw home hanger photo vs. winter limestone daylight hero (6/6 construction details locked, Δ Hue -0.2°).',
+          fr: 'Comparaison directe du vêtement : photo sur cintre à la maison contre visuel lumière d’hiver dans le Vieux-Montréal (6/6 repères verrouillés, Δ teinte -0,2°).',
+          vi: 'Đối chiếu trực tiếp sản phẩm thật: ảnh chụp móc nhựa tại nhà và ảnh hero nắng đông trên đá vôi Old Montréal (khớp 6/6 mỏ neo, lệch sắc độ -0.2°).'
         }
       }
     ],
     plates: [
       {
-        src: '/Media/atelier-du-nord/lookbook_02_montreal_twilight_4x5.webp',
-        width: 864,
-        height: 1080,
+        src: '/Media/atelier-du-nord/lookbook_02_chiaroscuro_gallery_v2_4x5.webp',
+        width: 1080,
+        height: 1350,
         caption: {
-          en: 'Plate 01 · Old Montréal twilight editorial frame (4:5).',
-          fr: 'Planche 01 · Cadre éditorial crépuscule dans le Vieux-Montréal (4:5).',
-          vi: 'Khung hình 01 · Lookbook ánh sáng chạng vạng tại Old Montréal (4:5).'
+          en: 'Plate 01 · Sculpted chiaroscuro interior gallery on honed travertine bench (2.86:1 hair-to-concrete separation).',
+          fr: 'Planche 01 · Clair-obscur sculpté en galerie intérieure sur banc de travertin adouci (détachement net sur béton minéral).',
+          vi: 'Khung hình 01 · Ánh sáng Chiaroscuro tạo khối trong phòng trưng bày ghế đá travertine (độ tách tóc/tường bê tông 2.86:1).'
         }
       },
       {
-        src: '/Media/atelier-du-nord/lookbook_03_studio_silhouette_4x5.webp',
-        width: 864,
-        height: 1080,
+        src: '/Media/atelier-du-nord/lookbook_03_rear_limestone_v2_4x5.webp',
+        width: 1080,
+        height: 1350,
         caption: {
-          en: 'Plate 02 · Three-quarter back silhouette and collar drape study.',
-          fr: 'Planche 02 · Silhouette trois-quarts dos et tombé du col.',
-          vi: 'Khung hình 02 · Dáng lưng ba phần tư và độ rủ cổ áo.'
+          en: 'Plate 02 · Three-quarter rear study at an Old Montréal bronze archway: seamless one-piece shearling back panel and wide folded collar.',
+          fr: 'Planche 02 · Étude trois-quarts dos devant un portail en bronze du Vieux-Montréal : panneau dorsal sans couture centrale et large col rabattu.',
+          vi: 'Khung hình 02 · Góc ba phần tư sau lưng trước vòm cửa đồng Old Montréal: thân lưng liền một mảnh lông cừu không đường may dọc và cổ vuông gập rộng.'
         }
       },
       {
-        src: '/Media/atelier-du-nord/lookbook_04_macro_callout_4x5.webp',
-        width: 1024,
-        height: 1280,
+        src: '/Media/atelier-du-nord/lookbook_04_overhead_flatlay_v2_4x5.webp',
+        width: 1080,
+        height: 1350,
         caption: {
-          en: 'Plate 03 · Macro construction callout: lapel stitch, matte horn button, and bronze twill.',
-          fr: 'Planche 03 · Détails macro : surpiqûre revers, bouton corne mat et doublure bronze.',
-          vi: 'Khung hình 03 · Cận cảnh cấu trúc: chỉ diễu ve áo, nút sừng mờ và lót nâu đồng.'
+          en: 'Plate 03 · 90-degree overhead flat-lay on honed Montréal limestone slab with true tabletop gravity.',
+          fr: 'Planche 03 · Nature morte à plat à 90° sur dalle de pierre calcaire de Montréal avec gravité réelle.',
+          vi: 'Khung hình 03 · Tĩnh vật chụp vuông góc 90° trên phiến đá vôi Montréal theo đúng trọng lực mặt bàn.'
         }
       },
       {
-        src: '/Media/atelier-du-nord/board_01_multiformat_5x_system.webp',
+        src: '/Media/atelier-du-nord/lookbook_05_macro_craft_v2_4x5.webp',
+        width: 1080,
+        height: 1350,
+        caption: {
+          en: 'Plate 04 · Pure optical macro: curly espresso shearling, 15 mm lapel top-stitching, matte four-hole horn button, and 45° bronze satin twill.',
+          fr: 'Planche 04 · Macro optique pure : lainage bouclé espresso, surpiqûre revers 15 mm, bouton corne quatre trous et sergé bronze 45°.',
+          vi: 'Khung hình 04 · Cận cảnh quang học thuần túy: lông cừu xoăn espresso, chỉ diễu ve áo 15 mm, nút sừng mờ 4 lỗ và lót satin chéo 45°.'
+        }
+      },
+      {
+        src: '/Media/atelier-du-nord/board_01_insitu_vitrine_montreal_v2.webp',
         width: 1920,
         height: 1200,
         caption: {
-          en: 'Plate 04 · Five-format omnichannel production system with safe zones and print bleed.',
-          fr: 'Planche 04 · Système de production omnicanal en cinq formats avec zones sûres et fond perdu.',
-          vi: 'Khung hình 04 · Hệ thống 5 định dạng sản xuất đa kênh kèm vùng an toàn và bleed in ấn.'
+          en: 'Plate 05 · In-situ street vitrine installation on Rue Saint-Jacques featuring the 18"×24" French-first window poster.',
+          fr: 'Planche 05 · Mise en situation en vitrine rue Saint-Jacques présentant l’affiche commerciale 18 × 24 po conforme à l’OQLF.',
+          vi: 'Khung hình 05 · Phối cảnh thực địa tủ kính mặt tiền phố Saint-Jacques trưng bày áp phích thương mại 18×24 inch chuẩn Pháp ngữ Québec.'
         }
       },
       {
-        src: '/Media/atelier-du-nord/board_02_workflow_4step_pipeline.webp',
+        src: '/Media/atelier-du-nord/board_02_insitu_monograph_spread_v2.webp',
         width: 1920,
         height: 1200,
         caption: {
-          en: 'Plate 05 · Four-step garment-anchored production pipeline.',
-          fr: 'Planche 05 · Processus de production en quatre étapes ancré sur le produit réel.',
-          vi: 'Khung hình 05 · Quy trình sản xuất 4 bước khóa chặt theo sản phẩm thực tế.'
+          en: 'Plate 06 · Printed campaign monograph spread on honed limestone: five-format omnichannel system and 48-second five-act film contact sheet.',
+          fr: 'Planche 06 · Cahier monographique imprimé sur pierre calcaire : système omnicanal en cinq formats et planche contact du film de 48 secondes.',
+          vi: 'Khung hình 06 · Ấn phẩm monograph mở phẳng trên bàn đá vôi: hệ thống 5 định dạng đa kênh và bảng contact sheet phim 48 giây 5 hồi.'
         }
       }
     ],
     videos: [
       {
-        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-18s-9x16.mp4',
-        poster: '/Media/atelier-du-nord/atelier-du-nord-9x16-poster.jpg',
+        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-48s-16x9.mp4',
+        poster: '/Media/atelier-du-nord/atelier-du-nord-48s-16x9-poster.jpg',
         caption: {
-          en: 'Film 01 · 18-second vertical campaign cut (9:16, Rec.709, -14 LUFS).',
-          fr: 'Film 01 · Montage vertical de campagne 18 s (9:16, Rec.709, -14 LUFS).',
-          vi: 'Phim 01 · Bản dựng chiến dịch dọc 18 giây (9:16, Rec.709, -14 LUFS).'
+          en: 'Film 01 · 48-second five-act widescreen hybrid pre-vis & live Google Flow macro cut (16:9, Rec.709, broadcast-safe titles, -14.0 LUFS acoustic J-cut).',
+          fr: 'Film 01 · Montage grand écran hybride Flow et prévisualisation de 48 s en cinq actes (16:9, Rec.709, titrage sécurisé, -14,0 LUFS coupe sonore en J).',
+          vi: 'Phim 01 · Bản dựng màn ảnh rộng 48 giây 5 hồi kết hợp cú máy thật Google Flow macro và pre-vis (16:9, Rec.709, chữ an toàn phát sóng, chuyển âm J-cut -14.0 LUFS).'
         }
       },
       {
-        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-18s-16x9.mp4',
-        poster: '/Media/atelier-du-nord/atelier-du-nord-16x9-poster.jpg',
+        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-48s-9x16.mp4',
+        poster: '/Media/atelier-du-nord/atelier-du-nord-48s-9x16-poster.jpg',
+        vertical: true,
         caption: {
-          en: 'Film 02 · 18-second widescreen hero film (16:9, Rec.709, -14 LUFS).',
-          fr: 'Film 02 · Film d’ouverture grand écran 18 s (16:9, Rec.709, -14 LUFS).',
-          vi: 'Phim 02 · Bản dựng khung hình ngang 18 giây (16:9, Rec.709, -14 LUFS).'
+          en: 'Film 02 · 48-second vertical Reels & storefront hybrid pre-vis cut (9:16, 8.6 Mbps bitrate, Reels safe-zone titles, Rec.709, -14.0 LUFS).',
+          fr: 'Film 02 · Montage vertical Reels et vitrine hybride de 48 s (9:16, encodage haute densité 8,6 Mbit/s, titrage zone sûre, Rec.709, -14,0 LUFS).',
+          vi: 'Phim 02 · Bản dựng dọc 48 giây cho Reels và màn hình cửa tiệm (9:16, tốc độ bit 8,6 Mbps, chữ nằm gọn vùng an toàn Reels, Rec.709, -14.0 LUFS).'
         }
       }
     ]

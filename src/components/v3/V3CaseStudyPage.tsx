@@ -4,6 +4,7 @@ import { getNextV3Project, type V3Project } from '../../data/v3Projects';
 import { V3_COPY } from '../../locales/v3Copy';
 import { encodeMediaPath } from '../../utils/media';
 import BeforeAfterSlider from '../BeforeAfterSlider';
+import { TactileLightScrub } from './TactileLightScrub';
 
 export interface V3CaseStudyPageProps {
   project: V3Project;
@@ -68,75 +69,78 @@ export function V3CaseStudyPage({
       <div className="v3-case-grid">
         {/* Left Sticky Sidebar (36% — Zero Nested Scroll Trap, Deliverable Links Above Fold) */}
         <aside className="v3-case-sidebar">
-          <a href={backHref} className="v3-case-back" onClick={handleBackClick}>
-            <span aria-hidden="true">←</span>
-            <span>{backLabel}</span>
-          </a>
+          <div className="v3-case-header">
+            <a href={backHref} className="v3-case-back" onClick={handleBackClick}>
+              <span aria-hidden="true">←</span>
+              <span>{backLabel}</span>
+            </a>
 
-          <h1 className="v3-case-title">{project.title[language]}</h1>
+            <h1 className="v3-case-title">{project.title[language]}</h1>
 
-          <div className="v3-case-narrative">
-            {project.narrative[language].map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
+            {hasExternalLinks && (
+              <div className="v3-case-links">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v3-text-link"
+                  >
+                    {liveLinkLabel}
+                  </a>
+                )}
+                {project.figmaUrl && (
+                  <a
+                    href={project.figmaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v3-text-link"
+                  >
+                    {copy.caseStudy.links.figmaSystem}
+                  </a>
+                )}
+                {project.tokensUrl && (
+                  <a
+                    href={project.tokensUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v3-text-link"
+                  >
+                    {copy.caseStudy.links.tokensJson}
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v3-text-link"
+                  >
+                    {copy.caseStudy.links.sourceCode}
+                  </a>
+                )}
+                {project.sourceUrl && (
+                  <a
+                    href={project.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v3-text-link"
+                  >
+                    {copy.caseStudy.links.beforeReference}
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
-          {hasExternalLinks && (
-            <div className="v3-case-links">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v3-text-link"
-                >
-                  {liveLinkLabel}
-                </a>
-              )}
-              {project.figmaUrl && (
-                <a
-                  href={project.figmaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v3-text-link"
-                >
-                  {copy.caseStudy.links.figmaSystem}
-                </a>
-              )}
-              {project.tokensUrl && (
-                <a
-                  href={project.tokensUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v3-text-link"
-                >
-                  {copy.caseStudy.links.tokensJson}
-                </a>
-              )}
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v3-text-link"
-                >
-                  {copy.caseStudy.links.sourceCode}
-                </a>
-              )}
-              {project.sourceUrl && (
-                <a
-                  href={project.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v3-text-link"
-                >
-                  {copy.caseStudy.links.beforeReference}
-                </a>
-              )}
+          <div className="v3-case-details">
+            <div className="v3-case-narrative">
+              {project.narrative[language].map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
             </div>
-          )}
 
-          <dl className="v3-case-meta">
+            <dl className="v3-case-meta">
             <dt>{copy.caseStudy.metaLabels.clientType}</dt>
             <dd>{project.clientType[language]}</dd>
 
@@ -171,12 +175,33 @@ export function V3CaseStudyPage({
                   </span>
                 </li>
               ))}
-            </ul>
-          )}
+              </ul>
+            )}
+          </div>
         </aside>
 
         {/* Right Scrollable Plate Stack (64%) */}
         <div className="v3-case-plates">
+          {project.heroPlate && (
+            <figure className="v3-plate v3-case-hero-plate">
+              <div className="v3-plate-frame">
+                <img
+                  src={encodeMediaPath(project.heroPlate.src)}
+                  alt={project.heroPlate.caption[language]}
+                  width={project.heroPlate.width}
+                  height={project.heroPlate.height}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="v3-plate-img"
+                />
+              </div>
+              <figcaption className="v3-plate-caption">
+                {project.heroPlate.caption[language]}
+              </figcaption>
+            </figure>
+          )}
+
           {project.pairs.map((pair, idx) => (
             <figure key={`${pair.original}-${idx}`} className="v3-plate">
               <div className="v3-plate-slider-wrap">
@@ -185,12 +210,18 @@ export function V3CaseStudyPage({
                   edited={pair.edited}
                   beforeLabel={pair.beforeLabel?.[language] ?? copy.caseStudy.slider.before}
                   afterLabel={pair.afterLabel?.[language] ?? copy.caseStudy.slider.after}
-                  priorityLoad={idx === 0}
+                  priorityLoad={!project.heroPlate && idx === 0}
+                  initialPosition={65}
+                  minimalLabels={Boolean(project.heroPlate)}
                 />
               </div>
               <figcaption className="v3-plate-caption">{pair.caption[language]}</figcaption>
             </figure>
           ))}
+
+          {project.lightScrub && (
+            <TactileLightScrub spec={project.lightScrub} language={language} />
+          )}
 
           {project.plates.map((plate, idx) => (
             <figure key={`${plate.src}-${idx}`} className="v3-plate">
@@ -211,14 +242,24 @@ export function V3CaseStudyPage({
 
           {project.videos.map((video, idx) => (
             <figure key={`${video.src}-${idx}`} className="v3-plate">
-              <div className="v3-plate-frame">
+              <div
+                className={
+                  video.vertical
+                    ? 'v3-plate-frame v3-plate-frame--vertical'
+                    : 'v3-plate-frame'
+                }
+              >
                 <video
                   src={encodeMediaPath(video.src)}
                   poster={encodeMediaPath(video.poster)}
                   controls
                   playsInline
                   preload="metadata"
-                  className="v3-plate-video"
+                  className={
+                    video.vertical
+                      ? 'v3-plate-video v3-plate-video--vertical'
+                      : 'v3-plate-video'
+                  }
                 />
               </div>
               <figcaption className="v3-plate-caption">{video.caption[language]}</figcaption>

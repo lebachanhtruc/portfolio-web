@@ -427,7 +427,7 @@
       "retouch": "Comparaison Avant / Après",
       "expand": "Agrandir",
       "ariaLabel": "Curseur de comparaison avant et après",
-      "impactFashion360": "Étude Conceptuelle Non Commanditée · 1 Manteau Photographié Maison → Lookbook IA Verrouillé, Films 18s (9:16 + 16:9), 5 Formats & Affiche 18\"×24\" CMJN .AI/PDF",
+      "impactFashion360": "Étude de concept indépendante · 10 photos vêtement maison → Lookbook à identité verrouillée, films 48 s en 5 actes, séquence lumineuse 48 images, 5 formats OQLF & affiche 18\"×24\" 300 PPP CMJN (fond perdu 0,250 po)",
       "impactDmgRebrand": "Étude de Concept Non Commanditée · Logotype Evolution M6 · Rapport CMJN 10 Pages (Fond Perdu 0,125\", ≥302 PPP) · Jetons Figma en direct",
       "impactAiTvcs": "4 TVC 20s 9:16 IA Bilingues Livrés · First-Frame → Last-Frame Verrouillés (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · En Direct sur TYM Screen",
       "impactCulinary": "Refonte Visuelle Menu → +12 % Commandes Digitales a/a (~2,3 M$/an d'opérations)",
@@ -445,10 +445,10 @@
     },
     "caseBriefs": {
       "AtelierDuNordFashion360": {
-        "challenge": "Transformer 1 veste courte en lainage espresso photographiée sur cintre à la maison (11 angles iPhone réels) en campagne Montréal Quiet-Luxury FW26 sans fermeture éclair inventée ni déformation des revers.",
-        "workflow": "Étude Conceptuelle Non Commanditée : 6 ancrages physiques verrouillés (lainage bouclé espresso, surpiqûre 15 mm sur revers cranté, bouton corne 4 trous, doublure sergé bronze, zéro glissière) → identité mannequin verrouillée (Google Gemini / AI Studio / Midjourney / Photoshop) → films 18s First→Last Frame (9:16 + 16:9, Rec.709, -14 LUFS + kit prompts Google Flow/VEO) → prépresse CMJN natif sous Adobe Illustrator.",
-        "deliverables": "Comparateur Avant/Après brut→éditorial, Lookbook 4:5 (studio, Vieux-Montréal, silhouette, macro annotée), films 18s (9:16 & 16:9), planche omnicanale 5 formats, tokens W3C JSON & affiche 18\"×24\" 300 DPI CMJN .AI/PDF (fond perdu 0,125\", TAC 200 %).",
-        "outcome": "Démontre la fidélité produit commerciale de bout en bout, la déclinaison multi-formats et la rigueur prépresse québécoise vérifiée en impression, vidéo et web."
+        "challenge": "Transformer 1 veste courte en lainage espresso photographiée sur cintre à la maison (10 angles réels, étiquette interne retirée) en campagne montréalaise Automne-Hiver 26 sans glissière ni couture inventée.",
+        "workflow": "Étude de concept indépendante (non commanditée) : 6 ancrages physiques verrouillés (lainage bouclé espresso, dos d’une seule pièce sans couture centrale, surpiqûre 15 mm, bouton en corne à 4 trous, doublure sergé bronze 45°, zéro glissière) → direction visuelle via Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames et Figma → finition sous Adobe Creative Suite (Lightroom, Illustrator et Photoshop).",
+        "deliverables": "Visuel principal, comparatif Avant/Après, séquence WebP 48 images, Lookbook 5 planches, films hybrides Flow et prévisualisation 48 s en 5 actes (9:16 & 16:9, Rec.709, -14,0 LUFS), 5 formats OQLF, planches in situ vitrine et monographie, jetons W3C JSON & affiche 18\"×24\" 300 PPP CMJN .AI/PDF (fond perdu 0,250 po, TAC ≤ 200 %).",
+        "outcome": "Démontre la fidélité produit commerciale de bout en bout, la déclinaison OQLF multi-formats et la rigueur prépresse québécoise vérifiée en impression, vidéo et web."
       },
       "CaseStudyLXRStudio": {
         "challenge": "Maintenir un éclairage éditorial, un grain de cuir fidèle et une colorimétrie exacte à 150–200 SKUs luxe/semaine sur plusieurs studios.",
@@ -550,15 +550,15 @@
       "Cinematic Motion": "Mouvement Cinématographique"
     },
     "fashion360Showcase": {
-      "studyBadge": "Étude Conceptuelle Non Commanditée",
-      "subtitle": "Étude Conceptuelle Non Commanditée : démonstration de fidélité produit commerciale à partir de 11 photos iPhone réelles d'une veste courte en lainage espresso (étiquette interne retirée) → Lookbook IA à identité verrouillée, films 18s double format (9:16 + 16:9 · Rec.709 · -14 LUFS) + kit prompts Google Flow/VEO, 5 formats omnicanaux et prépresse Illustrator 18\"×24\" CMJN.",
+      "studyBadge": "Étude de concept indépendante",
+      "subtitle": "Étude de concept indépendante (non commanditée) : démonstration de fidélité produit commerciale à partir de 10 photos iPhone réelles d'une veste courte en lainage espresso (étiquette interne retirée) → Lookbook à identité verrouillée, films 48 s en 5 actes (9:16 + 16:9 · Rec.709 · -14,0 LUFS) + séquence lumineuse WebP 48 images, 5 formats OQLF, planches in situ et prépresse Illustrator 18\"×24\" 300 PPP CMJN (fond perdu 0,250 po).",
       "tags": [
-        "Étude Conceptuelle Non Commanditée",
-        "Vrai SKU Maison → Fidélité 1:1",
-        "Identité Mannequin Verrouillée (4× 4:5)",
-        "Films 18s (9:16 & 16:9 · -14 LUFS · Kit Flow)",
-        "5 Formats Production (Zones Sûres + Fond Perdu)",
-        "Natif 18\"×24\" 300 DPI CMJN .AI + PDF"
+        "Étude de concept indépendante · Non commanditée",
+        "Vrai vêtement maison → 6/6 repères tailleur",
+        "Identité mannequin verrouillée (5 planches)",
+        "Films 48 s en 5 actes (9:16 & 16:9 · -14,0 LUFS)",
+        "Séquence WebP 48 images en lumière rasante",
+        "Natif 18\"×24\" 300 PPP CMJN .AI + PDF (0,250 po)"
       ],
       "pdfCta": "Télécharger le PDF Imprimé 18\"×24\" CMJN ↗",
       "tokensCta": "Inspecter les Tokens W3C JSON ↗",
@@ -682,13 +682,14 @@
         "menu-tinh-demo": "Maquette Menu Extérieur",
         "menu-tinh-trong": "Maquette Menu Intérieur",
         "decal-kinh-demo": "Pose de Décalque sur Vitrine",
-        "lookbook_02_montreal_twilight_4x5": "02 · Lookbook Vieux-Montréal",
-        "lookbook_03_studio_silhouette_4x5": "03 · Silhouette 3/4 Dos & Col",
-        "lookbook_04_macro_callout_4x5": "04 · Anatomie Matières & Détails",
-        "atelier-du-nord-campaign-18s-9x16": "05 · Film Reels / TikTok 18s (9:16)",
-        "atelier-du-nord-campaign-18s-16x9": "06 · Film Héros Web 18s (16:9)",
-        "board_01_multiformat_5x_system": "07 · Planche 5 Formats Omnicanaux",
-        "board_02_workflow_4step_pipeline": "08 · Processus Produit Réel (4 Étapes)",
+        "lookbook_02_chiaroscuro_gallery_v2_4x5": "02 · Clair-obscur en Galerie Travertin",
+        "lookbook_03_rear_limestone_v2_4x5": "03 · Étude Tailleur 3/4 Dos Rue Saint-Jacques",
+        "lookbook_04_overhead_flatlay_v2_4x5": "04 · Nature Morte à Plat 90° sur Pierre Calcaire",
+        "lookbook_05_macro_craft_v2_4x5": "05 · Macro Lainage & Sergé Bronze 45°",
+        "atelier-du-nord-campaign-48s-16x9": "06 · Film de Campagne Grand Écran 48 s (16:9)",
+        "atelier-du-nord-campaign-48s-9x16": "07 · Film Vertical Reels 48 s (9:16)",
+        "board_01_insitu_vitrine_montreal_v2": "08 · Vitrine In Situ Rue Saint-Jacques",
+        "board_02_insitu_monograph_spread_v2": "09 · Monographie Imprimée & Planche Contact 48 s",
         "lxr_bag_editorial_1": "LV Multicolore — Visuel Nouvel An Lunaire",
         "lxr_bag_editorial_2": "LV Multicolore — Affiche Tradition Réinventée",
         "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Menu Printemps — Prise de Vue Studio",
@@ -738,7 +739,7 @@
     "collapseCulinary": "Afficher la sélection principale −",
     "projectPrefix": "PROJET",
     "oneLiners": {
-      "AtelierDuNordFashion360": "1 veste photographiée maison → lookbook à identité verrouillée, films 18s (9:16 + 16:9), 5 formats & affiche 18\"×24\" CMJN.",
+      "AtelierDuNordFashion360": "10 photos vêtement maison → lookbook verrouillé, films 48 s en 5 actes, lumière interactive, 5 formats OQLF & affiche 18\"×24\" 300 PPP CMJN.",
       "DMGAerospaceRebrand2026": "Identité aérospatiale Evolution M6, rapport bilingue CMJN 10 pages (fond perdu 0,125\", ≥302 PPP) & jetons Figma.",
       "CaseStudyLXRStudio": "150–200 SKUs luxe authentifiés/sem. au siège de Montréal — promu Photography Lead Amérique du Nord en 14 mois.",
       "CaseStudyLXRLuxury": "Packshots studio élevés en visuels de campagne + film vertical 35mm 28s (LXR · ROLL 05).",
@@ -816,7 +817,7 @@
       }
     },
     "expandLabels": {
-      "AtelierDuNordFashion360": "+ Voir 2 films (18 s) & 2 planches specs",
+      "AtelierDuNordFashion360": "+ Voir 2 films (48 s) & 2 planches in situ",
       "DMGAerospaceRebrand2026": "+ Voir 2 planches imprimés & Figma",
       "CaseStudyLXRStudio": "+ Voir 4 autres photos studio",
       "WebsiteDesignPatisserieDzung": "+ Voir 4 vues web & réseaux sociaux",

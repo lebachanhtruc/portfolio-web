@@ -14,13 +14,13 @@
     "path": "/work/atelier-du-nord",
     "slug": "atelier-du-nord",
     "title": "Atelier du Nord | Truc Le",
-    "description": "Atelier du Nord independent outerwear study in Montréal: garment-anchored lookbook, 18-second vertical and widescreen films, and window print.",
+    "description": "Atelier du Nord outerwear campaign in Montréal: garment-anchored lookbook, 48-second five-act films, tactile light scrub, and 18×24 CMYK print.",
     "h1": "Atelier du Nord",
-    "summary": "Independent Montréal outerwear campaign study anchored on a real espresso shearling jacket across lookbook photography, dual-ratio films, and window print.",
+    "summary": "Independent Montréal outerwear campaign anchored on a real espresso curly shearling jacket across lookbook stills, 48-second five-act films, interactive light scrub, and 18×24 CMYK storefront print.",
     "ogImage": "https://www.lebachanhtruc.ca/Media/v3/preview-01-atelier.webp",
-    "ogWidth": 1440,
-    "ogHeight": 900,
-    "preloadImage": "/Media/atelier-du-nord/after_studio_hero_4x5.webp"
+    "ogWidth": 1600,
+    "ogHeight": 1000,
+    "preloadImage": "/Media/atelier-du-nord/after_limestone_hero_v2_4x5.webp"
   },
   {
     "path": "/work/lxr-studio",

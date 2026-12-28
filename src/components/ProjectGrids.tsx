@@ -133,8 +133,8 @@ const getPosterPath = (videoPath: string): string | undefined => {
   if (filename.startsWith('House Grill Vermicelli Chicken')) return '/Media/posters/House Grill Vermicelli Chicken 720p.jpg';
   if (filename.startsWith('Pho_Soupe_720p')) return '/Media/posters/Pho_Soupe_720p.jpg';
   if (filename.startsWith('lxr-mothers-day-contact-sheet')) return '/Media/posters/lxr-mothers-day-contact-sheet.jpg';
-  if (filename.startsWith('atelier-du-nord-campaign-18s-9x16')) return '/Media/atelier-du-nord/atelier-du-nord-9x16-poster.jpg';
-  if (filename.startsWith('atelier-du-nord-campaign-18s-16x9')) return '/Media/atelier-du-nord/atelier-du-nord-16x9-poster.jpg';
+  if (filename.startsWith('atelier-du-nord-campaign-48s-9x16')) return '/Media/atelier-du-nord/atelier-du-nord-48s-9x16-poster.jpg';
+  if (filename.startsWith('atelier-du-nord-campaign-48s-16x9')) return '/Media/atelier-du-nord/atelier-du-nord-48s-16x9-poster.jpg';
   if (filename.startsWith('IMG_4950')) return '/Media/posters/IMG_4950_web.jpg';
   if (filename.startsWith('IMG_4955')) return '/Media/posters/IMG_4955_web.jpg';
   if (filename.startsWith('tvc-lau-thai-tom-yum')) return '/Media/posters/tvc-lau-thai-tom-yum.jpg';

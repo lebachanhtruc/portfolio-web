@@ -214,7 +214,7 @@ export default function HeroSection({
               onClick={() => handleTileClick('AtelierDuNordFashion360', 'Featured')}
             >
               <img
-                src="/Media/atelier-du-nord/after_studio_hero_4x5.webp"
+                src="/Media/atelier-du-nord/after_limestone_hero_v2_4x5.webp"
                 alt={heroExtra.mosaic1Alt || 'Atelier du Nord FW26 luxury outerwear studio lookbook'}
                 width={800}
                 height={1000}
