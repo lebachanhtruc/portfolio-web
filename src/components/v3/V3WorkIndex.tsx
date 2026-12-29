@@ -78,8 +78,8 @@ export function V3WorkIndex({ onSelectProject, onOpenArchive }: V3WorkIndexProps
                     key={project.slug}
                     src={project.previewSrc}
                     alt=""
-                    width={1440}
-                    height={900}
+                    width={1600}
+                    height={1000}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                     className={`v3-preview-layer${idx === activeIndex ? ' is-active' : ''}`}

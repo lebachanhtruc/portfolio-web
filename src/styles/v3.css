@@ -176,7 +176,7 @@ html[data-v3-theme='light'] {
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0.25rem 0;
   background: transparent;
   border: none;
@@ -324,6 +324,8 @@ html[data-v3-theme='light'] {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   padding: 0.25rem 0;
   background: transparent;
@@ -1156,6 +1158,10 @@ html.v3-motion-ready .v3-work-list.is-revealed .v3-work-row::after {
   position: sticky;
   top: var(--v3-header-h);
   align-self: start;
+  max-height: calc(100svh - var(--v3-header-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding: 1.5rem var(--v3-gutter) 2rem;
   display: flex;
   flex-direction: column;
@@ -1356,6 +1362,138 @@ html[data-v3-theme='dark'] .v3-case-swatch-dot {
   height: 100%;
   max-height: none;
   object-fit: cover;
+}
+
+/* Minimal bespoke monochrome film player (replaces native browser chrome) */
+.v3-film-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #0b0b0a;
+}
+
+.v3-film-player .v3-plate-video {
+  cursor: pointer;
+}
+
+.v3-film-idle-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 242, 238, 0.45);
+  background-color: rgba(17, 17, 16, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #f4f2ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--v3-dur-fast) var(--v3-ease),
+    border-color var(--v3-dur-fast) var(--v3-ease),
+    transform var(--v3-dur-fast) var(--v3-ease);
+}
+
+.v3-film-idle-play:hover,
+.v3-film-idle-play:focus-visible {
+  background-color: rgba(17, 17, 16, 0.92);
+  border-color: rgba(244, 242, 238, 0.85);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.v3-film-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.5rem 0.5rem 0.35rem;
+  background: linear-gradient(to top, rgba(17, 17, 16, 0.82) 0%, rgba(17, 17, 16, 0) 100%);
+  color: #f4f2ee;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--v3-ease);
+}
+
+.v3-film-player.show-controls .v3-film-bar,
+.v3-film-player:hover .v3-film-bar,
+.v3-film-player:focus-within .v3-film-bar,
+.v3-film-player.has-started:not(.is-playing) .v3-film-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.v3-film-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #f4f2ee;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.v3-film-btn:hover,
+.v3-film-btn:focus-visible {
+  color: #ffffff;
+}
+
+.v3-film-range {
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v3-film-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(244, 242, 238, 0.36);
+  border-radius: 1px;
+}
+
+.v3-film-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f4f2ee;
+  margin-top: -4px;
+}
+
+.v3-film-range::-moz-range-track {
+  height: 2px;
+  background: rgba(244, 242, 238, 0.36);
+  border-radius: 1px;
+}
+
+.v3-film-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background: #f4f2ee;
+}
+
+.v3-film-time {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 242, 238, 0.85);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .v3-plate-caption {
@@ -2159,6 +2297,11 @@ html.v3-motion-ready .v3-reveal-up.is-revealed {
     display: contents;
   }
 
+  .v3-case-sidebar {
+    max-height: none;
+    overflow: visible;
+  }
+
   .v3-case-header {
     order: 1;
     width: 100%;
@@ -2577,6 +2720,7 @@ html.v3-motion-ready .v3-reveal-up.is-revealed {
       inset: auto !important;
       height: auto !important;
       max-height: none !important;
+      overflow: visible !important;
     }
   }
 

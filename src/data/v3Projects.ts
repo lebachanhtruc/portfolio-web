@@ -76,7 +76,7 @@ export const V3_PROJECTS: V3Project[] = [
     featuredOrder: 1,
     category: 'Luxury',
     year: '2026',
-    previewSrc: '/Media/v3/preview-01-atelier.webp',
+    previewSrc: '/Media/atelier-du-nord/board_01_insitu_vitrine_montreal_v2.webp',
     title: {
       en: 'Atelier du Nord',
       fr: 'Atelier du Nord',
@@ -122,9 +122,9 @@ export const V3_PROJECTS: V3Project[] = [
       vi: 'Khóa mỏ neo vật lý từ 10 góc ảnh iPhone chụp áo thật (giấu nhãn cổ bên trong), chỉ đạo hình ảnh qua Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames và Figma, hoàn thiện bằng Adobe Creative Suite (Lightroom, Illustrator và Photoshop; xuất PDF/X-4 DeviceCMYK gốc tràn lề 0.250 inch, 300 PPI, TAC ≤ 200%, chữ nhỏ 100% K).'
     },
     deliverables: {
-      en: 'Editorial Hero, Before/After garment proof, 48-frame WebP light scrub, 5-plate lookbook, 48s 5-act 100% live-motion Google Flow films (16:9 & 9:16, 4K→1080p, 24fps, Rec.709, -14.0 LUFS J-cut), 5 French OQLF formats, In-Situ vitrine & monograph boards, W3C tokens JSON, 18" × 24" 300 PPI CMYK print PDF',
-      fr: 'Visuel principal, comparatif Avant/Après, séquence WebP 48 images, lookbook 5 planches, films 48 s en 5 actes 100 % animés sous Google Flow (16:9 et 9:16, 4K→1080p, 24 ips, Rec.709, -14,0 LUFS coupe en J), 5 formats OQLF, planches in situ vitrine et monographie, jetons W3C JSON, affiche 18 × 24 po 300 PPP PDF/X-4 CMJN',
-      vi: 'Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, bộ lookbook 5 tấm, cặp phim 48s 5 hồi chuyển động thật trên Google Flow (16:9 và 9:16, 4K→1080p, 24fps, Rec.709, -14.0 LUFS chuyển âm J-cut), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, W3C tokens JSON, poster 18×24 inch 300 PPI CMYK PDF/X-4'
+      en: 'Editorial Hero, Before/After garment proof, 48-frame WebP light scrub, 5-plate lookbook, five-act motion films directed in Google Flow (16:9 & 9:16, 48s, 24fps, 5.74 / 8.63 Mbps, Rec.709, -14.0 LUFS), 5 French OQLF formats, In-Situ vitrine & monograph boards, Color & Type Spec, 18" × 24" 300 PPI CMYK print PDF',
+      fr: 'Visuel principal, comparatif Avant/Après, séquence WebP 48 images, lookbook 5 planches, films en cinq actes animés sous Google Flow (16:9 et 9:16, 48 s, 24 ips, 5,74 / 8,63 Mbit/s, Rec.709, -14,0 LUFS), 5 formats OQLF, planches in situ vitrine et monographie, spécifications couleur & typo, affiche 18 × 24 po 300 PPP PDF/X-4 CMJN',
+      vi: 'Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, bộ lookbook 5 tấm, cặp phim 48s 5 hồi chuyển động thật trên Google Flow (16:9 và 9:16, 24fps, 5.74 / 8.63 Mbps, Rec.709, -14.0 LUFS), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, bảng màu & chữ chuẩn, poster 18×24 inch 300 PPI CMYK PDF/X-4'
     },
     swatches: [
       { hex: '#F2EFE9', label: 'Pierre Calcaire' },
@@ -140,9 +140,9 @@ export const V3_PROJECTS: V3Project[] = [
       width: 1080,
       height: 1350,
       caption: {
-        en: 'Old Montréal winter limestone hero — six physical tailoring details locked from real garment references (Δ Hue -0.2°).',
-        fr: 'Visuel principal sur pierre calcaire du Vieux-Montréal — six repères tailleur verrouillés d’après le vêtement réel (Δ teinte -0,2°).',
-        vi: 'Khung hình chủ đạo trên đá vôi Old Montréal — khóa chuẩn 6 chi tiết may mặc từ áo thật (lệch sắc độ -0.2°).'
+        en: 'Old Montréal winter limestone hero — six physical tailoring details locked from real garment references.',
+        fr: 'Visuel principal sur pierre calcaire du Vieux-Montréal — six repères tailleur verrouillés d’après le vêtement réel.',
+        vi: 'Khung hình chủ đạo trên đá vôi Old Montréal — khóa chuẩn 6 chi tiết may mặc từ áo thật.'
       }
     },
     lightScrub: {
@@ -199,9 +199,9 @@ export const V3_PROJECTS: V3Project[] = [
         }
       ],
       caption: {
-        en: 'Interactive Raking-Light Study · 48 WebP frames unpacked from a 1080p Google Flow macro glide (2.71 MB / 2.58 MiB total, static fallback under reduced motion).',
-        fr: 'Étude interactive en lumière rasante · 48 images WebP extraites d’un travelling macro 1080p sous Google Flow (2,71 Mo / 2,58 Mio au total, mode fixe automatique si mouvement réduit).',
-        vi: 'Khung tương tác xoay ánh sáng trên tà áo · 48 khung WebP giải nén từ cú máy macro 1080p trên Google Flow (tổng 2.71 MB / 2.58 MiB, tự lùi về ảnh tĩnh khi bật giảm chuyển động).'
+        en: 'Interactive Raking-Light Study · 48 WebP frames drawn from a macro Google Flow glide, with automatic static fallback under reduced motion.',
+        fr: 'Étude interactive en lumière rasante · 48 images WebP issues d’un travelling macro sous Google Flow, avec repli fixe automatique si mouvement réduit.',
+        vi: 'Khung tương tác xoay ánh sáng trên tà áo · 48 khung WebP trích xuất từ cú máy macro trên Google Flow, tự lùi về ảnh tĩnh khi bật giảm chuyển động.'
       }
     },
     pairs: [
@@ -211,9 +211,9 @@ export const V3_PROJECTS: V3Project[] = [
         beforeLabel: { en: 'Raw Home Capture', fr: 'Photo maison brute', vi: 'Ảnh gốc tại nhà' },
         afterLabel: { en: 'Old Montréal Hero', fr: 'Éditorial Vieux-Montréal', vi: 'Hero đá vôi Montréal' },
         caption: {
-          en: 'Direct garment anchor comparison: raw home hanger photo vs. winter limestone daylight hero (6/6 construction details locked, Δ Hue -0.2°).',
-          fr: 'Comparaison directe du vêtement : photo sur cintre à la maison contre visuel lumière d’hiver dans le Vieux-Montréal (6/6 repères verrouillés, Δ teinte -0,2°).',
-          vi: 'Đối chiếu trực tiếp sản phẩm thật: ảnh chụp móc nhựa tại nhà và ảnh hero nắng đông trên đá vôi Old Montréal (khớp 6/6 mỏ neo, lệch sắc độ -0.2°).'
+          en: 'Direct garment anchor comparison: raw home hanger photo vs. winter limestone daylight hero (six construction details preserved).',
+          fr: 'Comparaison directe du vêtement : photo sur cintre à la maison contre visuel lumière d’hiver dans le Vieux-Montréal (six repères tailleur préservés).',
+          vi: 'Đối chiếu trực tiếp sản phẩm thật: ảnh chụp móc nhựa tại nhà và ảnh hero nắng đông trên đá vôi Old Montréal (giữ nguyên 6 mỏ neo may mặc).'
         }
       }
     ],
@@ -223,9 +223,9 @@ export const V3_PROJECTS: V3Project[] = [
         width: 1080,
         height: 1350,
         caption: {
-          en: 'Plate 01 · Sculpted chiaroscuro interior gallery on honed travertine bench (2.86:1 hair-to-concrete separation).',
-          fr: 'Planche 01 · Clair-obscur sculpté en galerie intérieure sur banc de travertin adouci (détachement net sur béton minéral).',
-          vi: 'Khung hình 01 · Ánh sáng Chiaroscuro tạo khối trong phòng trưng bày ghế đá travertine (độ tách tóc/tường bê tông 2.86:1).'
+          en: 'Plate 01 · Sculpted chiaroscuro interior gallery on a honed travertine bench.',
+          fr: 'Planche 01 · Clair-obscur sculpté en galerie intérieure sur banc de travertin adouci.',
+          vi: 'Khung hình 01 · Ánh sáng chiaroscuro tạo khối trong phòng trưng bày ghế đá travertine.'
         }
       },
       {
@@ -284,9 +284,9 @@ export const V3_PROJECTS: V3Project[] = [
         src: '/Media/atelier-du-nord/atelier-du-nord-campaign-48s-16x9.mp4',
         poster: '/Media/atelier-du-nord/atelier-du-nord-48s-16x9-poster.jpg',
         caption: {
-          en: 'Film 01 · 48-second five-act widescreen film built from 100% live-motion Google Flow shots (16:9, 4K→1080p Lanczos, native 24fps, 5.74 Mbps web stream, Rec.709, -14.0 LUFS acoustic J-cut).',
-          fr: 'Film 01 · Film grand écran 48 s en cinq actes composé intégralement de plans animés Google Flow (16:9, 4K→1080p Lanczos, 24 ips natif, flux web 5,74 Mbit/s, Rec.709, -14,0 LUFS coupe sonore en J).',
-          vi: 'Phim 01 · Bản dựng màn ảnh rộng 48 giây 5 hồi dựng trọn vẹn từ các cảnh quay chuyển động thật trên Google Flow (16:9, xuất 4K hạ chuẩn 1080p Lanczos, 24fps gốc, luồng web 5.74 Mbps, Rec.709, chuyển âm J-cut -14.0 LUFS).'
+          en: 'Film 01 · Five-act widescreen campaign film directed in Google Flow (48s · 16:9 · 24fps · 5.74 Mbps · Rec.709 · -14.0 LUFS).',
+          fr: 'Film 01 · Film grand écran en cinq actes dirigé sous Google Flow (48 s · 16:9 · 24 ips · 5,74 Mbit/s · Rec.709 · -14,0 LUFS).',
+          vi: 'Phim 01 · Bản dựng màn ảnh rộng 5 hồi chỉ đạo trên Google Flow (48s · 16:9 · 24fps · 5.74 Mbps · Rec.709 · -14.0 LUFS).'
         }
       },
       {
@@ -294,9 +294,9 @@ export const V3_PROJECTS: V3Project[] = [
         poster: '/Media/atelier-du-nord/atelier-du-nord-48s-9x16-poster.jpg',
         vertical: true,
         caption: {
-          en: 'Film 02 · 48-second vertical Reels & storefront film built from 100% live-motion Google Flow shots (9:16, 4K→1080p Lanczos, native 24fps, 8.63 Mbps, Reels safe-zone titles, Rec.709, -14.0 LUFS).',
-          fr: 'Film 02 · Film vertical Reels et vitrine 48 s composé intégralement de plans animés Google Flow (9:16, 4K→1080p Lanczos, 24 ips natif, 8,63 Mbit/s, titrage zone sûre, Rec.709, -14,0 LUFS).',
-          vi: 'Phim 02 · Bản dựng dọc 48 giây cho Reels và màn hình cửa tiệm từ các cảnh quay chuyển động thật trên Google Flow (9:16, xuất 4K hạ chuẩn 1080p Lanczos, 24fps gốc, 8.63 Mbps, chữ vùng an toàn Reels, Rec.709, -14.0 LUFS).'
+          en: 'Film 02 · Five-act vertical Reels & storefront film directed in Google Flow (48s · 9:16 · 24fps · 8.63 Mbps · Rec.709 · -14.0 LUFS).',
+          fr: 'Film 02 · Film vertical Reels et vitrine en cinq actes dirigé sous Google Flow (48 s · 9:16 · 24 ips · 8,63 Mbit/s · Rec.709 · -14,0 LUFS).',
+          vi: 'Phim 02 · Bản dựng dọc 5 hồi cho Reels và cửa tiệm chỉ đạo trên Google Flow (48s · 9:16 · 24fps · 8.63 Mbps · Rec.709 · -14.0 LUFS).'
         }
       }
     ]

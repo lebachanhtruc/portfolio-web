@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
-  useOpticalShutterGate,
   usePrefersReducedMotion,
   useTypographicApertureSplit
 } from '../../hooks/useMotionEngine';
@@ -32,23 +31,11 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
   const leftWordRef = useRef<HTMLSpanElement>(null);
   const rightWordRef = useRef<HTMLSpanElement>(null);
 
-  // Beat 3: Medium-Format Optical Shutter Aperture Gate refs
-  const cinemaSectionRef = useRef<HTMLElement>(null);
+  // Beat 3: Full-Bleed 16:9 Cinema Stage refs (clean edge-to-edge, zero pillarbox/reticles)
   const shutterStageRef = useRef<HTMLDivElement>(null);
-  const mediaWrapRef = useRef<HTMLDivElement>(null);
-  const leftBladeRef = useRef<HTMLDivElement>(null);
-  const rightBladeRef = useRef<HTMLDivElement>(null);
-  const marksRef = useRef<HTMLDivElement>(null);
   const cinemaVideoRef = useRef<HTMLVideoElement>(null);
 
   useTypographicApertureSplit(heroRef, leftWordRef, rightWordRef);
-  useOpticalShutterGate(
-    cinemaSectionRef,
-    leftBladeRef,
-    rightBladeRef,
-    mediaWrapRef,
-    marksRef
-  );
 
   // Defer below-the-fold cinema video fetch until window load completes
   useEffect(() => {
@@ -190,11 +177,11 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
         </div>
       </section>
 
-      {/* Beat 3: Medium-Format Optical Shutter Aperture Gate (Post-Load Lazy Video) */}
-      <section ref={cinemaSectionRef} className="v3-cinema-section">
+      {/* Beat 3: Clean Full-Bleed 16:9 Cinema Stage (Post-Load Lazy Video) */}
+      <section className="v3-cinema-section">
         <div className="v3-container">
           <div ref={shutterStageRef} className="v3-shutter-stage">
-            <div ref={mediaWrapRef} className="v3-shutter-media-wrap">
+            <div className="v3-shutter-media-wrap">
               <button
                 type="button"
                 className="v3-cinema-trigger"
@@ -227,24 +214,6 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
                   />
                 )}
               </button>
-            </div>
-
-            <div
-              ref={leftBladeRef}
-              className="v3-shutter-blade v3-shutter-blade-left"
-              aria-hidden="true"
-            />
-            <div
-              ref={rightBladeRef}
-              className="v3-shutter-blade v3-shutter-blade-right"
-              aria-hidden="true"
-            />
-
-            <div ref={marksRef} className="v3-crop-marks" aria-hidden="true">
-              <span className="v3-crop-mark v3-crop-mark-tl" />
-              <span className="v3-crop-mark v3-crop-mark-tr" />
-              <span className="v3-crop-mark v3-crop-mark-bl" />
-              <span className="v3-crop-mark v3-crop-mark-br" />
             </div>
           </div>
 

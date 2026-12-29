@@ -848,148 +848,17 @@ export function useOpticalShutterGate(
 }
 
 /**
- * Beat 4 — 3D Gallery Stand Perspective Rise for the Selected Work preview frame.
- * Rises from a tactile print-proof tabletop angle (rotateX 9deg, translateY 28px, scale 0.94)
- * into a crisp upright gallery presentation (0deg, 0px, 1.0) as the stage enters viewport center.
- * Resets transform to `none` once upright so Retina subpixel sharpness stays pristine.
+ * Beat 4 — Flat Gallery Preview Stage for Selected Work.
+ * Keeps preview frames completely flat (`transform: none`) across all scroll positions
+ * so Retina edges stay razor-sharp and never collide with the caption row beneath.
  */
 export function useGalleryStandRise(stageRef: RefObject<HTMLElement | null>): void {
-  const prefersReducedMotion = usePrefersReducedMotion();
-
   useEffect(() => {
     const stageEl = stageRef.current;
     if (!stageEl || typeof window === 'undefined') return;
-
-    const resetTransform = () => {
-      stageEl.style.transform = '';
-      stageEl.style.willChange = 'auto';
-    };
-
-    if (prefersReducedMotion) {
-      resetTransform();
-      return;
-    }
-
-    let stageTop = 0;
-    let viewportHeight = window.innerHeight || 1;
-    let curP = 1;
-    let targetP = 1;
-    let rafId: number | null = null;
-    let lastTs = 0;
-    let resizeTimer: number | null = null;
-
-    const applyProgress = (p: number) => {
-      if (p >= 0.9997) {
-        stageEl.style.transform = 'none';
-        return;
-      }
-      const rotX = (1 - p) * 9;
-      const ty = (1 - p) * 28;
-      const scale = 0.94 + p * 0.06;
-      stageEl.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(3)}deg) translate3d(0, ${ty.toFixed(2)}px, 0) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
-    };
-
-    const computeTargetP = (): number => {
-      const startScroll = stageTop - viewportHeight * 0.98;
-      const endScroll = stageTop - viewportHeight * 0.38;
-      const span = Math.max(1, endScroll - startScroll);
-      return clamp((window.scrollY - startScroll) / span, 0, 1);
-    };
-
-    const tick = (now: number) => {
-      const dt = lastTs > 0 ? Math.min((now - lastTs) / 1000, 0.05) : 1 / 60;
-      lastTs = now;
-
-      const delta = targetP - curP;
-      if (Math.abs(delta) < 0.0003) {
-        curP = targetP;
-        applyProgress(curP);
-        stageEl.style.willChange = 'auto';
-        rafId = null;
-        lastTs = 0;
-        return;
-      }
-
-      const alpha = 1 - Math.exp(-14 * dt);
-      curP += delta * alpha;
-      applyProgress(curP);
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const scheduleTick = () => {
-      targetP = computeTargetP();
-      if (Math.abs(targetP - curP) < 0.0003) {
-        return;
-      }
-      if (rafId === null) {
-        stageEl.style.willChange = 'transform';
-        lastTs = 0;
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-
-    const measureGeometry = (snapImmediate: boolean) => {
-      // Temporarily read un-tilted layout anchor relative to viewport without breaking layout
-      const prevTransform = stageEl.style.transform;
-      stageEl.style.transform = 'none';
-      const rect = stageEl.getBoundingClientRect();
-      stageTop = rect.top + window.scrollY;
-      viewportHeight = Math.max(1, window.innerHeight);
-      stageEl.style.transform = prevTransform;
-
-      targetP = computeTargetP();
-      if (snapImmediate) {
-        curP = targetP;
-        applyProgress(curP);
-        stageEl.style.willChange = 'auto';
-      } else {
-        scheduleTick();
-      }
-    };
-
-    const handleResize = () => {
-      if (resizeTimer !== null) {
-        window.clearTimeout(resizeTimer);
-      }
-      resizeTimer = window.setTimeout(() => {
-        resizeTimer = null;
-        measureGeometry(false);
-      }, 140);
-    };
-
-    const handleLoad = () => {
-      measureGeometry(false);
-    };
-
-    let cancelled = false;
-    measureGeometry(true);
-
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      void document.fonts.ready.then(() => {
-        if (!cancelled) {
-          measureGeometry(false);
-        }
-      });
-    }
-
-    window.addEventListener('scroll', scheduleTick, { passive: true });
-    window.addEventListener('resize', handleResize, { passive: true });
-    window.addEventListener('load', handleLoad);
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener('scroll', scheduleTick);
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('load', handleLoad);
-      if (resizeTimer !== null) {
-        window.clearTimeout(resizeTimer);
-      }
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-      resetTransform();
-    };
-  }, [prefersReducedMotion, stageRef]);
+    stageEl.style.transform = 'none';
+    stageEl.style.willChange = 'auto';
+  }, [stageRef]);
 }
 
 /**

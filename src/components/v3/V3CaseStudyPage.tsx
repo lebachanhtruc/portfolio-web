@@ -5,6 +5,7 @@ import { V3_COPY } from '../../locales/v3Copy';
 import { encodeMediaPath } from '../../utils/media';
 import BeforeAfterSlider from '../BeforeAfterSlider';
 import { TactileLightScrub } from './TactileLightScrub';
+import { V3FilmPlayer } from './V3FilmPlayer';
 
 export interface V3CaseStudyPageProps {
   project: V3Project;
@@ -249,17 +250,12 @@ export function V3CaseStudyPage({
                     : 'v3-plate-frame'
                 }
               >
-                <video
+                <V3FilmPlayer
                   src={encodeMediaPath(video.src)}
                   poster={encodeMediaPath(video.poster)}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className={
-                    video.vertical
-                      ? 'v3-plate-video v3-plate-video--vertical'
-                      : 'v3-plate-video'
-                  }
+                  vertical={video.vertical}
+                  label={video.caption[language]}
+                  language={language}
                 />
               </div>
               <figcaption className="v3-plate-caption">{video.caption[language]}</figcaption>

@@ -148,7 +148,6 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       disciplineLine: 'Brand systems, luxury studio photography, commercial film, and print.',
       watchReel: 'Watch Showreel ↗',
       disciplines: [
-        'Visual & Brand Design',
         'Luxury & Culinary Studio',
         'Editorial & Print Prepress',
         'Commercial Film & Web'
@@ -198,7 +197,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
         bilingualPdf: '10-Page Bilingual PDF ↗',
         liveSite: 'Visit Live Site ↗',
         figmaSystem: 'Open Figma System ↗',
-        tokensJson: 'Design Tokens JSON ↗',
+        tokensJson: 'Color & Type Spec ↗',
         sourceCode: 'GitHub Repository ↗',
         beforeReference: 'Original Website (Before) ↗'
       },
@@ -297,7 +296,6 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       disciplineLine: 'Identité de marque, studio luxe, film commercial et prépresse.',
       watchReel: 'Voir la bande démo ↗',
       disciplines: [
-        'Design visuel et de marque',
         'Studio luxe et culinaire',
         'Édition et prépresse',
         'Film commercial et web'
@@ -347,7 +345,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
         bilingualPdf: 'Rapport PDF bilingue 10 pages ↗',
         liveSite: 'Visiter le site en direct ↗',
         figmaSystem: 'Ouvrir le système Figma ↗',
-        tokensJson: 'Jetons de design JSON ↗',
+        tokensJson: 'Spécifications couleur & typo ↗',
         sourceCode: 'Dépôt GitHub ↗',
         beforeReference: 'Site d’origine (Avant) ↗'
       },
@@ -446,7 +444,6 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       disciplineLine: 'Hệ thống thương hiệu, nhiếp ảnh cao cấp, phim quảng cáo và in ấn.',
       watchReel: 'Xem Showreel ↗',
       disciplines: [
-        'Thiết kế Hình ảnh & Thương hiệu',
         'Studio hàng hiệu & ẩm thực',
         'Ấn phẩm & chế bản in',
         'Phim quảng cáo & web'
@@ -496,7 +493,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
         bilingualPdf: 'Đọc báo cáo PDF song ngữ 10 trang ↗',
         liveSite: 'Xem website thực tế ↗',
         figmaSystem: 'Mở hệ thống Figma ↗',
-        tokensJson: 'Xem tệp Design Tokens JSON ↗',
+        tokensJson: 'Bảng màu & chữ chuẩn ↗',
         sourceCode: 'Mã nguồn GitHub ↗',
         beforeReference: 'Website gốc (Trước) ↗'
       },
