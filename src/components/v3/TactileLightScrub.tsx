@@ -54,6 +54,7 @@ export function TactileLightScrub({ spec, language }: TactileLightScrubProps) {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   const [manualStatic, setManualStatic] = useState<boolean>(false);
+  const [shouldLoadSequence, setShouldLoadSequence] = useState<boolean>(false);
   const [activeFrameIdx, setActiveFrameIdx] = useState<number>(0);
   const [loadedCount, setLoadedCount] = useState<number>(0);
 
@@ -180,11 +181,34 @@ export function TactileLightScrub({ spec, language }: TactileLightScrubProps) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Progressive 2-wave frame loader (Wave 1: 8 anchor keyframes; Wave 2: remaining 40 frames)
-  // Fetches 0 sequence frames when in static / reduced-motion mode
+  // Gate 48-frame network preloading until user scrolls within 600px (prevents eager initial load P1)
   useEffect(() => {
-    if (isStaticMode) {
-      if (rafRef.current !== null) {
+    if (isStaticMode || shouldLoadSequence || typeof window === 'undefined') return undefined;
+    const stageEl = stageRef.current;
+    if (!stageEl || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadSequence(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadSequence(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px 600px 0px', threshold: 0.01 }
+    );
+
+    observer.observe(stageEl);
+    return () => observer.disconnect();
+  }, [isStaticMode, shouldLoadSequence]);
+
+  // Progressive 2-wave frame loader (Wave 1: 8 anchor keyframes; Wave 2: remaining 40 frames)
+  // Fetches 0 sequence frames when in static / reduced-motion mode or far above viewport
+  useEffect(() => {
+    if (isStaticMode || !shouldLoadSequence) {
+      if (isStaticMode && rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
       }
@@ -244,7 +268,7 @@ export function TactileLightScrub({ spec, language }: TactileLightScrubProps) {
         rafRef.current = null;
       }
     };
-  }, [drawFrame, isStaticMode, spec.frameCount, spec.frameDir]);
+  }, [drawFrame, isStaticMode, shouldLoadSequence, spec.frameCount, spec.frameDir]);
 
   // Cached layout geometry + IntersectionObserver-gated passive scroll listener (zero scroll-jacking)
   useEffect(() => {
@@ -318,6 +342,7 @@ export function TactileLightScrub({ spec, language }: TactileLightScrubProps) {
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (isStaticMode) return;
+    setShouldLoadSequence(true);
     isDraggingRef.current = true;
     dragStartXRef.current = event.clientX;
     dragStartPRef.current = targetPRef.current;
@@ -432,6 +457,7 @@ export function TactileLightScrub({ spec, language }: TactileLightScrubProps) {
               aria-valuetext={`${progressPct}% — ${activePhaseText}`}
               className="v3-light-scrub-range"
               onChange={(event) => {
+                setShouldLoadSequence(true);
                 const idx = Number(event.target.value);
                 const nextP = clamp01(idx / maxFrameIdx);
                 targetPRef.current = nextP;

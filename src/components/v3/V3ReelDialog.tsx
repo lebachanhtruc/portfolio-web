@@ -10,7 +10,7 @@ export interface V3ReelDialogProps {
 
 const SHOWREEL_SRC = '/Media/showreel-60s.mp4';
 const SHOWREEL_POSTER = '/Media/v3/hero-reel-clean-poster.webp';
-const CHAPTER_TIMES = [0, 12.1, 20.6, 26.8, 35.1] as const;
+const CHAPTER_TIMES = [0, 11.0, 19.0, 27.0, 34.5] as const;
 
 export function V3ReelDialog({ isOpen, onClose }: V3ReelDialogProps) {
   const { language } = useLanguage();

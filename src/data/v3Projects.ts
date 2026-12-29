@@ -122,9 +122,9 @@ export const V3_PROJECTS: V3Project[] = [
       vi: 'Khóa mỏ neo vật lý từ 10 góc ảnh iPhone chụp áo thật (giấu nhãn cổ bên trong), chỉ đạo hình ảnh qua Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames và Figma, hoàn thiện bằng Adobe Creative Suite (Lightroom, Illustrator và Photoshop; xuất PDF/X-4 DeviceCMYK gốc tràn lề 0.250 inch, 300 PPI, TAC ≤ 200%, chữ nhỏ 100% K).'
     },
     deliverables: {
-      en: 'Editorial Hero, Before/After garment proof, 48-frame WebP light scrub, 5-plate lookbook, 48s 5-act Flow & pre-vis hybrid films (16:9 & 9:16, Rec.709, -14.0 LUFS J-cut), 5 French OQLF formats, In-Situ vitrine & monograph boards, W3C tokens JSON, 18" × 24" 300 PPI CMYK print PDF',
-      fr: 'Visuel principal, comparatif Avant/Après, séquence WebP 48 images, lookbook 5 planches, films hybrides Flow et prévisualisation 48 s en 5 actes (16:9 et 9:16, Rec.709, -14,0 LUFS coupe en J), 5 formats OQLF, planches in situ vitrine et monographie, jetons W3C JSON, affiche 18 × 24 po 300 PPP PDF/X-4 CMJN',
-      vi: 'Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, bộ lookbook 5 tấm, cặp phim lai Flow & pre-vis 48s 5 hồi (16:9 và 9:16, Rec.709, -14.0 LUFS chuyển âm J-cut), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, W3C tokens JSON, poster 18×24 inch 300 PPI CMYK PDF/X-4'
+      en: 'Editorial Hero, Before/After garment proof, 48-frame WebP light scrub, 5-plate lookbook, 48s 5-act 100% live-motion Google Flow films (16:9 & 9:16, 4K→1080p, 24fps, Rec.709, -14.0 LUFS J-cut), 5 French OQLF formats, In-Situ vitrine & monograph boards, W3C tokens JSON, 18" × 24" 300 PPI CMYK print PDF',
+      fr: 'Visuel principal, comparatif Avant/Après, séquence WebP 48 images, lookbook 5 planches, films 48 s en 5 actes 100 % animés sous Google Flow (16:9 et 9:16, 4K→1080p, 24 ips, Rec.709, -14,0 LUFS coupe en J), 5 formats OQLF, planches in situ vitrine et monographie, jetons W3C JSON, affiche 18 × 24 po 300 PPP PDF/X-4 CMJN',
+      vi: 'Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, bộ lookbook 5 tấm, cặp phim 48s 5 hồi chuyển động thật trên Google Flow (16:9 và 9:16, 4K→1080p, 24fps, Rec.709, -14.0 LUFS chuyển âm J-cut), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, W3C tokens JSON, poster 18×24 inch 300 PPI CMYK PDF/X-4'
     },
     swatches: [
       { hex: '#F2EFE9', label: 'Pierre Calcaire' },
@@ -284,9 +284,9 @@ export const V3_PROJECTS: V3Project[] = [
         src: '/Media/atelier-du-nord/atelier-du-nord-campaign-48s-16x9.mp4',
         poster: '/Media/atelier-du-nord/atelier-du-nord-48s-16x9-poster.jpg',
         caption: {
-          en: 'Film 01 · 48-second five-act widescreen hybrid pre-vis & live Google Flow macro cut (16:9, Rec.709, broadcast-safe titles, -14.0 LUFS acoustic J-cut).',
-          fr: 'Film 01 · Montage grand écran hybride Flow et prévisualisation de 48 s en cinq actes (16:9, Rec.709, titrage sécurisé, -14,0 LUFS coupe sonore en J).',
-          vi: 'Phim 01 · Bản dựng màn ảnh rộng 48 giây 5 hồi kết hợp cú máy thật Google Flow macro và pre-vis (16:9, Rec.709, chữ an toàn phát sóng, chuyển âm J-cut -14.0 LUFS).'
+          en: 'Film 01 · 48-second five-act widescreen film built from 100% live-motion Google Flow shots (16:9, 4K→1080p Lanczos, native 24fps, 5.74 Mbps web stream, Rec.709, -14.0 LUFS acoustic J-cut).',
+          fr: 'Film 01 · Film grand écran 48 s en cinq actes composé intégralement de plans animés Google Flow (16:9, 4K→1080p Lanczos, 24 ips natif, flux web 5,74 Mbit/s, Rec.709, -14,0 LUFS coupe sonore en J).',
+          vi: 'Phim 01 · Bản dựng màn ảnh rộng 48 giây 5 hồi dựng trọn vẹn từ các cảnh quay chuyển động thật trên Google Flow (16:9, xuất 4K hạ chuẩn 1080p Lanczos, 24fps gốc, luồng web 5.74 Mbps, Rec.709, chuyển âm J-cut -14.0 LUFS).'
         }
       },
       {
@@ -294,9 +294,9 @@ export const V3_PROJECTS: V3Project[] = [
         poster: '/Media/atelier-du-nord/atelier-du-nord-48s-9x16-poster.jpg',
         vertical: true,
         caption: {
-          en: 'Film 02 · 48-second vertical Reels & storefront hybrid pre-vis cut (9:16, 8.6 Mbps bitrate, Reels safe-zone titles, Rec.709, -14.0 LUFS).',
-          fr: 'Film 02 · Montage vertical Reels et vitrine hybride de 48 s (9:16, encodage haute densité 8,6 Mbit/s, titrage zone sûre, Rec.709, -14,0 LUFS).',
-          vi: 'Phim 02 · Bản dựng dọc 48 giây cho Reels và màn hình cửa tiệm (9:16, tốc độ bit 8,6 Mbps, chữ nằm gọn vùng an toàn Reels, Rec.709, -14.0 LUFS).'
+          en: 'Film 02 · 48-second vertical Reels & storefront film built from 100% live-motion Google Flow shots (9:16, 4K→1080p Lanczos, native 24fps, 8.63 Mbps, Reels safe-zone titles, Rec.709, -14.0 LUFS).',
+          fr: 'Film 02 · Film vertical Reels et vitrine 48 s composé intégralement de plans animés Google Flow (9:16, 4K→1080p Lanczos, 24 ips natif, 8,63 Mbit/s, titrage zone sûre, Rec.709, -14,0 LUFS).',
+          vi: 'Phim 02 · Bản dựng dọc 48 giây cho Reels và màn hình cửa tiệm từ các cảnh quay chuyển động thật trên Google Flow (9:16, xuất 4K hạ chuẩn 1080p Lanczos, 24fps gốc, 8.63 Mbps, chữ vùng an toàn Reels, Rec.709, -14.0 LUFS).'
         }
       }
     ]

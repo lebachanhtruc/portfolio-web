@@ -11,7 +11,7 @@ export interface V3HeroProps {
   onOpenReel: () => void;
 }
 
-const HERO_PREVIEW_SRC = '/Media/v3/preview-02-lxr.webp';
+const HERO_PREVIEW_SRC = '/Media/v3/preview-01-atelier.webp';
 const LOOP_VIDEO_SRC = '/Media/v3/hero-reel-loop.mp4';
 const LOOP_POSTER_SRC = '/Media/v3/hero-reel-clean-poster.webp';
 
@@ -159,8 +159,8 @@ export function V3Hero({ onOpenReel }: V3HeroProps) {
                     <img
                       src={HERO_PREVIEW_SRC}
                       alt=""
-                      width={1440}
-                      height={900}
+                      width={1600}
+                      height={1000}
                       decoding="async"
                       fetchPriority="high"
                       className="v3-hero-preview-media"
