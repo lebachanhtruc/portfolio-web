@@ -919,7 +919,7 @@ export function useCounterParallax(
     const applyProgress = (p: number) => {
       const yImg = -6 + p * 12;
       const yText = 18 - p * 36;
-      portraitImgEl.style.transform = `scale3d(1.14, 1.14, 1) translate3d(0, ${yImg.toFixed(3)}%, 0)`;
+      portraitImgEl.style.transform = `translate3d(0, ${yImg.toFixed(3)}%, 0) scale3d(1.14, 1.14, 1)`;
       textColEl.style.transform = `translate3d(0, ${yText.toFixed(2)}px, 0)`;
     };
 

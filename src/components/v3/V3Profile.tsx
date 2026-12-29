@@ -92,10 +92,10 @@ export function V3Profile({ onOpenCv }: V3ProfileProps) {
             <div ref={portraitFrameRef} className="v3-portrait-frame">
               <img
                 ref={portraitImgRef}
-                src="/Media/v3/portrait-truc-le-bw.webp"
+                src="/Media/v3/portrait-truc-le-darkroom.webp"
                 alt={copy.profile.portraitAlt}
-                width={640}
-                height={800}
+                width={1080}
+                height={1350}
                 loading="lazy"
                 decoding="async"
                 className="v3-portrait-img"
