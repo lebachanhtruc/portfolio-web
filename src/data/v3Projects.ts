@@ -88,21 +88,21 @@ export const V3_PROJECTS: V3Project[] = [
       vi: 'Thời trang cao cấp và phim'
     },
     metaDescription: {
-      en: 'Atelier du Nord outerwear campaign in Montréal: garment-anchored lookbook, 48-second five-act films, tactile light scrub, and 18×24 CMYK print.',
-      fr: 'Campagne manteaux Atelier du Nord à Montréal : lookbook ancré sur le vêtement réel, films 48 s, lumière interactive et affiche vitrine 18×24 CMJN.',
-      vi: 'Chiến dịch thời trang Atelier du Nord tại Montréal: lookbook khóa theo áo thật, phim 48 giây 5 hồi, tương tác ánh sáng và poster CMYK 18×24.'
+      en: 'Atelier du Nord outerwear campaign in Montréal: garment-anchored lookbook, 26-second real-time campaign films, tactile light scrub, and 18×24 CMYK print.',
+      fr: 'Campagne manteaux Atelier du Nord à Montréal : lookbook ancré sur le vêtement réel, films 26 s à vitesse réelle, lumière interactive et affiche vitrine 18×24 CMJN.',
+      vi: 'Chiến dịch thời trang Atelier du Nord tại Montréal: lookbook khóa theo áo thật, phim 26 giây tốc độ thật, tương tác ánh sáng và poster CMYK 18×24.'
     },
     narrative: {
       en: [
-        'Working from ten home photographs of a personal espresso curly shearling jacket on a hanger (inner retail label withheld), I directed a Montréal fall-winter campaign across Old Montréal limestone daylight, indoor travertine light, 48-second five-act films, an interactive light study, and French-first storefront print.',
+        'Working from ten home photographs of a personal espresso curly shearling jacket on a hanger (inner retail label withheld), I directed a Montréal fall-winter campaign across Old Montréal limestone daylight, indoor travertine light, 26-second real-time campaign films, an interactive light study, and French-first storefront print.',
         'Rather than chasing fast generative volume, the real craft work sat in filtering and consistency: holding six physical tailoring details and one portrait anchor steady across every angle, rejecting over 80% of off-model variations, and carrying accurate color all the way to press-ready CMYK plates.'
       ],
       fr: [
-        'À partir de dix photos maison d’une veste courte en lainage bouclé espresso sur cintre (étiquette interne retirée), j’ai dirigé une campagne automne-hiver montréalaise réunissant lumière d’hiver du Vieux-Montréal, galerie sur travertin, films de 48 secondes en cinq actes, étude lumineuse interactive et affiche vitrine.',
+        'À partir de dix photos maison d’une veste courte en lainage bouclé espresso sur cintre (étiquette interne retirée), j’ai dirigé une campagne automne-hiver montréalaise réunissant lumière d’hiver du Vieux-Montréal, galerie sur travertin, films de 26 secondes à vitesse réelle, étude lumineuse interactive et affiche vitrine.',
         'Loin de chercher le volume automatique, le travail a porté sur la cohérence : maintenir six détails tailleur réels et un portrait de référence fidèles sous chaque angle, écarter plus de 80 % des essais dérivants et tenir la couleur de l’écran jusqu’aux plaques CMJN d’imprimerie.'
       ],
       vi: [
-        'Từ 10 tấm ảnh chụp chiếc áo khoác lông cừu xoăn màu nâu espresso treo tại nhà (đã giấu nhãn hãng bên trong cổ), tôi chỉ đạo trọn bộ chiến dịch thu đông Montréal trải dài từ nắng đông trên đá vôi Old Montréal, phòng trưng bày ghế đá travertine, phim 48 giây 5 hồi, khung cuộn ánh sáng trên tà áo đến áp phích cửa tiệm.',
+        'Từ 10 tấm ảnh chụp chiếc áo khoác lông cừu xoăn màu nâu espresso treo tại nhà (đã giấu nhãn hãng bên trong cổ), tôi chỉ đạo trọn bộ chiến dịch thu đông Montréal trải dài từ nắng đông trên đá vôi Old Montréal, phòng trưng bày ghế đá travertine, phim 26 giây nhịp sinh học thật, khung cuộn ánh sáng trên tà áo đến áp phích cửa tiệm.',
         'Thay vì chạy theo số lượng ảnh sinh nhanh, phần việc cốt lõi nằm ở khâu gạn lọc và giữ chuẩn: khóa đúng 6 chi tiết may mặc thật cùng một gương mặt mẫu xuyên suốt mọi góc máy, loại bỏ hơn 80% bản thử lệch phom và giữ màu sắc đồng nhất từ màn hình ra tới bản in nhà in.'
       ]
     },
@@ -122,9 +122,9 @@ export const V3_PROJECTS: V3Project[] = [
       vi: 'Khóa mỏ neo vật lý từ 10 góc ảnh iPhone chụp áo thật (giấu nhãn cổ bên trong), chỉ đạo hình ảnh qua Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames và Figma, hoàn thiện bằng Adobe Creative Suite (Lightroom, Illustrator và Photoshop; xuất PDF/X-4 DeviceCMYK gốc tràn lề 0.250 inch, 300 PPI, TAC ≤ 200%, chữ nhỏ 100% K).'
     },
     deliverables: {
-      en: 'Editorial Hero, Before/After garment proof, 48-frame WebP light scrub, 5-plate lookbook, five-act motion films directed in Google Flow (16:9 & 9:16, 48s, 24fps, 5.74 / 8.63 Mbps, Rec.709, -14.0 LUFS), 5 French OQLF formats, In-Situ vitrine & monograph boards, Color & Type Spec, 18" × 24" 300 PPI CMYK print PDF',
-      fr: 'Visuel principal, comparatif Avant/Après, séquence WebP 48 images, lookbook 5 planches, films en cinq actes animés sous Google Flow (16:9 et 9:16, 48 s, 24 ips, 5,74 / 8,63 Mbit/s, Rec.709, -14,0 LUFS), 5 formats OQLF, planches in situ vitrine et monographie, spécifications couleur & typo, affiche 18 × 24 po 300 PPP PDF/X-4 CMJN',
-      vi: 'Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, bộ lookbook 5 tấm, cặp phim 48s 5 hồi chuyển động thật trên Google Flow (16:9 và 9:16, 24fps, 5.74 / 8.63 Mbps, Rec.709, -14.0 LUFS), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, bảng màu & chữ chuẩn, poster 18×24 inch 300 PPI CMYK PDF/X-4'
+      en: 'Editorial Hero, Before/After garment proof, 48-frame WebP light scrub, 5-plate lookbook, dual-ratio 26s real-time micro-story films directed in Google Flow (16:9 & 9:16, 25.67s, 24fps, 5.74 / 5.44 Mbps, Rec.709, -14.0 LUFS), 5 French OQLF formats, In-Situ vitrine & monograph boards, Color & Type Spec, 18" × 24" 300 PPI CMYK print PDF',
+      fr: 'Visuel principal, comparatif Avant/Après, séquence WebP 48 images, lookbook 5 planches, films courts 26 s à vitesse réelle dirigés sous Google Flow (16:9 et 9:16, 25,67 s, 24 ips, 5,74 / 5,44 Mbit/s, Rec.709, -14,0 LUFS), 5 formats OQLF, planches in situ vitrine et monographie, spécifications couleur & typo, affiche 18 × 24 po 300 PPP PDF/X-4 CMJN',
+      vi: 'Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, bộ lookbook 5 tấm, cặp phim ngắn 26s tốc độ thật chỉ đạo trên Google Flow (16:9 và 9:16, 25.67s, 24fps, 5.74 / 5.44 Mbps, Rec.709, -14.0 LUFS), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, bảng màu & chữ chuẩn, poster 18×24 inch 300 PPI CMYK PDF/X-4'
     },
     swatches: [
       { hex: '#F2EFE9', label: 'Pierre Calcaire' },
@@ -273,30 +273,30 @@ export const V3_PROJECTS: V3Project[] = [
         width: 1920,
         height: 1200,
         caption: {
-          en: 'Plate 06 · Printed campaign monograph spread on honed limestone: five-format omnichannel system and 48-second five-act film contact sheet.',
-          fr: 'Planche 06 · Cahier monographique imprimé sur pierre calcaire : système omnicanal en cinq formats et planche contact du film de 48 secondes.',
-          vi: 'Khung hình 06 · Ấn phẩm monograph mở phẳng trên bàn đá vôi: hệ thống 5 định dạng đa kênh và bảng contact sheet phim 48 giây 5 hồi.'
+          en: 'Plate 06 · Printed campaign monograph spread on honed limestone: five-format omnichannel system and campaign contact sheet.',
+          fr: 'Planche 06 · Cahier monographique imprimé sur pierre calcaire : système omnicanal en cinq formats et planche contact de la campagne.',
+          vi: 'Khung hình 06 · Ấn phẩm monograph mở phẳng trên bàn đá vôi: hệ thống 5 định dạng đa kênh và bảng contact sheet chiến dịch.'
         }
       }
     ],
     videos: [
       {
-        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-48s-16x9.mp4',
-        poster: '/Media/atelier-du-nord/atelier-du-nord-48s-16x9-poster.jpg',
+        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-26s-16x9.mp4',
+        poster: '/Media/atelier-du-nord/atelier-du-nord-26s-16x9-poster.jpg',
         caption: {
-          en: 'Film 01 · Five-act widescreen campaign film directed in Google Flow (48s · 16:9 · 24fps · 5.74 Mbps · Rec.709 · -14.0 LUFS).',
-          fr: 'Film 01 · Film grand écran en cinq actes dirigé sous Google Flow (48 s · 16:9 · 24 ips · 5,74 Mbit/s · Rec.709 · -14,0 LUFS).',
-          vi: 'Phim 01 · Bản dựng màn ảnh rộng 5 hồi chỉ đạo trên Google Flow (48s · 16:9 · 24fps · 5.74 Mbps · Rec.709 · -14.0 LUFS).'
+          en: 'Film 01 · Widescreen micro-story campaign film directed in Google Flow at native 1× speed (26s · 16:9 · 24fps · 5.74 Mbps · Rec.709 · -14.0 LUFS).',
+          fr: 'Film 01 · Film grand écran à vitesse réelle dirigé sous Google Flow (26 s · 16:9 · 24 ips · 5,74 Mbit/s · Rec.709 · -14,0 LUFS).',
+          vi: 'Phim 01 · Bản dựng màn ảnh rộng tốc độ thật chỉ đạo trên Google Flow (26s · 16:9 · 24fps · 5.74 Mbps · Rec.709 · -14.0 LUFS).'
         }
       },
       {
-        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-48s-9x16.mp4',
-        poster: '/Media/atelier-du-nord/atelier-du-nord-48s-9x16-poster.jpg',
+        src: '/Media/atelier-du-nord/atelier-du-nord-campaign-26s-9x16.mp4',
+        poster: '/Media/atelier-du-nord/atelier-du-nord-26s-9x16-poster.jpg',
         vertical: true,
         caption: {
-          en: 'Film 02 · Five-act vertical Reels & storefront film directed in Google Flow (48s · 9:16 · 24fps · 8.63 Mbps · Rec.709 · -14.0 LUFS).',
-          fr: 'Film 02 · Film vertical Reels et vitrine en cinq actes dirigé sous Google Flow (48 s · 9:16 · 24 ips · 8,63 Mbit/s · Rec.709 · -14,0 LUFS).',
-          vi: 'Phim 02 · Bản dựng dọc 5 hồi cho Reels và cửa tiệm chỉ đạo trên Google Flow (48s · 9:16 · 24fps · 8.63 Mbps · Rec.709 · -14.0 LUFS).'
+          en: 'Film 02 · Vertical Reels & storefront campaign film directed in Google Flow at native 1× speed (26s · 9:16 · 24fps · 5.44 Mbps · Rec.709 · -14.0 LUFS).',
+          fr: 'Film 02 · Film vertical Reels et vitrine à vitesse réelle dirigé sous Google Flow (26 s · 9:16 · 24 ips · 5,44 Mbit/s · Rec.709 · -14,0 LUFS).',
+          vi: 'Phim 02 · Bản dựng dọc cho Reels và cửa tiệm tốc độ thật chỉ đạo trên Google Flow (26s · 9:16 · 24fps · 5.44 Mbps · Rec.709 · -14.0 LUFS).'
         }
       }
     ]

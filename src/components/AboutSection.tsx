@@ -584,7 +584,7 @@ export default function AboutSection({
             {isShowreelOpen && (
               <video
                 ref={showreelVideoRef}
-                src="/Media/showreel-60s.mp4"
+                src="/Media/showreel-60s.mp4?v=20261230"
                 poster="/Media/posters/showreel-poster.jpg"
                 controls
                 autoPlay={!prefersReducedMotion}

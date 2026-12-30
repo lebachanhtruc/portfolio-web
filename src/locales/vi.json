@@ -427,7 +427,7 @@
       "retouch": "Kéo So Sánh Trước / Sau",
       "expand": "Phóng to",
       "ariaLabel": "Thanh kéo so sánh ảnh gốc và ảnh AI",
-      "impactFashion360": "Nghiên Cứu Chiến Dịch Độc Lập · 10 Ảnh Áo Thật Tại Nhà → Lookbook Khóa Gương Mặt, Phim 48s 5 Hồi, Khung Cuộn Ánh Sáng 48 Ảnh, 5 Ấn Phẩm OQLF & Poster 18\"×24\" 300 PPI CMYK (Bleed 0.250\")",
+      "impactFashion360": "Nghiên Cứu Chiến Dịch Độc Lập · 10 Ảnh Áo Thật Tại Nhà → Lookbook Khóa Gương Mặt, Phim 26s Nhịp Thật, Khung Cuộn Ánh Sáng 48 Ảnh, 5 Ấn Phẩm OQLF & Poster 18\"×24\" 300 PPI CMYK (Bleed 0.250\")",
       "impactDmgRebrand": "Dự Án Concept Độc Lập (Non-Commissioned) · Logotype Evolution M6 · Báo Cáo CMYK 10 Trang (Bleed 0.125\", ≥302 PPI) · Figma Tokens Live",
       "impactAiTvcs": "4 TVC 20s 9:16 AI Song Ngữ Đã Phát Sóng · Khóa First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Chạy Live Trên TYM Screen",
       "impactCulinary": "Nâng Cấp Hình Ảnh Menu → +12% Đơn Đặt Hàng Số YoY (Quy mô ~$2.3M/năm)",
@@ -447,7 +447,7 @@
       "AtelierDuNordFashion360": {
         "challenge": "Biến 1 chiếc áo khoác lông cừu nâu espresso chụp thực tế tại nhà (10 góc ảnh trang phục, giấu nhãn hãng bên trong cổ) thành chiến dịch thu đông Montréal đồng bộ mà không để AI bịa khóa kéo hay đường may lưng.",
         "workflow": "Nghiên cứu chiến dịch độc lập (Không ủy quyền): khóa 6 mỏ neo vật lý thật (lông cừu xoăn espresso, thân lưng liền mảnh không đường may giữa, ve áo diễu chỉ 15 mm, nút sừng 4 lỗ, lót satin chéo 45° nâu đồng, 0 khóa kéo) → chỉ đạo hình ảnh qua Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames và Figma → hoàn thiện bằng Adobe Creative Suite (Lightroom, Illustrator và Photoshop).",
-        "deliverables": "Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, Lookbook 5 tấm, 2 phim lai Flow & pre-vis 48s 5 hồi (9:16 & 16:9, Rec.709, -14.0 LUFS), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, W3C tokens JSON & poster in 18\"×24\" 300 PPI CMYK .AI/PDF (bleed 0.250\", TAC ≤ 200%).",
+        "deliverables": "Ảnh Hero chủ đạo, đối chiếu Trước/Sau, khung cuộn ánh sáng 48 ảnh WebP, Lookbook 5 tấm, 2 phim ngắn Flow 26s tốc độ thật (9:16 & 16:9, Rec.709, -14.0 LUFS), 5 ấn phẩm Pháp ngữ OQLF, 2 bảng thực địa tủ kính & monograph, W3C tokens JSON & poster in 18\"×24\" 300 PPI CMYK .AI/PDF (bleed 0.250\", TAC ≤ 200%).",
         "outcome": "Chứng minh năng lực giữ nguyên bản sản phẩm thật xuyên suốt từ chụp thực tế đến lookbook, phim, web tương tác & chế bản in Québec."
       },
       "CaseStudyLXRStudio": {
@@ -551,12 +551,12 @@
     },
     "fashion360Showcase": {
       "studyBadge": "Nghiên Cứu Chiến Dịch Độc Lập",
-      "subtitle": "Nghiên cứu chiến dịch độc lập (Không ủy quyền): chứng minh khả năng giữ nguyên bản sản phẩm thật từ 10 góc chụp iPhone tại nhà của chiếc áo khoác lông cừu espresso (đã giấu nhãn hãng trong cổ) → Lookbook khóa gương mặt, 2 phim 48s 5 hồi (9:16 + 16:9 · Rec.709 · -14.0 LUFS) + khung cuộn ánh sáng 48 ảnh WebP, 5 ấn phẩm OQLF, 2 bảng thực địa In-Situ và file in Illustrator 18\"×24\" 300 PPI CMYK (bleed 0.250\").",
+      "subtitle": "Nghiên cứu chiến dịch độc lập (Không ủy quyền): chứng minh khả năng giữ nguyên bản sản phẩm thật từ 10 góc chụp iPhone tại nhà của chiếc áo khoác lông cừu espresso (đã giấu nhãn hãng trong cổ) → Lookbook khóa gương mặt, 2 phim 26s nhịp sinh học thật (9:16 + 16:9 · Rec.709 · -14.0 LUFS) + khung cuộn ánh sáng 48 ảnh WebP, 5 ấn phẩm OQLF, 2 bảng thực địa In-Situ và file in Illustrator 18\"×24\" 300 PPI CMYK (bleed 0.250\").",
       "tags": [
         "Nghiên Cứu Độc Lập · Không Ủy Quyền",
         "Áo Thật Chụp Nhà → Khóa 6/6 Mỏ Neo",
         "Khóa Gương Mặt Mẫu (Lookbook 5 Tấm)",
-        "2 Phim 48s 5 Hồi (9:16 & 16:9 · -14.0 LUFS)",
+        "2 Phim 26s Nhịp Thật (9:16 & 16:9 · -14.0 LUFS)",
         "Khung Cuộn Ánh Sáng 48 Ảnh WebP",
         "File In 18\"×24\" 300 PPI CMYK .AI + PDF (Bleed 0.250\")"
       ],
@@ -686,10 +686,10 @@
         "lookbook_03_rear_limestone_v2_4x5": "03 · Phom Áo Lưng 3/4 Đá Vôi Montréal",
         "lookbook_04_overhead_flatlay_v2_4x5": "04 · Tĩnh Vật Phiến Đá Vuông Góc 90°",
         "lookbook_05_macro_craft_v2_4x5": "05 · Cận Cảnh Lông Cừu & Lót Satin Chéo 45°",
-        "atelier-du-nord-campaign-48s-16x9": "06 · Phim Chiến Dịch Màn Ảnh Rộng 48s (16:9)",
-        "atelier-du-nord-campaign-48s-9x16": "07 · Phim Chiến Dịch Dọc 48s (9:16)",
+        "atelier-du-nord-campaign-26s-16x9": "06 · Phim Chiến Dịch Màn Ảnh Rộng 26s (16:9)",
+        "atelier-du-nord-campaign-26s-9x16": "07 · Phim Chiến Dịch Dọc 26s (9:16)",
         "board_01_insitu_vitrine_montreal_v2": "08 · Phối Cảnh Tủ Kính Phố Saint-Jacques",
-        "board_02_insitu_monograph_spread_v2": "09 · Ấn Phẩm Monograph & Contact Sheet 48s",
+        "board_02_insitu_monograph_spread_v2": "09 · Ấn Phẩm Monograph & Contact Sheet Chiến Dịch",
         "lxr_bag_editorial_1": "LV Multicolore — Key Visual Tết Nguyên Đán",
         "lxr_bag_editorial_2": "LV Multicolore — Poster Tradition Réinventée",
         "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Menu Mùa Xuân — Chụp Thực Tế Tại Quán",
@@ -739,7 +739,7 @@
     "collapseCulinary": "Thu gọn phần nổi bật −",
     "projectPrefix": "DỰ ÁN",
     "oneLiners": {
-      "AtelierDuNordFashion360": "10 ảnh áo thật tại nhà → lookbook khóa gương mặt mẫu, phim 48s 5 hồi, cuộn ánh sáng WebP, 5 ấn phẩm OQLF & poster 18\"×24\" 300 PPI CMYK.",
+      "AtelierDuNordFashion360": "10 ảnh áo thật tại nhà → lookbook khóa gương mặt mẫu, phim 26s tốc độ thật, cuộn ánh sáng WebP, 5 ấn phẩm OQLF & poster 18\"×24\" 300 PPI CMYK.",
       "DMGAerospaceRebrand2026": "Nhận diện hàng không Evolution M6, báo cáo song ngữ CMYK 10 trang (bleed 0.125\", ≥302 PPI) & hệ thống Figma live.",
       "CaseStudyLXRStudio": "150–200 SKU hàng hiệu/tuần tại trụ sở Montréal — thăng chức Photography Lead Bắc Mỹ sau 14 tháng.",
       "CaseStudyLXRLuxury": "Nâng packshot thật thành key visual chiến dịch + phim dọc 35mm Contact Sheet 28s (LXR · ROLL 05).",
@@ -817,7 +817,7 @@
       }
     },
     "expandLabels": {
-      "AtelierDuNordFashion360": "+ Xem 2 phim (48s) & 2 bảng thực địa In-Situ",
+      "AtelierDuNordFashion360": "+ Xem 2 phim (26s) & 2 bảng thực địa In-Situ",
       "DMGAerospaceRebrand2026": "+ Xem 2 bảng ấn phẩm & Figma",
       "CaseStudyLXRStudio": "+ Xem thêm 4 ảnh studio hàng hiệu",
       "WebsiteDesignPatisserieDzung": "+ Xem 4 màn hình web & Instagram",

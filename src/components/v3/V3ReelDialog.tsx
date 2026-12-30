@@ -8,7 +8,7 @@ export interface V3ReelDialogProps {
   onClose: () => void;
 }
 
-const SHOWREEL_SRC = '/Media/showreel-60s.mp4';
+const SHOWREEL_SRC = '/Media/showreel-60s.mp4?v=20261230';
 const SHOWREEL_POSTER = '/Media/v3/hero-reel-clean-poster.webp';
 const CHAPTER_TIMES = [0, 11.0, 19.0, 27.0, 34.5] as const;
 

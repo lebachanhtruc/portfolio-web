@@ -427,7 +427,7 @@
       "retouch": "Before & After Retouch",
       "expand": "Expand",
       "ariaLabel": "Before and after comparison slider",
-      "impactFashion360": "Independent Concept Study · 10 Home Garment Captures → Identity-Locked Lookbook, 48s 5-Act Dual-Ratio Films, 48-Frame Light Scrub, 5 OQLF Formats & 18\"×24\" 300 PPI CMYK .AI/PDF (0.250\" Bleed)",
+      "impactFashion360": "Independent Concept Study · 10 Home Garment Captures → Identity-Locked Lookbook, 26s Real-Time Dual-Ratio Films, 48-Frame Light Scrub, 5 OQLF Formats & 18\"×24\" 300 PPI CMYK .AI/PDF (0.250\" Bleed)",
       "impactDmgRebrand": "Unofficial Concept Study · Evolution M6 Logotype · 10-Page CMYK Editorial (0.125\" Bleed, ≥302 PPI) · Live Figma Tokens",
       "impactAiTvcs": "4 Shipped 20s Bilingual 9:16 AI TVCs · Locked First-Frame → Last-Frame (Midjourney + Google AI Studio + Google Flow / VEO + Photoshop + Premiere Pro) · Live on TYM Screen",
       "impactCulinary": "Visual Merchandising Overhaul → +12% YoY Digital Booked Orders (~$2.3M/yr ops)",
@@ -447,7 +447,7 @@
       "AtelierDuNordFashion360": {
         "challenge": "Turn 1 unbranded dark espresso shearling jacket photographed on a hanger at home (10 garment angles, inner retail label withheld) into a cohesive Montréal FW26 campaign without AI hallucinating zippers or seams.",
         "workflow": "Independent Concept Study (Non-Commissioned): 6 physical garment anchors locked (curly espresso shearling, seamless one-piece back, 15 mm inset lapel top-stitch, 4-hole matte horn button, 45° bronze diagonal-twill lining, zero zippers) → 512px+ portrait identity lock across Google AI Studio, Google Antigravity, Google Gemini, Midjourney, Google Flow / VEO, HyperFrames, and Figma → finished in Adobe Creative Suite (Lightroom, Illustrator, and Photoshop).",
-        "deliverables": "Editorial Hero, Raw-to-Editorial Before/After proof, 48-frame WebP light scrub, 5-plate Lookbook, dual-ratio 48s 5-act Flow & pre-vis hybrid films (9:16 & 16:9, Rec.709, -14.0 LUFS), 5 French OQLF formats, In-Situ vitrine & monograph boards, W3C tokens JSON & 18\"×24\" 300 PPI CMYK .AI/PDF (0.250\" bleed, ≤ 200% TAC).",
+        "deliverables": "Editorial Hero, Raw-to-Editorial Before/After proof, 48-frame WebP light scrub, 5-plate Lookbook, dual-ratio 26s real-time Flow micro-story films (9:16 & 16:9, Rec.709, -14.0 LUFS), 5 French OQLF formats, In-Situ vitrine & monograph boards, W3C tokens JSON & 18\"×24\" 300 PPI CMYK .AI/PDF (0.250\" bleed, ≤ 200% TAC).",
         "outcome": "Proves end-to-end commercial garment fidelity, multi-channel OQLF production discipline & Québec offset prepress accuracy across print, motion & interactive web."
       },
       "CaseStudyLXRStudio": {
@@ -551,12 +551,12 @@
     },
     "fashion360Showcase": {
       "studyBadge": "Independent Concept Study",
-      "subtitle": "Independent Concept Study (Non-Commissioned): proving end-to-end commercial product fidelity from 10 real iPhone home captures of a cropped espresso shearling jacket (inner retail tag withheld) → locked-identity Lookbook, 48s 5-act dual-ratio films (9:16 + 16:9 · Rec.709 · -14.0 LUFS) + 48-frame WebP light scrub, 5 French OQLF formats, In-Situ boards, and native Illustrator 18\"×24\" 300 PPI CMYK prepress (0.250\" bleed).",
+      "subtitle": "Independent Concept Study (Non-Commissioned): proving end-to-end commercial product fidelity from 10 real iPhone home captures of a cropped espresso shearling jacket (inner retail tag withheld) → locked-identity Lookbook, 26s real-time dual-ratio films (9:16 + 16:9 · Rec.709 · -14.0 LUFS) + 48-frame WebP light scrub, 5 French OQLF formats, In-Situ boards, and native Illustrator 18\"×24\" 300 PPI CMYK prepress (0.250\" bleed).",
       "tags": [
         "Independent Concept Study · Non-Commissioned",
         "Real Home SKU → 6/6 Physical Anchors",
         "Locked Model Identity (5-Plate Lookbook)",
-        "48s 5-Act Films (9:16 & 16:9 · -14.0 LUFS)",
+        "26s Real-Time Films (9:16 & 16:9 · -14.0 LUFS)",
         "48-Frame WebP Raking-Light Scrub",
         "Native 18\"×24\" 300 PPI CMYK .AI + PDF (0.250\" Bleed)"
       ],
@@ -686,10 +686,10 @@
         "lookbook_03_rear_limestone_v2_4x5": "03 · 3/4 Rear Limestone Tailoring Study",
         "lookbook_04_overhead_flatlay_v2_4x5": "04 · 90° Overhead Limestone Flat-Lay",
         "lookbook_05_macro_craft_v2_4x5": "05 · Macro Shearling & 45° Bronze Twill",
-        "atelier-du-nord-campaign-48s-16x9": "06 · 48s Widescreen Campaign Film (16:9)",
-        "atelier-du-nord-campaign-48s-9x16": "07 · 48s Vertical Campaign Film (9:16)",
+        "atelier-du-nord-campaign-26s-16x9": "06 · 26s Widescreen Campaign Film (16:9)",
+        "atelier-du-nord-campaign-26s-9x16": "07 · 26s Vertical Campaign Film (9:16)",
         "board_01_insitu_vitrine_montreal_v2": "08 · In-Situ Rue Saint-Jacques Vitrine",
-        "board_02_insitu_monograph_spread_v2": "09 · Printed Monograph & 48s Contact Sheet",
+        "board_02_insitu_monograph_spread_v2": "09 · Printed Monograph & Campaign Contact Sheet",
         "lxr_bag_editorial_1": "LV Multicolore — Lunar New Year Key Visual",
         "lxr_bag_editorial_2": "LV Multicolore — Tradition Réinventée Poster",
         "2025 Nov 06 - SHUSHUTO Spring Menu Set0229": "Shushu Spring Menu — On-Set Shoot",
@@ -739,7 +739,7 @@
     "collapseCulinary": "Show Featured Culinary Only −",
     "projectPrefix": "PROJECT",
     "oneLiners": {
-      "AtelierDuNordFashion360": "10 home garment photos → identity-locked lookbook, 48s 5-act films, 48-frame light scrub, 5 OQLF formats & 18\"×24\" 300 PPI CMYK print.",
+      "AtelierDuNordFashion360": "10 home garment photos → identity-locked lookbook, 26s real-time films, 48-frame light scrub, 5 OQLF formats & 18\"×24\" 300 PPI CMYK print.",
       "DMGAerospaceRebrand2026": "Evolution M6 aerospace identity, 10-page CMYK bilingual report (0.125\" bleed, ≥302 PPI) & live Figma tokens.",
       "CaseStudyLXRStudio": "150–200 authenticated luxury SKUs/week at Montréal HQ — promoted to North America Photo Lead in 14 months.",
       "CaseStudyLXRLuxury": "In-camera packshots composited into campaign key visuals + 28s 35mm Contact Sheet film (LXR · ROLL 05).",
@@ -817,7 +817,7 @@
       }
     },
     "expandLabels": {
-      "AtelierDuNordFashion360": "+ Show 2 films (48s) & 2 In-Situ boards",
+      "AtelierDuNordFashion360": "+ Show 2 films (26s) & 2 In-Situ boards",
       "DMGAerospaceRebrand2026": "+ Show 2 collateral & Figma boards",
       "CaseStudyLXRStudio": "+ Show 4 more studio frames",
       "WebsiteDesignPatisserieDzung": "+ Show 4 live web & social screens",

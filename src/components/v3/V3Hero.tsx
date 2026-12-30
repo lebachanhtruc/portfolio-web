@@ -11,7 +11,7 @@ export interface V3HeroProps {
 }
 
 const HERO_PREVIEW_SRC = '/Media/v3/preview-01-atelier.webp';
-const LOOP_VIDEO_SRC = '/Media/v3/hero-reel-loop.mp4';
+const LOOP_VIDEO_SRC = '/Media/v3/hero-reel-loop.mp4?v=20261230';
 const LOOP_POSTER_SRC = '/Media/v3/hero-reel-clean-poster.webp';
 
 export function V3Hero({ onOpenReel }: V3HeroProps) {
