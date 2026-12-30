@@ -216,7 +216,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       p1: 'I left Saigon at 25 and spent nearly ten years building my craft in Montréal across commercial printmaking, luxury studio photography, and multi-site hospitality operations. Before launching my independent practice under TYM Production, I led North America product photography at LXRandCo.',
       p2: 'My work combines hands-on studio lighting, Adobe Illustrator, InDesign, Lightroom, and Photoshop with AI-directed commercial video, web prototyping, and visual QA. Every case study states its exact scope, authorship, and production method transparently.',
       cvCta: 'Full Profile & CV ↗',
-      portraitAlt: 'Monochrome darkroom portrait of Ba Chanh Truc Le in Montréal',
+      portraitAlt: 'Monochrome studio portrait of Ba Chanh Truc Le in Montréal',
       portraitCaption: 'Ba Chanh Truc Le · Montréal, QC',
       colDisciplinesTitle: 'Disciplines',
       colDisciplines: [
@@ -364,7 +364,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       p1: 'Arrivé au Canada à 25 ans, j’ai passé près de dix ans à bâtir mon métier à Montréal entre imprimerie commerciale, photographie studio haut de gamme et direction visuelle en restauration. Avant de fonder ma pratique indépendante avec TYM Production, j’ai dirigé l’équipe photo Amérique du Nord chez LXRandCo.',
       p2: 'Mon approche réunit l’éclairage studio et les logiciels Adobe (Illustrator, InDesign, Lightroom, Photoshop) avec la réalisation vidéo assistée par IA, le prototypage web et le contrôle qualité visuel. Chaque étude de cas précise clairement le mandat, le rôle et la méthode de production.',
       cvCta: 'Profil complet et CV ↗',
-      portraitAlt: 'Portrait monochrome en chambre noire de Ba Chanh Truc Le à Montréal',
+      portraitAlt: 'Portrait studio monochrome de Ba Chanh Truc Le à Montréal',
       portraitCaption: 'Ba Chanh Truc Le · Montréal, QC',
       colDisciplinesTitle: 'Disciplines',
       colDisciplines: [
@@ -512,7 +512,7 @@ export const V3_COPY: Record<V3Lang, V3CopyDictionary> = {
       p1: 'Rời Sài Gòn năm 25 tuổi, tôi có gần mười năm làm nghề tại Montréal qua xưởng in thương mại, phòng chụp thời trang cao cấp và vận hành hình ảnh cho chuỗi ẩm thực. Trước khi phát triển hoạt động độc lập cùng TYM Production, tôi phụ trách vai trò Photography Lead khu vực Bắc Mỹ tại LXRandCo.',
       p2: 'Công việc của tôi kết hợp thực hành ánh sáng studio và bộ công cụ Adobe (Illustrator, InDesign, Lightroom, Photoshop) cùng chỉ đạo sản xuất phim AI, dựng mẫu web và kiểm duyệt hình ảnh. Mỗi trang dự án đều ghi rõ phạm vi, vai trò thật và quy trình thực hiện.',
       cvCta: 'Hồ sơ đầy đủ & CV ↗',
-      portraitAlt: 'Chân dung đen trắng phòng tối của Lê Bá Chánh Trực tại Montréal',
+      portraitAlt: 'Chân dung studio đen trắng của Lê Bá Chánh Trực tại Montréal',
       portraitCaption: 'Lê Bá Chánh Trực · Montréal, QC',
       colDisciplinesTitle: 'Chuyên môn',
       colDisciplines: [
