@@ -690,7 +690,7 @@ export const V3_PROJECTS: V3Project[] = [
     featuredOrder: 5,
     category: 'Culinary',
     year: '2022 / 2026',
-    previewSrc: '/Media/v3/preview-05-culinary.webp',
+    previewSrc: '/Media/v3/preview-05-culinary-v2.webp',
     title: {
       en: 'Lime & Shushu Culinary',
       fr: 'Lime et Shushu Culinaire',
@@ -1142,7 +1142,7 @@ export const V3_PROJECTS: V3Project[] = [
     legacyId: 'CaseStudyShushuGastronomy',
     category: 'Culinary',
     year: '2022 / 2025',
-    previewSrc: '/Media/v3/preview-09-shushu.webp',
+    previewSrc: '/Media/v3/preview-09-shushu-v2.webp',
     title: {
       en: 'Shushu Group Gastronomy',
       fr: 'Gastronomie Groupe Shushu',
